@@ -1,6 +1,6 @@
 {
   "benchmark": "APEX-T",
-  "created_at": "2026-12-03T15:58:59.118931+00:00",
+  "created_at": "2026-12-03T16:07:25.211996+00:00",
   "files": {
     "apex/data/build.py": "11fdbad570dd93a1d3a508900b785d1901a1705d1cb90c45216ded0d4d3b8610",
     "apex/data/contamination.py": "77ab49e847294ea625270657e6d050479d0d1dde8ebb12465832529b5232a38c",
@@ -22,6 +22,13 @@
     "apex/schemas/decision.py": "c194263a8fc79bef30efb492ec6a3e30b3f1c30b3624ce6a2cd5945c69a9d09f",
     "apex/schemas/prediction.py": "9ffff45d21fb4cf699d8ad56b2fda1aad1d418671e2bef290ade235f2eaba2df",
     "configs/apex_t.yaml": "7ffbb0c758508437d3f778d41ee3b17aef988d232c38317b6fc873af07f63de3",
+    "configs/baselines/classical.yaml": "26e7e8b78a5143b4b10e5a4912c3d2e02a5307dbdbdc2c34963778447c4d6dd1",
+    "configs/baselines/jev.yaml": "a6808d23cac59ddce9b894ce0c4eb742f5f8b60dd354023a6b139c6820405d2e",
+    "configs/baselines/open_weight.yaml": "34109f8a62ff9b6da4f39429978e22572165c4fc94b246d085c0530ab228a6c1",
+    "configs/benchmarks.yaml": "1f7027a752bbe2cce010bf73b5d9d090985c841620d9fc2142293eb65e260758",
+    "configs/compute.yaml": "5e1f563d63937265630f2b28098b739be533c3c20fe825c5523325692acb3a5f",
+    "configs/evaluation.yaml": "0873db2ea6612a38eb55ad1d08fc1f760776d74a9112570ebad50e0ff8d8fe2d",
+    "configs/hypotheses.yaml": "80da579b3895e9fd08f25e214cdae3804ed8ef9334e6211c7c8a68d292e4499a",
     "configs/project.yaml": "bf3deaa93b3b48dc95ddd6317b8d6fb80b1eaa81ebbb0d811a969e2a33074cb6",
     "schemas/decision.schema.json": "9f1fd06737545fc293fd791f1f147c219fbd1bd47d2fee1104963610d4be7a0e",
     "schemas/prediction.schema.json": "4121e3b15c90e093c9f05119592d17565b7edd05fad5b71e8b18a53dcf3023e2",

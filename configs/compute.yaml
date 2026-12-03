@@ -1,0 +1,14 @@
+# Planning assumptions only. No spend is authorized by this file.
+budget:
+  provisional_gpu_hours_total: 300
+  milestone_1_gpu_hours_used: 0
+  milestone_1_paid_api_usd: 0
+  authorization: none   # set by the researcher, with date, before any paid usage
+hardware_observed:
+  machine: "GitHub Codespace, 4 vCPU, 15 GiB RAM, no GPU"
+gpu_prices_usd_per_hour: REQUIRES_QUOTE   # do not fill with unverified numbers
+policies:
+  smoke_test_before_full_run: true
+  stop_on_nan: true
+  checkpoint_every_minutes: 30
+  auto_shutdown_idle_minutes: 15

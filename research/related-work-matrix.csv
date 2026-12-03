@@ -1,0 +1,34 @@
+key,area,evidence_type,year,main_contribution,relevance_to_apex,code_available,independently_reproduced,verification
+deusser2026jev,decision models,preprint,2026,"Zero-shot eval of Jev on 37 datasets (346k requests); vs Qwen/Gemma; calibration, selective prediction, sequential tasks",primary external evidence on Jev; harness released,yes (per abstract),unknown,VERIFIED-ABS-PAGE
+geuter2026inner,decision models,preprint,2026,"Open LLMs match Jev via option-letter logits; LoRA recipe; OpenDecisions (2,352) and DecisionBank (261,561)",strongest open baseline recipe (B4); candidate benchmark,yes (per abstract),unknown,VERIFIED-ABS-PAGE
+rastogi2026,decision models,preprint,2026,"Controlled study: readout head size irrelevant; backbone size matters; joint-question prompting order effects",argues against elaborate heads; informs architecture ADR,unknown,unknown,VERIFIED-ABS-PAGE
+sun2026typesafe,decision models / robustness,preprint,2026,"Typed models follow option names over bound definitions; 0% type errors with large decision flips",option-naming protocol for Jev adapter; robustness test design,unknown,unknown,VERIFIED-ABS-PAGE
+song2026selection,decision models / robustness,preprint,2026,"Option reordering: Jev accuracy stable but failure set grows ~27-28%",permutation-equivariance metric must be per-example not aggregate,unknown,unknown,VERIFIED-ABS-PAGE
+feng2026jevbench,coherence,preprint,2026,"50 metamorphic relations; uniform reference beats all models on coherence",H2 endpoint design; coherence != accuracy,yes (python package per abstract),unknown,VERIFIED-ABS-PAGE
+roitman2026,decision models,preprint,2026,survey-like (abstract not read),background,unknown,unknown,VERIFIED-ARXIV-API
+brier1950,proper scoring,peer-reviewed,1950,Brier score,metric,n/a,n/a,VERIFIED-CROSSREF
+gneiting2007,proper scoring,peer-reviewed,2007,Theory of strictly proper scoring rules,objective/metric justification,n/a,n/a,VERIFIED-CROSSREF
+guo2017,calibration,preprint (ICML per common record; venue unverified),2017,Modern NNs miscalibrated; temperature scaling,E010 calibrator,yes,yes (widely),VERIFIED-ARXIV-API
+kull2019,calibration,preprint,2019,Dirichlet calibration,calibrator alternative,yes,unknown,VERIFIED-ARXIV-API
+kumar2019,calibration,preprint,2019,Binned ECE estimators are biased; scaling-binning,ECE as supplementary only,yes,unknown,VERIFIED-ARXIV-API
+nixon2019,calibration,preprint,2019,Calibration metric pathologies; adaptive/classwise ECE,metric conventions,unknown,unknown,VERIFIED-ARXIV-API
+naeini2015,calibration,peer-reviewed,2015,Bayesian binning; ECE,metric origin,unknown,n/a,VERIFIED-CROSSREF
+ovadia2019,uncertainty under shift,preprint,2019,Calibration degrades under shift,H4 calibration under OOD,yes,unknown,VERIFIED-ARXIV-API
+geifman2017,selective prediction,preprint,2017,Selective classification with risk guarantees,risk-coverage evaluation,yes,unknown,VERIFIED-ARXIV-API
+angelopoulos2021,conformal,preprint (tutorial),2021,Conformal prediction intro,possible abstention/set prediction,yes,n/a,VERIFIED-ARXIV-API
+mozannar2020,learning to defer,preprint,2020,Consistent surrogate for deferral,H3 routing objective,yes,unknown,VERIFIED-ARXIV-API
+graves2016,adaptive computation,preprint,2016,ACT halting with ponder cost,H3 lambda*C formulation precedent,unknown,n/a,VERIFIED-ARXIV-API
+teerapittayanon2017,early exit,preprint,2017,BranchyNet early exits,H3 baseline family,yes,unknown,VERIFIED-ARXIV-API
+shazeer2017,conditional computation,preprint,2017,Sparsely-gated MoE,conditional compute background,yes,yes,VERIFIED-ARXIV-API
+snell2024,test-time compute,preprint,2024,Compute-optimal test-time scaling,H3 always-reason / budgeted baselines,unknown,unknown,VERIFIED-ARXIV-API
+weston2015,state tracking benchmarks,preprint,2015,bAbI synthetic tasks,cautionary precedent: synthetic template tasks become solvable,yes,yes,VERIFIED-ARXIV-API
+kim2023entity,state tracking in LMs,preprint,2023,Entity state tracking in LMs,closest LM state-tracking evaluation,yes,unknown,VERIFIED-ARXIV-API
+fatemi2024,temporal reasoning benchmark,preprint,2024,Synthetic temporal reasoning benchmark (Test of Time),closest benchmark; novelty threat for APEX-T,yes (per common record; unverified),unknown,VERIFIED-ARXIV-API
+chen2021timeqa,temporal QA,preprint,2021,Time-sensitive QA dataset,real-text transfer candidate,yes,unknown,VERIFIED-ARXIV-API
+dhingra2022,temporal knowledge,preprint,2021,Time-aware LMs,background,unknown,unknown,VERIFIED-ARXIV-API
+kowalski1986,event calculus,peer-reviewed,1986,Event calculus formalism,formal precedent for APEX-T semantics,n/a,n/a,VERIFIED-CROSSREF
+fluri2023,consistency checks,preprint,2023,Consistency checks for evaluating models without ground truth,H2 coherence methodology,yes,unknown,VERIFIED-ARXIV-API
+zhao2021,LM calibration,preprint,2021,Contextual calibration of option bias,B4 bias correction alternative,yes,yes,VERIFIED-ARXIV-API
+pezeshkpour2023,option order sensitivity,preprint,2023,LLM option-order sensitivity,E004 permutation analysis,unknown,unknown,VERIFIED-ARXIV-API
+mcnemar1947,statistics,peer-reviewed,1947,Paired proportions test,secondary test,n/a,n/a,VERIFIED-CROSSREF
+holm1979,statistics,peer-reviewed,1979,Step-down multiple testing,multiplicity,n/a,n/a,MANUAL-CHECK-REQUIRED

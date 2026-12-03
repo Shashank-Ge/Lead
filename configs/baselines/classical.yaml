@@ -1,0 +1,5 @@
+adapter: apex.baselines.classical.TfidfLogRegBaseline
+C: 1.0
+seed: 0
+tfidf: {ngram_range: [1, 2], min_df: 2, sublinear_tf: true}
+calibration: temperature_scaling on calibration split
