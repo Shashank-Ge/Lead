@@ -6,3 +6,4 @@ build/
 *.so
 data/*.csv
 results/
+/prompts
