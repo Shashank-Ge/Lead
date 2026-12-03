@@ -1,0 +1,211 @@
+registry_version: '1'
+experiments:
+- experiment_id: E000
+  title: Random (uniform) baseline
+  description: B0 uniform distribution over options on APEX-T development. Validates scoring against closed
+    forms.
+  status: COMPLETED
+  milestone: 1
+  baseline_ids:
+  - b0-uniform
+  dataset: apex-t 0.1.0-dev / development
+  blocked_by: []
+  runs:
+  - experiments/runs/E000/20261203T155812Z-f7e971fa/manifest.json
+  conclusion: Exploratory development-split run recorded; see reports/milestone1-dev-baselines.json.
+  limitations: []
+- experiment_id: E001
+  title: Prior (majority answer-type) baseline
+  description: B1 train-split prior on the undetermined option; uniform over value options.
+  status: COMPLETED
+  milestone: 1
+  baseline_ids:
+  - b1-prior
+  dataset: apex-t 0.1.0-dev / development
+  blocked_by: []
+  runs:
+  - experiments/runs/E001/20261203T155813Z-1906f85f/manifest.json
+  conclusion: Exploratory development-split run recorded; see reports/milestone1-dev-baselines.json.
+  limitations: []
+- experiment_id: E002
+  title: Classical TF-IDF + logistic regression option scorer
+  description: B2 conditional-logit option scorer trained on train, temperature-scaled on calibration.
+  status: COMPLETED
+  milestone: 1
+  baseline_ids:
+  - b2-tfidf-logreg
+  dataset: apex-t 0.1.0-dev / development
+  blocked_by: []
+  runs:
+  - experiments/runs/E002/20261203T155813Z-b6812ef5/manifest.json
+  conclusion: Exploratory development-split run recorded; see reports/milestone1-dev-baselines.json.
+  limitations: []
+- experiment_id: E003
+  hypothesis_id: H1
+  title: Frozen open-weight decoder baseline
+  description: B3 small (0.5B-4B) open-weight model, constrained candidate scoring.
+  status: BLOCKED
+  milestone: 1
+  baseline_ids: []
+  blocked_by:
+  - BLK-1 no GPU
+  - neural extra not installed
+  - model choice pending ADR-004
+  runs: []
+  limitations: []
+- experiment_id: E004
+  title: Direct option-logit scoring (letter readout) with position-bias analysis
+  description: B4 single forward pass, softmax over option-letter logits; cyclic-permutation averaging
+    ablation.
+  status: BLOCKED
+  milestone: 1
+  baseline_ids: []
+  blocked_by:
+  - BLK-1 no GPU
+  - neural extra not installed
+  runs: []
+  limitations: []
+- experiment_id: E005
+  title: Encoder / cross-encoder baseline
+  description: B5 encoder-based option scoring.
+  status: BLOCKED
+  milestone: 1
+  baseline_ids: []
+  blocked_by:
+  - BLK-1 no GPU
+  - adapter not yet implemented
+  runs: []
+  limitations: []
+- experiment_id: E006
+  title: Jev benchmark
+  description: B6 Jev via OpenRouter Decisions API (alpha), option naming by visible text.
+  status: BLOCKED
+  milestone: 1
+  baseline_ids: []
+  blocked_by:
+  - BLK-2 no credentials
+  - BLK-3 paid usage not authorized
+  runs: []
+  limitations: []
+- experiment_id: E007
+  title: Symbolic oracle (privileged gold events)
+  description: B7 replay engine on gold structured programs; diagnostic upper bound and label check.
+  status: COMPLETED
+  milestone: 1
+  baseline_ids:
+  - b7-symbolic-oracle-PRIVILEGED
+  dataset: apex-t 0.1.0-dev / development
+  blocked_by: []
+  runs:
+  - experiments/runs/E007/20261203T155814Z-78d6fa22/manifest.json
+  conclusion: Exploratory development-split run recorded; see reports/milestone1-dev-baselines.json.
+  limitations: []
+- experiment_id: E008
+  title: Text-to-event extraction + symbolic solver
+  description: Template-specific parser for set A + replay engine, text-only input. Tests whether APEX-T
+    is trivially solvable by a conventional pipeline.
+  status: COMPLETED
+  milestone: 1
+  baseline_ids:
+  - e008-template-parser+symbolic
+  dataset: apex-t 0.1.0-dev / development
+  blocked_by: []
+  runs:
+  - experiments/runs/E008/20261203T155814Z-889c067b/manifest.json
+  conclusion: Exploratory development-split run recorded; see reports/milestone1-dev-baselines.json.
+  limitations: []
+- experiment_id: E009
+  title: Strong reasoning-model baseline
+  description: B8 reasoning-capable model with documented inference budget.
+  status: BLOCKED
+  milestone: 1
+  baseline_ids: []
+  blocked_by:
+  - BLK-3 paid usage not authorized
+  - model selection pending
+  runs: []
+  limitations: []
+- experiment_id: E010
+  title: Calibration baseline (temperature scaling)
+  description: Calibrated vs uncalibrated B2 on development; temperature fit on calibration split only.
+  status: COMPLETED
+  milestone: 1
+  baseline_ids:
+  - b2-tfidf-logreg
+  - b2-tfidf-logreg-uncalibrated
+  dataset: apex-t 0.1.0-dev / development
+  blocked_by: []
+  runs:
+  - experiments/runs/E010/20261203T155814Z-f8ed34c0/manifest.json
+  conclusion: Exploratory development-split run recorded; see reports/milestone1-dev-baselines.json.
+  limitations: []
+- experiment_id: E011
+  title: Temporal difficulty and shortcut analysis
+  description: Accuracy by scenario family and event depth for all CPU baselines, plus surface-heuristic
+    shortcut probes (last-mention, naive recency).
+  status: COMPLETED
+  milestone: 1
+  baseline_ids:
+  - probe-last-mention
+  - probe-naive-recency
+  dataset: apex-t 0.1.0-dev / development
+  blocked_by: []
+  runs:
+  - experiments/runs/E011/20261203T155814Z-d4043b8d/manifest.json
+  - experiments/runs/E011/20261203T155814Z-0b0c104b/manifest.json
+  conclusion: Exploratory development-split run recorded; see reports/milestone1-dev-baselines.json.
+  limitations: []
+- experiment_id: E012
+  title: Contamination and robustness audit
+  description: Cross-split exact / normalized / MinHash / structure / skeleton overlap audit, request-isolation
+    checks.
+  status: COMPLETED
+  milestone: 1
+  baseline_ids: []
+  dataset: apex-t 0.1.0-dev / all splits (text only; labels not inspected)
+  blocked_by: []
+  runs:
+  - experiments/runs/E012/20261203T155911Z-c37b1bc6/manifest.json
+  conclusion: No exact/normalized/structural/program overlap across splits (0); 0 near-duplicate cross
+    pairs at Jaccard>=0.8.
+  limitations: []
+- experiment_id: E100
+  hypothesis_id: H1
+  title: Learned event extraction + verified state (APEX core) vs matched end-to-end model
+  description: Placeholder. Requires ADR on architecture after Milestone 1 review.
+  status: PLANNED
+  milestone: 3
+  baseline_ids: []
+  blocked_by: []
+  runs: []
+  limitations: []
+- experiment_id: E101
+  hypothesis_id: H2
+  title: NLL vs Brier vs NLL+coherence objectives
+  description: Placeholder ablation.
+  status: PLANNED
+  milestone: 2
+  baseline_ids: []
+  blocked_by: []
+  runs: []
+  limitations: []
+- experiment_id: E102
+  hypothesis_id: H3
+  title: Fast-only vs always-reason vs entropy vs random vs learned routing (matched budget)
+  description: Placeholder ablation.
+  status: PLANNED
+  milestone: 4
+  baseline_ids: []
+  blocked_by: []
+  runs: []
+  limitations: []
+- experiment_id: E103
+  hypothesis_id: H4
+  title: OOD generalization (held-out templates B, depth 16-32)
+  description: Placeholder; uses sealed ood_test only in confirmatory phase.
+  status: PLANNED
+  milestone: 5
+  baseline_ids: []
+  blocked_by: []
+  runs: []
+  limitations: []

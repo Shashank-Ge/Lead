@@ -1,0 +1,227 @@
+{
+  "by_event_depth": {
+    "0": {
+      "accuracy": 1.0,
+      "brier": 1.2500000000718891e-12,
+      "n": 16,
+      "nll": 1.000000500029089e-06
+    },
+    "1": {
+      "accuracy": 1.0,
+      "brier": 1.2500000000718891e-12,
+      "n": 36,
+      "nll": 1.0000005000290895e-06
+    },
+    "2": {
+      "accuracy": 1.0,
+      "brier": 1.250000000071889e-12,
+      "n": 149,
+      "nll": 1.000000500029089e-06
+    },
+    "3": {
+      "accuracy": 1.0,
+      "brier": 1.2500000000718891e-12,
+      "n": 42,
+      "nll": 1.0000005000290893e-06
+    },
+    "4": {
+      "accuracy": 1.0,
+      "brier": 1.2500000000718887e-12,
+      "n": 111,
+      "nll": 1.0000005000290893e-06
+    },
+    "5": {
+      "accuracy": 1.0,
+      "brier": 1.2500000000718891e-12,
+      "n": 15,
+      "nll": 1.000000500029089e-06
+    },
+    "8": {
+      "accuracy": 1.0,
+      "brier": 1.2500000000718891e-12,
+      "n": 90,
+      "nll": 1.000000500029089e-06
+    },
+    "9": {
+      "accuracy": 1.0,
+      "brier": 1.2500000000718891e-12,
+      "n": 22,
+      "nll": 1.000000500029089e-06
+    }
+  },
+  "by_family": {
+    "cancellation": {
+      "accuracy": 1.0,
+      "brier": 1.2500000000718891e-12,
+      "n": 37,
+      "nll": 1.0000005000290895e-06
+    },
+    "conditional_update": {
+      "accuracy": 1.0,
+      "brier": 1.2500000000718887e-12,
+      "n": 51,
+      "nll": 1.0000005000290893e-06
+    },
+    "conflicting_observations": {
+      "accuracy": 1.0,
+      "brier": 1.2500000000718891e-12,
+      "n": 47,
+      "nll": 1.0000005000290895e-06
+    },
+    "cross_document": {
+      "accuracy": 1.0,
+      "brier": 1.2500000000718885e-12,
+      "n": 52,
+      "nll": 1.0000005000290893e-06
+    },
+    "dependent_updates": {
+      "accuracy": 1.0,
+      "brier": 1.2500000000718891e-12,
+      "n": 41,
+      "nll": 1.000000500029089e-06
+    },
+    "distractor_heavy": {
+      "accuracy": 1.0,
+      "brier": 1.2500000000718891e-12,
+      "n": 34,
+      "nll": 1.0000005000290893e-06
+    },
+    "missing_information": {
+      "accuracy": 1.0,
+      "brier": 1.2500000000718891e-12,
+      "n": 39,
+      "nll": 1.0000005000290897e-06
+    },
+    "multi_entity": {
+      "accuracy": 1.0,
+      "brier": 1.2500000000718891e-12,
+      "n": 34,
+      "nll": 1.0000005000290893e-06
+    },
+    "out_of_order": {
+      "accuracy": 1.0,
+      "brier": 1.2500000000718891e-12,
+      "n": 32,
+      "nll": 1.000000500029089e-06
+    },
+    "point_in_time": {
+      "accuracy": 1.0,
+      "brier": 1.2500000000718891e-12,
+      "n": 26,
+      "nll": 1.000000500029089e-06
+    },
+    "property_overwrite": {
+      "accuracy": 1.0,
+      "brier": 1.2500000000718891e-12,
+      "n": 22,
+      "nll": 1.000000500029089e-06
+    },
+    "stale_summary": {
+      "accuracy": 1.0,
+      "brier": 1.2500000000718891e-12,
+      "n": 31,
+      "nll": 1.0000005000290889e-06
+    },
+    "temporary_expiry": {
+      "accuracy": 1.0,
+      "brier": 1.2500000000718891e-12,
+      "n": 35,
+      "nll": 1.0000005000290893e-06
+    }
+  },
+  "calibration": {
+    "ece_adaptive_15": 1.0000000000287557e-06,
+    "ece_classwise_15": 3.9999999996644705e-07,
+    "ece_top_label_15": 9.999999996956888e-07,
+    "mean_confidence": 0.9999990000000003,
+    "reliability": [
+      {
+        "accuracy": 1.0,
+        "confidence": 0.9999990000000003,
+        "count": 481,
+        "hi": 0.999999,
+        "lo": 0.999999
+      }
+    ]
+  },
+  "efficiency": {
+    "batch_size": 1,
+    "concurrency": 1,
+    "cost_per_1k_decisions": null,
+    "cost_per_correct": null,
+    "cost_usd": null,
+    "environment": {
+      "cpu_count": 4,
+      "machine": "x86_64",
+      "numpy": "2.5.5",
+      "platform": "Linux-6.8.0-1070-azure-x86_64-with-glibc2.39",
+      "python": "3.14.2"
+    },
+    "failure_rate": 0.0,
+    "gpu_memory": null,
+    "latency_ms": {
+      "cold": {
+        "mean": null,
+        "p50": null,
+        "p95": null,
+        "p99": null
+      },
+      "n": 481,
+      "warm": {
+        "mean": 0.039772297295637,
+        "p50": 0.03258100014136289,
+        "p95": 0.082965000274271,
+        "p99": 0.13215120015956924
+      },
+      "warmup": 0
+    },
+    "measurement": "local_end_to_end",
+    "throughput_per_s": 18240.85082931091,
+    "timeout_rate": 0.0
+  },
+  "full_coverage": {
+    "accuracy": 1.0,
+    "answerable": {
+      "accuracy": 1.0,
+      "brier": 1.2500000000718891e-12,
+      "n": 436,
+      "nll": 1.000000500029089e-06
+    },
+    "balanced_accuracy_by_option_position": 1.0,
+    "brier": 1.250000000071889e-12,
+    "macro_f1_by_option_position": 1.0,
+    "nll": {
+      "clipped": 0,
+      "nll": 1.000000500029089e-06
+    },
+    "unanswerable": {
+      "accuracy": 1.0,
+      "brier": 1.2500000000718891e-12,
+      "n": 45,
+      "nll": 1.0000005000290895e-06
+    }
+  },
+  "invalid_rate": 0.0,
+  "k_options": 5,
+  "n": 481,
+  "selective": {
+    "acc_at_coverage": {
+      "0.5": 1.0,
+      "0.8": 1.0,
+      "0.9": 1.0
+    },
+    "aurc": 0.0,
+    "coverage_at_risk": {
+      "0.01": 1.0,
+      "0.05": 1.0,
+      "0.1": 1.0
+    },
+    "excess_aurc": 0.0,
+    "high_confidence_error_rate": 0.0,
+    "high_confidence_threshold": 0.9,
+    "oracle_aurc": 0.0
+  },
+  "statuses": {
+    "ok": 481
+  }
+}

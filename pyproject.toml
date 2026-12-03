@@ -2,7 +2,7 @@
 name = "apex-research"
 version = "0.1.0"
 description = "APEX-1: verified temporal-state reasoning and calibrated decision intelligence (research code)"
-requires-python = ">=3.12,<3.13"
+requires-python = ">=3.12"
 dependencies = [
     "numpy>=2.0",
     "scipy>=1.13",

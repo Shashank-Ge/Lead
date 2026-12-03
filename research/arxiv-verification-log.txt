@@ -1,0 +1,28 @@
+# Verified via export.arxiv.org API on 2026-12-03. Format: id|first-version date|title|authors
+2308.11483v1|2023-08-22|Large Language Models Sensitivity to The Order of Options in Multiple-Choice Questions|Pouya Pezeshkpour; Estevam Hruschka
+2306.09983v3|2023-06-16|Evaluating Superhuman Models with Consistency Checks|Lukas Fluri; Daniel Paleka; Florian Tramèr
+1906.02530v2|2019-06-06|Can You Trust Your Model's Uncertainty? Evaluating Predictive Uncertainty Under Dataset Shift|Yaniv Ovadia; Emily Fertig; Jie Ren; Zachary Nado; D Sculley; Sebastian Nowozin et al.
+1705.08500v2|2017-05-23|Selective Classification for Deep Neural Networks|Yonatan Geifman; Ran El-Yaniv
+1706.04599v2|2017-06-14|On Calibration of Modern Neural Networks|Chuan Guo; Geoff Pleiss; Yu Sun; Kilian Q. Weinberger
+2610.35826v3|2026-10-26|Understanding Jev-Style System One Models: Does Structure Reduce Selection Bias?|Mingyang Song; Mao Zheng; Zhiyuan Ma; Xinpeng Zhou
+2610.33775v2|2026-10-24|The Hitchhiker's Guide to System 1 Models: Fast Decision-Making Beyond LLMS|Haggai Roitman
+2610.17205v2|2026-10-12|Releasing the Inner Jev: A Simple Recipe for Open Decision Models|Jonathan Geuter; Andrew Cheng; David Alvarez-Melis
+1910.12656v1|2019-10-28|Beyond temperature scaling: Obtaining well-calibrated multiclass probabilities with Dirichlet calibration|Meelis Kull; Miquel Perello-Nieto; Markus Kängsepp; Telmo Silva Filho; Hao Song; Peter Flach
+2102.09690v2|2021-02-19|Calibrate Before Use: Improving Few-Shot Performance of Language Models|Tony Z. Zhao; Eric Wallace; Shi Feng; Dan Klein; Sameer Singh
+2106.15110v2|2021-06-29|Time-Aware Language Models as Temporal Knowledge Bases|Bhuwan Dhingra; Jeremy R. Cole; Julian Martin Eisenschlos; Daniel Gillick; Jacob Eisenstein; William W. Cohen
+1909.10155v2|2019-09-23|Verified Uncertainty Calibration|Ananya Kumar; Percy Liang; Tengyu Ma
+1502.05698v10|2015-02-19|Towards AI-Complete Question Answering: A Set of Prerequisite Toy Tasks|Jason Weston; Antoine Bordes; Sumit Chopra; Alexander M. Rush; Bart van Merriënboer; Armand Joulin et al.
+2609.26758v3|2026-09-22|Type-Safe Is Not Error-Free: Typed Decision Models Follow the Option Name, Not the Definition Bound to It|Yu Sun; Junhao Xu; Jiajia Shi; Zijin Yang
+2611.31533v1|2026-11-23|JevBench: Metamorphic Coherence Testing for Typed Probabilistic Decision Models|Chen Feng
+2107.07511v6|2021-07-15|A Gentle Introduction to Conformal Prediction and Distribution-Free Uncertainty Quantification|Anastasios N. Angelopoulos; Stephen Bates
+2006.01862v3|2020-06-02|Consistent Estimators for Learning to Defer to an Expert|Hussein Mozannar; David Sontag
+1709.01686v1|2017-09-06|BranchyNet: Fast Inference via Early Exiting from Deep Neural Networks|Surat Teerapittayanon; Bradley McDanel; H. T. Kung
+2611.15592v5|2026-11-11|Small Heads, Strong Decisions: A Controlled Study of Typed-Decision Models|Ritvik Rastogi; Elvis Saravia
+2305.02363v2|2023-05-03|Entity Tracking in Language Models|Najoung Kim; Sebastian Schuster
+1904.01685v2|2019-04-02|Measuring Calibration in Deep Learning|Jeremy Nixon; Mike Dusenberry; Ghassen Jerfel; Timothy Nguyen; Jeremiah Liu; Linchuan Zhang et al.
+2108.06314v5|2021-08-13|A Dataset for Answering Time-Sensitive Questions|Wenhu Chen; Xinyi Wang; William Yang Wang
+1603.08983v6|2016-03-29|Adaptive Computation Time for Recurrent Neural Networks|Alex Graves
+2408.03314v1|2024-08-06|Scaling LLM Test-Time Compute Optimally can be More Effective than Scaling Model Parameters|Charlie Snell; Jaehoon Lee; Kelvin Xu; Aviral Kumar
+1701.06538v1|2017-01-23|Outrageously Large Neural Networks: The Sparsely-Gated Mixture-of-Experts Layer|Noam Shazeer; Azalia Mirhoseini; Krzysztof Maziarz; Andy Davis; Quoc Le; Geoffrey Hinton et al.
+2406.09170v1|2024-06-13|Test of Time: A Benchmark for Evaluating LLMs on Temporal Reasoning|Bahare Fatemi; Mehran Kazemi; Anton Tsitsulin; Karishma Malkan; Jinyeong Yim; John Palowitch et al.
+2609.37647v2|2026-09-29|Evaluating and Benchmarking the System One Model Jev|Tobias Deußer; Rajkumar Ramamurthy; Lorenz Sparrenberg; Rafet Sifa

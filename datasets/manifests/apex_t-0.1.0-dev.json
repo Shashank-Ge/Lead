@@ -1,0 +1,114 @@
+{
+  "config_file": "/workspaces/Lead_noetaxis/configs/apex_t.yaml",
+  "dataset": "apex-t",
+  "dataset_version": "0.1.0-dev",
+  "exact_duplicates_removed": 0,
+  "generator_version": "0.1.0",
+  "splits": {
+    "calibration": {
+      "families": {
+        "cancellation": 39,
+        "conditional_update": 36,
+        "conflicting_observations": 52,
+        "cross_document": 45,
+        "dependent_updates": 47,
+        "distractor_heavy": 35,
+        "missing_information": 40,
+        "multi_entity": 38,
+        "out_of_order": 29,
+        "point_in_time": 46,
+        "property_overwrite": 32,
+        "stale_summary": 27,
+        "temporary_expiry": 66
+      },
+      "fingerprint": "ab25812e340c9ad0293ddc49455b7af4007a57d072abee040b2535a268b4a948",
+      "n": 532,
+      "path": "/workspaces/Lead_noetaxis/datasets/generated/apex_t/calibration.jsonl",
+      "sealed": false
+    },
+    "development": {
+      "families": {
+        "cancellation": 37,
+        "conditional_update": 51,
+        "conflicting_observations": 47,
+        "cross_document": 52,
+        "dependent_updates": 41,
+        "distractor_heavy": 34,
+        "missing_information": 39,
+        "multi_entity": 34,
+        "out_of_order": 32,
+        "point_in_time": 26,
+        "property_overwrite": 22,
+        "stale_summary": 31,
+        "temporary_expiry": 35
+      },
+      "fingerprint": "23607fa79d6b508cf2201db8f5874168ca2d8b32374a2184d74672b2e381e56c",
+      "n": 481,
+      "path": "/workspaces/Lead_noetaxis/datasets/generated/apex_t/development.jsonl",
+      "sealed": false
+    },
+    "ood_test": {
+      "families": {
+        "cancellation": 60,
+        "conditional_update": 60,
+        "conflicting_observations": 60,
+        "cross_document": 60,
+        "dependent_updates": 60,
+        "distractor_heavy": 60,
+        "missing_information": 60,
+        "multi_entity": 60,
+        "out_of_order": 60,
+        "point_in_time": 60,
+        "property_overwrite": 60,
+        "stale_summary": 60,
+        "temporary_expiry": 60
+      },
+      "fingerprint": "6b3de0a6fe3327f0bace5c11a43157a9846ca4ccb3d7b6b9ad1fa69f9a978bd3",
+      "n": 780,
+      "path": "/workspaces/Lead_noetaxis/datasets/sealed/apex_t/ood_test.jsonl",
+      "sealed": true
+    },
+    "test": {
+      "families": {
+        "cancellation": 68,
+        "conditional_update": 68,
+        "conflicting_observations": 65,
+        "cross_document": 77,
+        "dependent_updates": 82,
+        "distractor_heavy": 79,
+        "missing_information": 81,
+        "multi_entity": 92,
+        "out_of_order": 95,
+        "point_in_time": 82,
+        "property_overwrite": 100,
+        "stale_summary": 76,
+        "temporary_expiry": 71
+      },
+      "fingerprint": "8310e6ea42b20c25d9e73e0011bef497566e50190d40171a7cb54468cb13af90",
+      "n": 1036,
+      "path": "/workspaces/Lead_noetaxis/datasets/sealed/apex_t/test.jsonl",
+      "sealed": true
+    },
+    "train": {
+      "families": {
+        "cancellation": 256,
+        "conditional_update": 245,
+        "conflicting_observations": 236,
+        "cross_document": 226,
+        "dependent_updates": 230,
+        "distractor_heavy": 252,
+        "missing_information": 240,
+        "multi_entity": 236,
+        "out_of_order": 244,
+        "point_in_time": 246,
+        "property_overwrite": 246,
+        "stale_summary": 266,
+        "temporary_expiry": 228
+      },
+      "fingerprint": "6376229cd65377a20525a032d53497f34cb93d07151a3ae853643087db4169e8",
+      "n": 3151,
+      "path": "/workspaces/Lead_noetaxis/datasets/generated/apex_t/train.jsonl",
+      "sealed": false
+    }
+  }
+}

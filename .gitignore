@@ -7,3 +7,19 @@ build/
 data/*.csv
 results/
 /prompts
+# APEX-1
+.env
+*.env
+!.env.example
+*credentials*
+artifacts/
+datasets/sealed/
+datasets/generated/
+reports/runs/
+*.ckpt
+*.safetensors
+*.pt
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+.hypothesis/

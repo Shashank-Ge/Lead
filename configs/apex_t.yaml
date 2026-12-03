@@ -1,0 +1,26 @@
+# APEX-T development build (Milestone 1). Small by design.
+# The in-distribution pool is split by structure hash into train/dev/calib/test.
+# test and ood_test are written to datasets/sealed/ (gitignored) and must not be
+# read during development.
+dataset:
+  name: apex-t
+  version: "0.1.0-dev"
+
+pools:
+  - name: id
+    seed: "apex-t-id-v1"
+    per_family: 400
+    template_set: A
+    depths: [1, 2, 4, 8]
+    distractors: [0, 2, 4, 8]
+    entities: [2, 3, 4]
+    dependency_depths: [1, 2, 3]
+  - name: ood
+    seed: "apex-t-ood-v1"
+    per_family: 60
+    template_set: B          # held-out paraphrase templates
+    depths: [16, 32]         # longer histories than in-distribution
+    distractors: [8, 16]
+    entities: [3, 4]
+    dependency_depths: [3, 4]
+    fixed_split: ood_test
