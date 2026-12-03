@@ -1,0 +1,71 @@
+{
+  "benchmark": "APEX-T",
+  "created_at": "2026-12-03T15:58:59.118931+00:00",
+  "files": {
+    "apex/data/build.py": "11fdbad570dd93a1d3a508900b785d1901a1705d1cb90c45216ded0d4d3b8610",
+    "apex/data/contamination.py": "77ab49e847294ea625270657e6d050479d0d1dde8ebb12465832529b5232a38c",
+    "apex/data/event_generator.py": "1ff3478ecf426c2c647771557d038f592a318ca47fda7e204207b4be7e1b88f4",
+    "apex/data/question_generator.py": "6e78d0ceb054bb164e8fe95533e5ce7aef2067df26f3561ad77e9de03af1fb30",
+    "apex/data/reference_replay.py": "8082486fda98be951ca924f0b91a8ed74f56455d06c2edcbbbaab97aad3465b7",
+    "apex/data/renderers.py": "149acc3ced90219f0c7fb50dd8c97c44fc195855f8baa6ccc61ccb9d14b8ac2d",
+    "apex/data/splitter.py": "c8cdf6932cf455690647dcd98f9779b3ebda4c46a2c591e79a3cceae1de4c7ab",
+    "apex/data/state_machine.py": "6f07640ce732c4b67816811c6e8e3165f528544cc64085b1be0d0a9ced70aeb6",
+    "apex/data/validation.py": "a73dcc7c1d6734ae65e8bd788142b648c71b38c3e0f2d9d90a1bbe7f112b66a8",
+    "apex/evaluation/calibration.py": "759f04bd1c2fa0402b63a136370e4b5a95adb40c07ac56f996a8d371942ec6d1",
+    "apex/evaluation/coherence.py": "9a923c95bdf9694da574e94d3df97810388a302e7a643fbf48b60352abfa9f18",
+    "apex/evaluation/metrics.py": "6b0c357576276b79433b043752af64ad49b2e293f298101c81dd208a3abf78be",
+    "apex/evaluation/profiling.py": "7edfa657a315a8891b20e666f558e278c824c842529486145b0302aa9ae5dd21",
+    "apex/evaluation/runner.py": "4580fb3420e2b25a4df02b759abb7357d2665b03c9e6f0ae4f56c9881df6e3a3",
+    "apex/evaluation/selective.py": "3032f8c37245715c8fab0bc809d50af4f19cbfd36657be81338b5fbb4d08729e",
+    "apex/evaluation/statistics.py": "b22d34022a31a18daf9d568769100faebf34232c20851d566f5bc5968a7c3ed7",
+    "apex/schemas/dataset.py": "4f3dd8450c12fef3e3256478046de478eb447e3cc9123519c022e1623585ca2b",
+    "apex/schemas/decision.py": "c194263a8fc79bef30efb492ec6a3e30b3f1c30b3624ce6a2cd5945c69a9d09f",
+    "apex/schemas/prediction.py": "9ffff45d21fb4cf699d8ad56b2fda1aad1d418671e2bef290ade235f2eaba2df",
+    "configs/apex_t.yaml": "7ffbb0c758508437d3f778d41ee3b17aef988d232c38317b6fc873af07f63de3",
+    "configs/project.yaml": "bf3deaa93b3b48dc95ddd6317b8d6fb80b1eaa81ebbb0d811a969e2a33074cb6",
+    "schemas/decision.schema.json": "9f1fd06737545fc293fd791f1f147c219fbd1bd47d2fee1104963610d4be7a0e",
+    "schemas/prediction.schema.json": "4121e3b15c90e093c9f05119592d17565b7edd05fad5b71e8b18a53dcf3023e2",
+    "schemas/request.schema.json": "1ccf6f089e704ba7df2c9eb027405ec73ffa5aa8cc0f57c76cc93d0651a9e2c8"
+  },
+  "generator_version": "0.1.0",
+  "protocol_version": "0.1.0-draft",
+  "schema_version": "1.0.0",
+  "splits": {
+    "calibration": {
+      "fingerprint": "ab25812e340c9ad0293ddc49455b7af4007a57d072abee040b2535a268b4a948",
+      "model_visible_fingerprint": "d142dfa260652fb6395c6763cf1a19fc4ef81a82856eea72d0a6c9795640d8ff",
+      "n": 532,
+      "path": "datasets/generated/apex_t/calibration.jsonl",
+      "sealed": false
+    },
+    "development": {
+      "fingerprint": "23607fa79d6b508cf2201db8f5874168ca2d8b32374a2184d74672b2e381e56c",
+      "model_visible_fingerprint": "49fe920c7921457dd90e10f80f949c673530965242159beb35965edf4bb9c58e",
+      "n": 481,
+      "path": "datasets/generated/apex_t/development.jsonl",
+      "sealed": false
+    },
+    "ood_test": {
+      "fingerprint": "6b3de0a6fe3327f0bace5c11a43157a9846ca4ccb3d7b6b9ad1fa69f9a978bd3",
+      "model_visible_fingerprint": "e512b12b81d8f87ce7f3a40451da5deef078529f10a4aa4b58c4d25a61bcd673",
+      "n": 780,
+      "path": "datasets/sealed/apex_t/ood_test.jsonl",
+      "sealed": true
+    },
+    "test": {
+      "fingerprint": "8310e6ea42b20c25d9e73e0011bef497566e50190d40171a7cb54468cb13af90",
+      "model_visible_fingerprint": "6d824fcdfaabf58581b1a07c411a5a3ca8300a6ab310c5cbf414c5c41b0abfd1",
+      "n": 1036,
+      "path": "datasets/sealed/apex_t/test.jsonl",
+      "sealed": true
+    },
+    "train": {
+      "fingerprint": "6376229cd65377a20525a032d53497f34cb93d07151a3ae853643087db4169e8",
+      "model_visible_fingerprint": "880760bd7a5e05de382a6a23a09613abd7e470a3eade9ac9459c38b3ba71eafd",
+      "n": 3151,
+      "path": "datasets/generated/apex_t/train.jsonl",
+      "sealed": false
+    }
+  },
+  "status": "DRAFT"
+}

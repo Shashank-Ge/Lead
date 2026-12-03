@@ -1,0 +1,8 @@
+# Single source of truth for project identity. Rename here only.
+project:
+  name: APEX-1
+  slug: apex
+  benchmark_name: APEX-T
+  schema_version: "1.0.0"
+  generator_version: "0.1.0"
+  protocol_version: "0.1.0-draft"

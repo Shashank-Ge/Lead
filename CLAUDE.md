@@ -1630,4 +1630,7 @@ Never make a claim stronger than the evidence supporting it.
 
 Build a model that deserves to outperform its competitors.
 
+# Pushing the code to the github
+you (Claude) must not apperar during the commit and push 
+
 # End of project instructions

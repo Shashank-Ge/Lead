@@ -1,0 +1,172 @@
+{
+  "pairs": {
+    "calibration~development": {
+      "exact": 0,
+      "near_duplicates": {
+        "cross_pairs": 0,
+        "max_jaccard": null,
+        "sampled": [
+          532,
+          481
+        ],
+        "threshold": 0.8
+      },
+      "normalized": 0,
+      "program": 0,
+      "skeleton": 36,
+      "structure": 0
+    },
+    "calibration~ood_test": {
+      "exact": 0,
+      "near_duplicates": {
+        "cross_pairs": 0,
+        "max_jaccard": null,
+        "sampled": [
+          532,
+          780
+        ],
+        "threshold": 0.8
+      },
+      "normalized": 0,
+      "program": 0,
+      "skeleton": 1,
+      "structure": 0
+    },
+    "calibration~test": {
+      "exact": 0,
+      "near_duplicates": {
+        "cross_pairs": 0,
+        "max_jaccard": null,
+        "sampled": [
+          532,
+          1036
+        ],
+        "threshold": 0.8
+      },
+      "normalized": 0,
+      "program": 0,
+      "skeleton": 53,
+      "structure": 0
+    },
+    "calibration~train": {
+      "exact": 0,
+      "near_duplicates": {
+        "cross_pairs": 0,
+        "max_jaccard": null,
+        "sampled": [
+          532,
+          1500
+        ],
+        "threshold": 0.8
+      },
+      "normalized": 0,
+      "program": 0,
+      "skeleton": 80,
+      "structure": 0
+    },
+    "development~ood_test": {
+      "exact": 0,
+      "near_duplicates": {
+        "cross_pairs": 0,
+        "max_jaccard": null,
+        "sampled": [
+          481,
+          780
+        ],
+        "threshold": 0.8
+      },
+      "normalized": 0,
+      "program": 0,
+      "skeleton": 1,
+      "structure": 0
+    },
+    "development~test": {
+      "exact": 0,
+      "near_duplicates": {
+        "cross_pairs": 0,
+        "max_jaccard": null,
+        "sampled": [
+          481,
+          1036
+        ],
+        "threshold": 0.8
+      },
+      "normalized": 0,
+      "program": 0,
+      "skeleton": 55,
+      "structure": 0
+    },
+    "development~train": {
+      "exact": 0,
+      "near_duplicates": {
+        "cross_pairs": 0,
+        "max_jaccard": null,
+        "sampled": [
+          481,
+          1500
+        ],
+        "threshold": 0.8
+      },
+      "normalized": 0,
+      "program": 0,
+      "skeleton": 88,
+      "structure": 0
+    },
+    "ood_test~test": {
+      "exact": 0,
+      "near_duplicates": {
+        "cross_pairs": 0,
+        "max_jaccard": null,
+        "sampled": [
+          780,
+          1036
+        ],
+        "threshold": 0.8
+      },
+      "normalized": 0,
+      "program": 0,
+      "skeleton": 1,
+      "structure": 0
+    },
+    "ood_test~train": {
+      "exact": 0,
+      "near_duplicates": {
+        "cross_pairs": 0,
+        "max_jaccard": null,
+        "sampled": [
+          780,
+          1500
+        ],
+        "threshold": 0.8
+      },
+      "normalized": 0,
+      "program": 0,
+      "skeleton": 1,
+      "structure": 0
+    },
+    "test~train": {
+      "exact": 0,
+      "near_duplicates": {
+        "cross_pairs": 0,
+        "max_jaccard": null,
+        "sampled": [
+          1036,
+          1500
+        ],
+        "threshold": 0.8
+      },
+      "normalized": 0,
+      "program": 0,
+      "skeleton": 127,
+      "structure": 0
+    }
+  },
+  "scope_note": "Within-project leakage only. Upstream pretraining contamination of third-party models is unknown and cannot be audited here.",
+  "splits": {
+    "calibration": 532,
+    "development": 481,
+    "ood_test": 780,
+    "test": 1036,
+    "train": 3151
+  }
+}

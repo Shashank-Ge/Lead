@@ -1,0 +1,74 @@
+{
+  "actual_cost_usd": 0.0,
+  "artifacts": [
+    {
+      "kind": "report",
+      "path": "experiments/runs/E012/20261203T155911Z-c37b1bc6/contamination-audit.json",
+      "sha256": "761d1dd02786437e691f8ec81025a831ad9a84d90e5d64743c680359700c0696"
+    }
+  ],
+  "completed_at": "2026-12-03T15:59:11.564528+00:00",
+  "config": {
+    "audit": "contamination",
+    "detectors": [
+      "exact",
+      "normalized",
+      "near(minhash,0.8,digits-masked)",
+      "structure",
+      "program",
+      "skeleton"
+    ],
+    "near_sample": 1500
+  },
+  "config_hash": "c37b1bc62dc1399743d0665246e1afb9cc0bd645d58dd782ebe23eec544ffc98",
+  "dataset": {
+    "name": "apex-t",
+    "splits": {
+      "calibration": 532,
+      "development": 481,
+      "ood_test": 780,
+      "test": 1036,
+      "train": 3151
+    },
+    "version": "0.1.0-dev"
+  },
+  "dependencies": {
+    "PyYAML": "6.0.4",
+    "numpy": "2.5.5",
+    "pyarrow": "26.0.1",
+    "pydantic": "2.14.4",
+    "scikit-learn": "1.9.1",
+    "scipy": "1.18.1"
+  },
+  "estimated_cost_usd": 0.0,
+  "experiment_id": "E012",
+  "git": {
+    "commit": "ea28af8ddf8251ca82ed0d925f4892eee42f1ee3",
+    "dirty": true
+  },
+  "gpu_hours": 0.0,
+  "hardware": {
+    "cpu_count": 4,
+    "gpu": null,
+    "machine": "x86_64",
+    "platform": "Linux-6.8.0-1070-azure-x86_64-with-glibc2.39",
+    "python": "3.14.2"
+  },
+  "limitations": [
+    "within-project only; upstream pretraining contamination unknown",
+    "near-dup check samples <=1500 per split",
+    "skeleton overlaps expected for shallow programs; reported, not treated as leakage"
+  ],
+  "metrics": {
+    "near_dup_cross_pairs_at_0.8": 0,
+    "strict_cross_split_overlaps": 0
+  },
+  "notes": "",
+  "precision": "float64 (CPU, numpy/scikit-learn)",
+  "random_seeds": [
+    0
+  ],
+  "run_id": "20261203T155911Z-c37b1bc6",
+  "started_at": "2026-12-03T15:59:11.536955+00:00",
+  "status": "COMPLETED"
+}
