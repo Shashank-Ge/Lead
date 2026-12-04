@@ -1,0 +1,31 @@
+# Benchmarks for APEX-1 evaluation. Only APEX-T is built; external entries are CANDIDATES
+# whose exact revisions/licences must be verified and frozen before use (status field).
+apex_t:
+  version: "0.1.0-dev"
+  config: configs/apex_t.yaml
+  status: built (development); test/ood procedurally sealed, NOT secret (public repo)
+  primary: true
+external_candidates:
+  - name: OpenDecisions
+    source: "Geuter, Cheng & Alvarez-Melis 2026, arXiv:2610.17205"
+    role: general typed-decision capability vs Jev / open decision models
+    status: CANDIDATE - availability, licence, revision unverified
+  - name: JevBench (metamorphic coherence)
+    source: "Feng 2026, arXiv:2611.31533 (JevBench-240 / JevBench-mini)"
+    role: H2 coherence endpoint (label-free metamorphic relations)
+    status: CANDIDATE - name collides with an unrelated JevBench leaderboard; package revision unverified
+  - name: Test of Time
+    source: "Fatemi et al. 2024, arXiv:2406.09170"
+    role: external temporal-reasoning transfer (H4 real-world-ish check)
+    status: CANDIDATE - licence/revision unverified
+  - name: TimeQA
+    source: "Chen, Wang & Wang 2021, arXiv:2108.06314"
+    role: time-sensitive QA over real text; transfer check
+    status: CANDIDATE - licence/revision unverified
+  - name: bAbI (tasks with state tracking)
+    source: "Weston et al. 2015, arXiv:1502.05698"
+    role: sanity/legacy comparison only (known to be template-solvable)
+    status: CANDIDATE
+rejected_for_primary:
+  - {name: MMLU / MMLU-Pro / GPQA / HellaSwag / ARC / WinoGrande, reason: "general knowledge or commonsense; do not measure temporal-state verification; high pretraining-contamination risk. May be reported as general-capability sanity checks only."}
+  - {name: BoolQ / FEVER / StrategyQA / BBH, reason: "not state-tracking; optional secondary sanity checks"}

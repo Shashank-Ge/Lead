@@ -1,0 +1,49 @@
+# Machine-readable mirror of research/preregistration.md. Status: DRAFT (not yet frozen).
+# Freezing happens before ANY sealed-test evaluation; any change after freezing requires a
+# new version and a dated justification in research/preregistration.md.
+version: "0.1-draft"
+status: DRAFT
+alpha_family: 0.05
+multiplicity: holm   # over the confirmatory family {H1, H2a, H3, H4}
+hypotheses:
+  H1:
+    role: primary
+    statement: >-
+      A decision model with explicit temporal-state verification has higher accuracy than the
+      matched baseline on unseen multi-update histories in the discriminative APEX-T families.
+    endpoint: accuracy (full coverage; invalid = incorrect)
+    subset: apex-t sealed test, families in DISCRIMINATIVE_FAMILIES (see preregistration §2)
+    comparator: >-
+      matched end-to-end model (same backbone, data, compute) without the verifier; secondary
+      comparator = learned text-to-event extraction + symbolic solver (pipeline control)
+    effect: delta_T = acc_APEX - acc_comparator
+    h0: "delta_T <= 0"
+    h1: "delta_T > 0"
+    minimum_meaningful_effect: 0.05   # absolute; provisional, revisit after dev power analysis
+    test: one-sided cluster-bootstrap (B=10000, clusters=structure template id), alpha 0.025 one-sided
+    ci: percentile 95% cluster bootstrap
+    sensitivity: [exact McNemar, per-family estimates, OOD split]
+    success: "lower 95% CI bound > 0 AND point estimate >= 0.05 AND Holm-adjusted p < 0.05"
+    failure: "upper 95% CI bound < 0.05 (effect smaller than meaningful) or CI includes 0"
+  H2:
+    role: secondary
+    statement: >-
+      Coherence-aware training improves NLL/Brier and logical-consistency pass rate without
+      materially degrading accuracy.
+    endpoints: [nll, brier, coherence_pass_rate]
+    non_inferiority_margin_accuracy: 0.01
+    note: coherence alone is insufficient (uniform predictor is perfectly coherent)
+  H3:
+    role: secondary
+    statement: >-
+      Learned routing improves accuracy at matched mean compute vs fast-only, always-reason,
+      entropy-threshold and random routing; oracle routing is reported as an upper bound.
+    endpoint: accuracy at matched compute budget; Pareto frontier (accuracy vs cost)
+  H4:
+    role: secondary
+    statement: >-
+      The structured state representation generalizes to OOD: held-out templates (set B),
+      longer histories (16-32), unseen entity/property combinations, distractor-heavy inputs.
+    endpoint: accuracy on sealed ood_test; gap to in-distribution accuracy
+exclusions:
+  - none at example level; invalid/timeout/refusal are scored as incorrect, never excluded
