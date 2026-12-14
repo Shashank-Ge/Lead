@@ -15,9 +15,10 @@
   --card:#faf8f3;
   --ink:#16140f;
   --ink-2:#3a362d;
-  --mute:#6f6959;
+  --mute:#615b4c;
+  --c1-text:#b8361d;
   --rule:#d8d0bf;
-  --rule-2:#c6bca6;
+  --rule-2:#a89f88;
   --c0:#1d5c78;       /* class 0 */
   --c0-soft:#cfdfe5;
   --c1:#d4452a;       /* class 1 */
@@ -29,7 +30,7 @@
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:72px}
-body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--serif);font-size:19px;line-height:1.55;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+body{overflow-x:clip;margin:0;background:var(--paper);color:var(--ink);font-family:var(--serif);font-size:19px;line-height:1.55;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
 a{color:inherit}
 ::selection{background:var(--c1);color:#fff}
 .wrap{max-width:var(--maxw);margin:0 auto;padding:0 32px}
@@ -73,7 +74,7 @@ h1 em{font-style:italic;color:var(--c1);font-weight:340}
 /* ---------- sections ---------- */
 section{padding:92px 0 20px}
 .shead{display:grid;grid-template-columns:200px 1fr;gap:32px;margin-bottom:44px}
-.shead .idx{font-family:var(--mono);font-size:12px;color:var(--c1);letter-spacing:.08em;padding-top:14px}
+.shead .idx{font-family:var(--mono);font-size:12px;color:var(--c1-text);letter-spacing:.08em;padding-top:14px}
 h2{font-weight:380;font-size:clamp(32px,4vw,52px);line-height:1.04;letter-spacing:-.02em;margin:0 0 14px;max-width:18em;font-variation-settings:"opsz" 60}
 .shead p{margin:0;color:var(--ink-2);max-width:38em}
 code,.code{font-family:var(--mono);font-size:.82em;background:var(--paper-2);padding:.08em .34em;border-radius:2px}
@@ -81,11 +82,12 @@ code,.code{font-family:var(--mono);font-size:.82em;background:var(--paper-2);pad
 /* ---------- lab ---------- */
 .lab{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:28px;align-items:start}
 .card{background:var(--card);border:1px solid var(--rule-2)}
-.card .ch{display:flex;justify-content:space-between;align-items:baseline;padding:12px 18px;border-bottom:1px solid var(--rule);font-family:var(--mono);font-size:11.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--mute)}
+.card .ch span{white-space:nowrap}
+.card .ch{gap:12px;display:flex;justify-content:space-between;align-items:baseline;padding:12px 18px;border-bottom:1px solid var(--rule);font-family:var(--mono);font-size:11.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--mute)}
 .card .ch b{color:var(--ink);font-weight:500}
 .card .cb{padding:16px 18px}
 .stack{display:grid;gap:20px}
-#field{width:100%;aspect-ratio:1;display:block;cursor:crosshair;touch-action:none}
+#field{width:100%;max-width:660px;margin:0 auto;aspect-ratio:1;display:block;cursor:crosshair;touch-action:none}
 .fieldWrap{padding:0;position:relative}
 .legend{display:flex;flex-wrap:wrap;gap:6px 20px;font-family:var(--sans);font-size:12.5px;color:var(--ink-2);padding:12px 18px;border-top:1px solid var(--rule)}
 .legend span{display:inline-flex;align-items:center;gap:7px}
@@ -99,8 +101,11 @@ code,.code{font-family:var(--mono);font-size:.82em;background:var(--paper-2);pad
 .tbtn:hover{background:var(--ink);color:var(--paper)}
 .tbtn.primary{background:var(--ink);color:var(--paper);min-width:104px;justify-content:center}
 .tbtn.primary:hover{background:var(--c1);border-color:var(--c1)}
+.tbtn:active,.seg button:active,.tab:active,.preset:active{transform:translateY(1px)}
+.dsnote{min-height:3.2em;margin:14px 0 0;padding-top:12px;border-top:1px solid var(--rule);font-family:var(--sans);font-size:13px;line-height:1.5;color:var(--ink-2)}
+.dsnote b{color:var(--c1-text);font-weight:600}
 .tbtn svg{width:11px;height:11px;fill:currentColor}
-.iter{margin-left:auto;font-family:var(--mono);font-size:12.5px;color:var(--ink-2);font-variant-numeric:tabular-nums}
+.iter{white-space:nowrap;margin-left:auto;font-family:var(--mono);font-size:12.5px;color:var(--ink-2);font-variant-numeric:tabular-nums}
 .iter b{font-weight:500;color:var(--ink)}
 .prog{height:3px;background:var(--rule);position:relative}
 .prog i{position:absolute;inset:0 auto 0 0;background:var(--c1);width:0}
@@ -115,7 +120,8 @@ input[type=range]::-moz-range-track{height:2px;background:var(--rule-2)}
 input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:14px;border-radius:50%;background:var(--ink);border:3px solid var(--card);box-shadow:0 0 0 1px var(--ink);margin-top:-6px}
 input[type=range]::-moz-range-thumb{width:8px;height:8px;border-radius:50%;background:var(--ink);border:3px solid var(--card);box-shadow:0 0 0 1px var(--ink)}
 input[type=range]:hover::-webkit-slider-thumb{background:var(--c1);box-shadow:0 0 0 1px var(--c1)}
-.seg{display:flex;border:1px solid var(--ink);border-radius:2px;overflow:hidden;grid-column:2/4}
+.seg{display:flex;border:1px solid var(--ink);border-radius:2px;grid-column:2/4}
+.seg button:focus-visible{outline-offset:-3px}
 .seg button{flex:1;font-family:var(--sans);font-size:12.5px;padding:7px 4px;border:0;border-right:1px solid var(--ink);background:var(--card);color:var(--ink);cursor:pointer}
 .seg button:last-child{border-right:0}
 .seg button:hover{background:var(--paper-2)}
@@ -139,6 +145,7 @@ table.params{width:100%;border-collapse:collapse;font-family:var(--mono);font-si
 .note{font-family:var(--sans);font-size:12.5px;color:var(--mute);margin:12px 0 0;line-height:1.5}
 
 .metrics{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:center}
+.metrics.wide{grid-template-columns:1fr 1.1fr}
 .mgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px 18px}
 .m .v{font-size:32px;line-height:1;font-weight:350;letter-spacing:-.02em;font-variant-numeric:lining-nums tabular-nums}
 .m .k{font-family:var(--sans);font-size:12px;color:var(--mute);margin-top:5px}
@@ -155,7 +162,7 @@ table.params{width:100%;border-collapse:collapse;font-family:var(--mono);font-si
 .step .no{font-size:64px;line-height:.9;font-weight:300;color:var(--c1);letter-spacing:-.03em;font-variant-numeric:lining-nums}
 .step h3{font-size:25px;line-height:1.15;font-weight:420;margin:0 0 10px;letter-spacing:-.01em}
 .step p{margin:0 0 12px;color:var(--ink-2);font-size:18px}
-.eq{font-family:var(--serif);font-size:30px;line-height:1.3;font-style:italic;margin:16px 0;padding:14px 0 14px 18px;border-left:3px solid var(--c1);letter-spacing:.01em}
+.eq{font-family:var(--serif);font-size:clamp(22px,2.3vw,30px);line-height:1.3;font-style:italic;margin:16px 0;padding:14px 0 14px 18px;border-left:3px solid var(--c1);letter-spacing:.01em}
 .eq .u{font-style:normal}
 .frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 .15em;line-height:1.15}
 .frac>span:first-child{border-bottom:1px solid currentColor;padding:0 .2em}
@@ -167,7 +174,7 @@ table.params{width:100%;border-collapse:collapse;font-family:var(--mono);font-si
 .readout .big{font-family:var(--serif);font-size:30px;font-weight:350;line-height:1;letter-spacing:-.01em}
 .readout small{display:block;color:var(--mute);font-size:11px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:4px}
 .wl{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:center;margin-top:14px;font-family:var(--sans);font-size:13px}
-.deriv{font-family:var(--serif);font-size:23px;font-style:italic}
+.deriv{font-family:var(--serif);font-size:23px;font-style:italic;align-self:start}
 .deriv .row{display:grid;grid-template-columns:1fr auto;gap:14px;align-items:center;padding:12px 0;border-top:1px solid var(--rule)}
 .deriv .row:first-child{border-top:0;padding-top:0}
 .deriv .why{font-family:var(--sans);font-style:normal;font-size:12.5px;color:var(--mute);text-align:right;max-width:15em;line-height:1.35}
@@ -177,7 +184,7 @@ table.params{width:100%;border-collapse:collapse;font-family:var(--mono);font-si
 .presets{display:grid;gap:8px;margin-top:14px}
 .preset{display:grid;grid-template-columns:76px 1fr auto;gap:12px;align-items:center;text-align:left;font-family:var(--sans);font-size:14px;background:var(--card);border:1px solid var(--rule-2);padding:12px 14px;cursor:pointer;color:var(--ink)}
 .preset:hover{border-color:var(--ink);background:#fff}
-.preset .lr{font-family:var(--mono);font-size:13px;color:var(--c1)}
+.preset .lr{font-family:var(--mono);font-size:13px;color:var(--c1-text)}
 .preset span.d{color:var(--ink-2);font-size:13.5px}
 .preset svg{width:14px;height:14px;stroke:var(--ink);fill:none;stroke-width:1.6}
 
@@ -199,7 +206,7 @@ table.params{width:100%;border-collapse:collapse;font-family:var(--mono);font-si
 .facts .m .v{font-size:30px}
 
 /* ---------- cpp ---------- */
-.cppgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
+.cppgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start}
 .lesson{padding:24px 26px;background:var(--ink);color:var(--paper)}
 .lesson h3{font-weight:380;font-size:30px;line-height:1.1;letter-spacing:-.015em;margin:0 0 14px}
 .lesson h3 em{color:#f08a73}
@@ -215,7 +222,7 @@ table.params{width:100%;border-collapse:collapse;font-family:var(--mono);font-si
 .codegrid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:0;border:1px solid var(--ink);background:#1b1913;color:#ece6da}
 pre{margin:0;padding:22px 0;font-family:var(--mono);font-size:13.5px;line-height:1.75;overflow-x:auto;counter-reset:ln}
 pre .l{display:block;min-height:1.75em;padding:0 22px 0 58px;position:relative;white-space:pre}
-pre .l:before{counter-increment:ln;content:counter(ln);position:absolute;left:0;width:38px;text-align:right;color:#6a6454}
+pre .l:before{counter-increment:ln;content:counter(ln);position:absolute;left:0;width:38px;text-align:right;color:#8b846f}
 pre .l.hl{background:rgba(212,69,42,.16);box-shadow:inset 3px 0 0 var(--c1)}
 .k{color:#f08a73}.f{color:#9fc7d8}.s{color:#d9c88a}.cm_{color:#8b846f;font-style:italic}.nm{color:#c9d6a0}
 .annot{background:var(--card);color:var(--ink);padding:26px 26px;border-left:1px solid var(--ink)}
@@ -225,10 +232,10 @@ pre .l.hl{background:rgba(212,69,42,.16);box-shadow:inset 3px 0 0 var(--c1)}
 .annot li b{color:var(--ink);font-weight:600}
 .filetable{width:100%;border-collapse:collapse;margin-top:44px;font-size:16px}
 .filetable td{padding:13px 0;border-top:1px solid var(--rule);vertical-align:top}
-.filetable td:first-child{font-family:var(--mono);font-size:13px;width:250px;padding-right:20px;color:var(--c1)}
+.filetable td:first-child{font-family:var(--mono);font-size:13px;width:250px;padding-right:20px;color:var(--c1-text)}
 .filetable td:last-child{color:var(--ink-2)}
 .run{margin-top:44px;background:var(--paper-2);padding:22px 26px;border-left:3px solid var(--ink);font-family:var(--mono);font-size:13.5px;line-height:1.9}
-.run .p{color:var(--c1);user-select:none}
+.run .p{color:var(--c1-text);user-select:none}
 .run .c{color:var(--mute)}
 
 footer{margin-top:110px;border-top:1px solid var(--ink);padding:30px 0 56px;font-family:var(--sans);font-size:13px;color:var(--mute)}
@@ -256,7 +263,18 @@ footer .wrap{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap}
   .stat{padding-bottom:18px}
   nav ul{gap:16px}
 }
+@media (pointer:coarse),(max-width:620px){
+  .seg button{padding:12px 4px;min-height:44px}
+  .tbtn{min-height:44px}
+  nav ul a{padding:12px 4px;display:inline-block}
+  input[type=range]{height:44px}
+  input[type=range]::-webkit-slider-thumb{width:22px;height:22px;margin-top:-10px}
+  input[type=range]::-moz-range-thumb{width:16px;height:16px}
+}
 @media (max-width:620px){
+  .transport{flex-wrap:wrap}
+  .iter{flex-basis:100%;margin-left:0}
+  .card .ch{flex-wrap:wrap;gap:4px 12px}
   body{font-size:17px}
   .wrap{padding:0 18px}
   nav ul{gap:12px}
@@ -264,7 +282,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap}
   .brand span{display:none}
   .filetable td{overflow-wrap:anywhere}
   .filetable code{word-break:break-all}
-  .metrics{grid-template-columns:1fr}
+  .metrics,.metrics.wide{grid-template-columns:1fr}
   .ctl{grid-template-columns:86px 1fr 52px}
   .facts{grid-template-columns:1fr 1fr}
   .filetable td:first-child{width:130px;font-size:12px}
@@ -302,7 +320,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap}
         </div>
       </div>
       <figure class="heroFig" style="margin:0">
-        <canvas id="heroCanvas" aria-label="The sigmoid function with a moving input"></canvas>
+        <canvas id="heroCanvas" role="img" aria-label="The sigmoid function with a moving input"></canvas>
         <div class="cap"><span>&sigma;(z) = 1 / (1 + e<sup>&minus;z</sup>)</span><span id="heroRead">z = 0.00 &rarr; <b>0.500</b></span></div>
       </figure>
     </div>
@@ -329,14 +347,14 @@ footer .wrap{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap}
 
     <div class="lab rv">
       <div class="card">
-        <div class="ch"><span>Feature space &middot; <b id="dsLabel">two blobs</b></span><span>hover to probe P(y=1)</span></div>
-        <div class="fieldWrap"><canvas id="field" aria-label="Scatter plot of the dataset with the learned probability field and decision boundary"></canvas></div>
+        <div class="ch"><span>Feature space &middot; <b id="dsLabel">two blobs</b></span><span id="probeHint">hover to probe P(y=1)</span></div>
+        <div class="fieldWrap"><canvas id="field" role="img" aria-label="Scatter plot of the dataset with the learned probability field and decision boundary"></canvas></div>
         <div class="prog"><i id="prog"></i></div>
         <div class="transport">
           <button class="tbtn primary" id="play"><svg viewBox="0 0 12 12"><path d="M2 1l9 5-9 5z"/></svg><span>Train</span></button>
           <button class="tbtn" id="step" title="Advance one iteration">Step</button>
           <button class="tbtn" id="reset">Reset</button>
-          <div class="iter">iter <b id="iterN">0</b> / 2000</div>
+          <div class="iter" aria-live="off">iter <b id="iterN">0</b> / 2000</div>
         </div>
         <div class="legend">
           <span><i class="dot t0"></i>class 0</span>
@@ -352,7 +370,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap}
           <div class="ch"><span>Setup</span></div>
           <div class="cb">
             <div class="ctl"><label>Dataset</label>
-              <div class="seg" id="dsSeg">
+              <div class="seg" id="dsSeg" role="group" aria-label="Dataset">
                 <button data-ds="blobs" aria-pressed="true">Blobs</button>
                 <button data-ds="moons" aria-pressed="false">Moons</button>
                 <button data-ds="xor" aria-pressed="false">XOR</button>
@@ -362,7 +380,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap}
             <div class="ctl"><label for="noise">Noise</label><input id="noise" type="range" min="0.1" max="1.2" step="0.05" value="0.6"><output id="noiseO">0.60</output></div>
             <div class="ctl"><label for="lr">Learning rate</label><input id="lr" type="range" min="-3" max="0.8" step="0.01" value="-1"><output id="lrO">0.100</output></div>
             <div class="ctl"><label>Speed</label>
-              <div class="seg" id="spSeg">
+              <div class="seg" id="spSeg" role="group" aria-label="Training speed">
                 <button data-sp="1" aria-pressed="false">Slow</button>
                 <button data-sp="4" aria-pressed="true">Normal</button>
                 <button data-sp="16" aria-pressed="false">Fast</button>
@@ -370,13 +388,14 @@ footer .wrap{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap}
               </div>
             </div>
             <div class="ctl"><label for="thr">Threshold</label><input id="thr" type="range" min="0.05" max="0.95" step="0.01" value="0.5"><output id="thrO">0.50</output></div>
+            <p class="dsnote" id="dsNote"></p>
           </div>
         </div>
 
         <div class="card">
           <div class="ch"><span>Binary cross-entropy</span><span id="lossNow">&mdash;</span></div>
           <div class="cb chartwrap">
-            <canvas id="lossChart" aria-label="Training and test loss over iterations"></canvas>
+            <canvas id="lossChart" role="img" aria-label="Training and test loss over iterations"></canvas>
             <div class="key"><span><i></i>train loss</span><span><i class="d"></i>test loss</span></div>
           </div>
         </div>
@@ -385,10 +404,10 @@ footer .wrap{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap}
 
     <div class="lab rv" style="margin-top:28px">
       <div class="card">
-        <div class="ch"><span>Learned parameters</span><span>&nabla;L &amp; last step</span></div>
+        <div class="ch"><span>Learned parameters</span><span>what gradient descent sees</span></div>
         <div class="cb">
           <table class="params">
-            <thead><tr><th></th><th>value</th><th style="width:34%"></th><th>&part;L/&part;&middot;</th><th>step</th></tr></thead>
+            <thead><tr><th></th><th>value</th><th style="width:34%"></th><th title="Slope of the loss with respect to this parameter">gradient</th><th title="How much the parameter moved on the last iteration">last update</th></tr></thead>
             <tbody id="ptable"></tbody>
           </table>
           <p class="note">Each step is <code>&minus;lr &times; gradient</code>. As the loss flattens the gradient &rarr; 0 and the weights stop moving: that is convergence.</p>
@@ -432,7 +451,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap}
           <p style="font-size:16px;color:var(--mute)">The implementation branches on the sign of z so it never exponentiates a large positive number &mdash; that is the whole reason <code>sigmoid()</code> is written with <code>np.where</code>.</p>
         </div>
         <div class="widget">
-          <canvas id="sigCanvas" aria-label="Interactive sigmoid"></canvas>
+          <canvas id="sigCanvas" role="img" aria-label="Interactive sigmoid"></canvas>
           <div class="wl"><label for="zIn">z</label><input id="zIn" type="range" min="-8" max="8" step="0.01" value="1.5"></div>
           <div class="readout">
             <div><small>score z</small><span class="big" id="zV">1.50</span></div>
@@ -451,7 +470,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap}
           <div class="eq">L = &minus;<span class="frac"><span>1</span><span>n</span></span> &Sigma; [ y log &#375; + (1&minus;y) log(1&minus;&#375;) ]</div>
         </div>
         <div class="widget">
-          <canvas id="bceCanvas" aria-label="Cross-entropy loss curves"></canvas>
+          <canvas id="bceCanvas" role="img" aria-label="Cross-entropy loss curves"></canvas>
           <div class="wl"><label for="yhIn">&#375;</label><input id="yhIn" type="range" min="0.005" max="0.995" step="0.005" value="0.2"></div>
           <div class="seg" style="margin-top:12px;grid-column:auto">
             <button id="y1" aria-pressed="true">true label y = 1</button>
@@ -532,7 +551,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap}
         <div class="card">
           <div class="ch"><span>Confusion matrix &amp; metrics</span><span id="rLbl"></span></div>
           <div class="cb">
-            <div class="metrics" style="grid-template-columns:1fr 1.1fr">
+            <div class="metrics wide">
               <div class="mgrid">
                 <div class="m"><div class="v" id="rAcc"></div><div class="k">accuracy</div></div>
                 <div class="m"><div class="v" id="rF1"></div><div class="k">F1</div></div>
@@ -707,6 +726,12 @@ function drawSigmoid(cv, z, opt = {}) {
 })();
 
 /* ============ LAB ============ */
+const NOTES = {
+  blobs: '<b>Easy case.</b> Two clouds a straight line can split; the few errors are points that overlap.',
+  moons: '<b>Curved classes.</b> A straight line gets most points right but cannot follow the bend.',
+  xor: '<b>Impossible for one line.</b> No straight boundary separates XOR: watch the loss refuse to fall and accuracy hover near 50%. This is the limit of a linear model.',
+  circles: '<b>Impossible for one line.</b> One class sits inside the other, so no straight boundary works. The model can only guess: that is why logistic regression needs feature engineering here.'
+};
 const NAMES = { blobs: 'two blobs', moons: 'two moons', xor: 'XOR', circles: 'concentric rings' };
 function rng(a) { return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
 
@@ -741,6 +766,7 @@ function reset(newData) {
   if (newData || !S.data) S.data = makeData(S.ds, S.noise, S.seed);
   S.iter = 0; S.w = [0, 0]; S.b = 0; S.grad = [0, 0, 0]; S.delta = [0, 0, 0]; S.hist = []; S.thist = []; S.dirty = true;
   if (typeof setPlaying === 'function') setPlaying(S.running);
+  const dn = document.getElementById('dsNote'); if (dn) dn.innerHTML = NOTES[S.ds];
 }
 function stepOnce() {
   const { Xtr, ytr } = S.data, n = Xtr.length; let d0 = 0, d1 = 0, db = 0, L = 0;
@@ -804,6 +830,7 @@ function drawField() {
     ctx.beginPath(); ctx.arc(x, y, 4.2, 0, 7); ctx.fillStyle = C.card; ctx.fill(); ctx.lineWidth = 2; ctx.strokeStyle = col(yte[i]); ctx.stroke();
     if (S.iter && wrong(p, yte[i])) { ctx.beginPath(); ctx.arc(x, y, 7, 0, 7); ctx.lineWidth = 1.1; ctx.strokeStyle = C.ink; ctx.stroke(); }
   }
+  if (!S.mouse && !S.probed) { ctx.font = '11px ' + css('--mono'); ctx.textAlign = 'left'; ctx.textBaseline = 'bottom'; ctx.fillStyle = 'rgba(22,20,15,.6)'; ctx.fillText(matchMedia('(pointer:coarse)').matches ? 'touch to probe P(y=1)' : 'hover to probe P(y=1)', 30, h - 22); }
   // probe
   if (S.mouse) {
     const mx = S.mouse.x, my = S.mouse.y, x = LO + mx / w * (HI - LO), y = LO + (1 - my / h) * (HI - LO), p = sig(w0 * x + w1 * y + b);
@@ -840,7 +867,7 @@ function renderCM(el, m, labels = ['class 0', 'class 1']) {
   rows.forEach((r, i) => {
     html += `<div class="rl">true ${labels[i]}</div>`;
     const tot = (r[0] + r[1]) || 1;
-    r.forEach((v, j) => { const good = i === j, a = v / tot * .62, c = good ? RGB0 : RGB1; html += `<div class="c" style="background:rgba(${c[0]},${c[1]},${c[2]},${a.toFixed(3)})">${v}<small>${tags[i][j]}</small></div>`; });
+    r.forEach((v, j) => { const good = i === j, a = v / tot * (good ? .62 : .32), c = good ? (i ? RGB1 : RGB0) : [22, 20, 15]; html += `<div class="c" style="background:rgba(${c[0]},${c[1]},${c[2]},${a.toFixed(3)})">${v}<small>${tags[i][j]}</small></div>`; });
   });
   el.innerHTML = html;
 }
@@ -890,7 +917,7 @@ const lrFmt = v => v >= 1 ? v.toFixed(2) : v >= .01 ? v.toFixed(3) : v.toFixed(4
 function setLr(v) { S.lr = v; $('#lr').value = Math.log10(v); $('#lrO').textContent = lrFmt(v); }
 $('#lr').oninput = e => { setLr(Math.pow(10, +e.target.value)); };
 $('#thr').oninput = e => { S.thr = +e.target.value; $('#thrO').textContent = S.thr.toFixed(2); S.dirty = true; };
-function mouse(e) { const r = field.getBoundingClientRect(); S.mouse = { x: e.clientX - r.left, y: e.clientY - r.top }; S.dirty = true; }
+function mouse(e) { S.probed = true;  const r = field.getBoundingClientRect(); S.mouse = { x: e.clientX - r.left, y: e.clientY - r.top }; S.dirty = true; }
 field.addEventListener('pointermove', mouse); field.addEventListener('pointerdown', mouse);
 field.addEventListener('pointerleave', () => { S.mouse = null; S.dirty = true; });
 onResize(field, () => S.dirty = true); onResize(lossCv, () => S.dirty = true);
