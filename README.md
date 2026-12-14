@@ -9,6 +9,19 @@ This repository now contains two independent things:
 2. **`src/`, `cpp/`: the original from-scratch logistic-regression learning project.** It is
    unchanged and documented below.
 
+## Research console (UI)
+
+```bash
+python web/serve.py        # rebuilds web/data.js from reports/, serves and opens the browser
+```
+
+`web/index.html` is a read-only console for the whole project: milestone status, the baseline
+leaderboard, accuracy by family, paired comparisons, the experiment registry, hypotheses and
+claims, data-integrity checks, ADRs and open decisions. Every number is read from the repo's
+own reports by `web/build_data.py` (standard library only), so it stays in sync. Re-run
+`python web/build_data.py` after `make evaluate-dev export-registry`. You can also open
+`web/index.html` directly.
+
 ## APEX-1 quick start (CPU only; no paid APIs, no GPU)
 
 ```bash
@@ -51,10 +64,8 @@ gradient turns into a weight update.
 
 ## Interactive site
 
-`web/index.html` is a self-contained interactive companion (no build step,
-no dependencies): a live in-browser port of the training loop, the math
-walkthrough, and the measured results. Open it directly, or serve it with
-`python -m http.server --directory web`.
+The LogReg lab (`web/logreg.html`) is a live in-browser port of the training loop, the
+math walkthrough, and the measured results. It is linked from the APEX-1 console below.
 
 ## Setup
 

@@ -3,291 +3,305 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Logistic Regression, From Scratch</title>
-<meta name="description" content="An interactive companion to a NumPy-only logistic regression: train it live, step through the math, and see how it measures up against scikit-learn and a C++ rewrite.">
+<title>APEX-1 · Research console</title>
+<meta name="description" content="Live status of the APEX-1 research workspace: the APEX-T temporal-state benchmark, baselines, experiment registry, claims and open decisions — read straight from the repository's reports.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root{
-  --paper:#f4f0e8;
-  --paper-2:#ece6da;
-  --card:#faf8f3;
-  --ink:#16140f;
-  --ink-2:#3a362d;
-  --mute:#615b4c;
-  --c1-text:#b8361d;
-  --rule:#d8d0bf;
-  --rule-2:#a89f88;
-  --c0:#1d5c78;       /* class 0 */
-  --c0-soft:#cfdfe5;
-  --c1:#d4452a;       /* class 1 */
-  --c1-soft:#f1d3ca;
+  --paper:#f4f0e8; --paper-2:#ece6da; --card:#faf8f3;
+  --ink:#16140f; --ink-2:#3a362d; --mute:#615b4c;
+  --rule:#d8d0bf; --rule-2:#a89f88;
+  --teal:#1d5c78; --teal-soft:#d3e1e7;
+  --red:#d4452a; --red-text:#b8361d; --red-soft:#f1d3ca;
+  --amber:#8a5a00; --amber-soft:#efdfb8;
   --serif:"Newsreader","Iowan Old Style","Palatino Linotype",Georgia,serif;
   --sans:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
   --mono:"JetBrains Mono",ui-monospace,"Cascadia Mono",Consolas,monospace;
-  --maxw:1180px;
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:72px}
-body{overflow-x:clip;margin:0;background:var(--paper);color:var(--ink);font-family:var(--serif);font-size:19px;line-height:1.55;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--serif);font-size:19px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:clip}
+::selection{background:var(--red);color:#fff}
 a{color:inherit}
-::selection{background:var(--c1);color:#fff}
-.wrap{max-width:var(--maxw);margin:0 auto;padding:0 32px}
-.mono{font-family:var(--mono)}
+:focus-visible{outline:2px solid var(--red);outline-offset:2px;border-radius:3px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 32px}
 .eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
-:focus-visible{outline:2px solid var(--c1);outline-offset:2px;border-radius:3px}
+code{font-family:var(--mono);font-size:.82em;background:var(--paper-2);padding:.08em .34em;border-radius:2px}
+b,strong{font-weight:600}
 
-/* ---------- nav ---------- */
-nav{position:sticky;top:0;z-index:50;background:rgba(244,240,232,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--rule)}
-nav .wrap{display:flex;align-items:center;justify-content:space-between;height:56px}
-.brand{font-family:var(--mono);font-size:13px;font-weight:500;text-decoration:none;display:flex;align-items:center;gap:10px}
-.brand i{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--c1);box-shadow:-7px 0 0 -1px var(--c0)}
-.brand span{margin-left:6px}
-nav ul{display:flex;gap:26px;list-style:none;margin:0;padding:0}
-nav ul a{font-family:var(--sans);font-size:13.5px;text-decoration:none;color:var(--ink-2);padding:6px 0;border-bottom:1px solid transparent}
-nav ul a:hover{border-bottom-color:var(--ink)}
+/* nav */
+nav{position:sticky;top:0;z-index:60;background:rgba(244,240,232,.95);backdrop-filter:blur(6px);border-bottom:1px solid var(--rule)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:56px;gap:20px}
+.brand{font-family:var(--mono);font-size:13px;font-weight:500;text-decoration:none;display:flex;align-items:center;gap:10px;white-space:nowrap}
+.brand i{width:10px;height:10px;border-radius:50%;background:var(--red);box-shadow:-7px 0 0 -1px var(--teal);display:inline-block;margin-left:6px}
+nav ul{display:flex;gap:4px;list-style:none;margin:0;padding:0;overflow-x:auto;scrollbar-width:none}
+nav ul::-webkit-scrollbar{display:none}
+nav ul a{font-family:var(--sans);font-size:13px;text-decoration:none;color:var(--ink-2);padding:8px 10px;border-bottom:2px solid transparent;display:block;white-space:nowrap}
+nav ul a:hover{color:var(--ink)}
+nav ul a.on{color:var(--ink);border-bottom-color:var(--red)}
+nav ul a.ext{color:var(--red-text);font-weight:500}
 
-/* ---------- hero ---------- */
-.hero{padding:72px 0 64px;border-bottom:1px solid var(--rule)}
-.hero .grid{display:grid;grid-template-columns:1.15fr .85fr;gap:64px;align-items:center}
-h1{font-weight:380;font-size:clamp(46px,6.2vw,86px);line-height:.98;letter-spacing:-.025em;margin:18px 0 26px;font-variation-settings:"opsz" 72}
-h1 em{font-style:italic;color:var(--c1);font-weight:340}
-.lede{font-size:21px;color:var(--ink-2);max-width:34em;margin:0 0 34px}
+/* hero */
+.hero{padding:64px 0 56px;border-bottom:1px solid var(--rule)}
+.hero .grid{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center}
+.pill{display:inline-flex;align-items:center;gap:9px;font-family:var(--mono);font-size:11.5px;letter-spacing:.05em;text-transform:uppercase;padding:6px 12px;border:1px solid var(--ink);background:var(--card)}
+.pill i{width:8px;height:8px;border-radius:50%;background:var(--amber);animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.35}}
+h1{font-weight:380;font-size:clamp(44px,5.6vw,80px);line-height:1;letter-spacing:-.025em;margin:22px 0 24px;font-variation-settings:"opsz" 72}
+h1 em{font-style:italic;color:var(--red);font-weight:340}
+.lede{font-size:21px;color:var(--ink-2);max-width:33em;margin:0 0 28px}
 .cta{display:flex;gap:12px;flex-wrap:wrap}
-.btn{font-family:var(--sans);font-size:14px;font-weight:500;padding:11px 18px;border:1px solid var(--ink);background:var(--ink);color:var(--paper);text-decoration:none;border-radius:2px;cursor:pointer;display:inline-flex;align-items:center;gap:8px;transition:background .15s,color .15s,transform .1s}
-.btn:hover{background:var(--c1);border-color:var(--c1)}
-.btn:active{transform:translateY(1px)}
+.btn{font-family:var(--sans);font-size:14px;font-weight:500;padding:11px 18px;border:1px solid var(--ink);background:var(--ink);color:var(--paper);text-decoration:none;border-radius:2px;cursor:pointer;display:inline-flex;align-items:center;gap:8px;transition:background .15s,color .15s}
+.btn:hover{background:var(--red);border-color:var(--red)}
 .btn.ghost{background:transparent;color:var(--ink)}
 .btn.ghost:hover{background:var(--ink);color:var(--paper);border-color:var(--ink)}
-.heroFig{background:var(--card);border:1px solid var(--rule-2);padding:18px 18px 14px}
-.heroFig canvas{width:100%;aspect-ratio:1.25;display:block}
-.heroFig .cap{display:flex;justify-content:space-between;font-family:var(--mono);font-size:12px;color:var(--mute);margin-top:10px}
-.heroFig .cap b{color:var(--ink);font-weight:500}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);margin-top:64px;border-top:1px solid var(--ink)}
-.stat{padding:18px 20px 0 0}
-.stat+.stat{padding-left:20px;border-left:1px solid var(--rule)}
-.stat .n{font-size:42px;line-height:1;font-weight:350;letter-spacing:-.02em;font-variant-numeric:lining-nums}
+.verdict{background:var(--card);border:1px solid var(--ink);box-shadow:8px 8px 0 var(--paper-2),8px 8px 0 1px var(--rule-2)}
+.verdict .vh{padding:14px 20px;border-bottom:1px solid var(--rule);display:flex;justify-content:space-between;gap:14px;font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+.verdict .vb{padding:20px}
+.verdict h3{font-weight:400;font-size:24px;line-height:1.2;letter-spacing:-.01em;margin:0 0 18px}
+.vbar{display:grid;grid-template-columns:136px 1fr 58px;gap:12px;align-items:center;margin-bottom:11px;font-family:var(--sans);font-size:13px}
+.vbar .t{height:20px;background:var(--paper-2);position:relative}
+.vbar .t i{position:absolute;inset:0 auto 0 0;width:0;background:var(--ink);transition:width 1.1s cubic-bezier(.2,.7,.2,1)}
+.vbar.hi .t i{background:var(--red)}
+.vbar.lo .t i{background:var(--rule-2)}
+.vbar b{font-family:var(--mono);font-weight:500;font-size:13px;text-align:right}
+.verdict .vf{padding:12px 20px 16px;font-family:var(--sans);font-size:12.5px;color:var(--mute);line-height:1.5}
+.stats{display:grid;grid-template-columns:repeat(5,1fr);margin-top:52px;border-top:1px solid var(--ink)}
+.stat{padding:16px 18px 0 0}
+.stat+.stat{padding-left:18px;border-left:1px solid var(--rule)}
+.stat .n{font-size:38px;line-height:1;font-weight:350;letter-spacing:-.02em;font-variant-numeric:lining-nums tabular-nums}
 .stat .n small{font-size:.5em;color:var(--mute);margin-left:2px}
-.stat .l{font-family:var(--sans);font-size:13px;color:var(--mute);margin-top:8px;line-height:1.4}
+.stat .l{font-family:var(--sans);font-size:12.5px;color:var(--mute);margin-top:8px;line-height:1.4}
 
-/* ---------- sections ---------- */
-section{padding:92px 0 20px}
-.shead{display:grid;grid-template-columns:200px 1fr;gap:32px;margin-bottom:44px}
-.shead .idx{font-family:var(--mono);font-size:12px;color:var(--c1-text);letter-spacing:.08em;padding-top:14px}
-h2{font-weight:380;font-size:clamp(32px,4vw,52px);line-height:1.04;letter-spacing:-.02em;margin:0 0 14px;max-width:18em;font-variation-settings:"opsz" 60}
-.shead p{margin:0;color:var(--ink-2);max-width:38em}
-code,.code{font-family:var(--mono);font-size:.82em;background:var(--paper-2);padding:.08em .34em;border-radius:2px}
-
-/* ---------- lab ---------- */
-.lab{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:28px;align-items:start}
+/* sections */
+section{padding:84px 0 12px}
+.shead{display:grid;grid-template-columns:200px 1fr;gap:32px;margin-bottom:38px}
+.shead .idx{font-family:var(--mono);font-size:12px;color:var(--red-text);letter-spacing:.08em;padding-top:14px}
+h2{font-weight:380;font-size:clamp(30px,3.6vw,46px);line-height:1.06;letter-spacing:-.02em;margin:0 0 12px;max-width:20em;font-variation-settings:"opsz" 60}
+.shead p{margin:0;color:var(--ink-2);max-width:40em}
 .card{background:var(--card);border:1px solid var(--rule-2)}
-.card .ch span{white-space:nowrap}
-.card .ch{gap:12px;display:flex;justify-content:space-between;align-items:baseline;padding:12px 18px;border-bottom:1px solid var(--rule);font-family:var(--mono);font-size:11.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--mute)}
+.card .ch{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;padding:12px 18px;border-bottom:1px solid var(--rule);font-family:var(--mono);font-size:11.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--mute)}
 .card .ch b{color:var(--ink);font-weight:500}
-.card .cb{padding:16px 18px}
-.stack{display:grid;gap:20px}
-#field{width:100%;max-width:660px;margin:0 auto;aspect-ratio:1;display:block;cursor:crosshair;touch-action:none}
-.fieldWrap{padding:0;position:relative}
-.legend{display:flex;flex-wrap:wrap;gap:6px 20px;font-family:var(--sans);font-size:12.5px;color:var(--ink-2);padding:12px 18px;border-top:1px solid var(--rule)}
-.legend span{display:inline-flex;align-items:center;gap:7px}
-.dot{width:10px;height:10px;border-radius:50%;display:inline-block}
-.dot.t0{background:var(--c0)}.dot.t1{background:var(--c1)}
-.dot.o{border:2px solid var(--c0);background:var(--card)}
-.dot.m{border:1.5px solid var(--ink);background:transparent;outline:1px solid transparent;width:12px;height:12px}
-.ln{width:18px;height:0;border-top:2px solid var(--ink);display:inline-block}
-.transport{display:flex;align-items:center;gap:10px;padding:12px 18px;border-top:1px solid var(--rule);background:var(--paper-2)}
-.tbtn{font-family:var(--sans);font-size:13.5px;font-weight:500;border:1px solid var(--ink);background:var(--card);color:var(--ink);padding:8px 14px;cursor:pointer;border-radius:2px;display:inline-flex;gap:8px;align-items:center}
-.tbtn:hover{background:var(--ink);color:var(--paper)}
-.tbtn.primary{background:var(--ink);color:var(--paper);min-width:104px;justify-content:center}
-.tbtn.primary:hover{background:var(--c1);border-color:var(--c1)}
-.tbtn:active,.seg button:active,.tab:active,.preset:active{transform:translateY(1px)}
-.dsnote{min-height:3.2em;margin:14px 0 0;padding-top:12px;border-top:1px solid var(--rule);font-family:var(--sans);font-size:13px;line-height:1.5;color:var(--ink-2)}
-.dsnote b{color:var(--c1-text);font-weight:600}
-.tbtn svg{width:11px;height:11px;fill:currentColor}
-.iter{white-space:nowrap;margin-left:auto;font-family:var(--mono);font-size:12.5px;color:var(--ink-2);font-variant-numeric:tabular-nums}
-.iter b{font-weight:500;color:var(--ink)}
-.prog{height:3px;background:var(--rule);position:relative}
-.prog i{position:absolute;inset:0 auto 0 0;background:var(--c1);width:0}
-
-.ctl{display:grid;grid-template-columns:104px 1fr 64px;align-items:center;gap:12px;margin-bottom:14px;font-family:var(--sans);font-size:13.5px}
-.ctl:last-child{margin-bottom:0}
-.ctl label{color:var(--ink-2)}
-.ctl output{font-family:var(--mono);font-size:12.5px;text-align:right;font-variant-numeric:tabular-nums}
-input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:20px;background:transparent;cursor:pointer;margin:0}
-input[type=range]::-webkit-slider-runnable-track{height:2px;background:var(--rule-2)}
-input[type=range]::-moz-range-track{height:2px;background:var(--rule-2)}
-input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:14px;border-radius:50%;background:var(--ink);border:3px solid var(--card);box-shadow:0 0 0 1px var(--ink);margin-top:-6px}
-input[type=range]::-moz-range-thumb{width:8px;height:8px;border-radius:50%;background:var(--ink);border:3px solid var(--card);box-shadow:0 0 0 1px var(--ink)}
-input[type=range]:hover::-webkit-slider-thumb{background:var(--c1);box-shadow:0 0 0 1px var(--c1)}
-.seg{display:flex;border:1px solid var(--ink);border-radius:2px;grid-column:2/4}
-.seg button:focus-visible{outline-offset:-3px}
-.seg button{flex:1;font-family:var(--sans);font-size:12.5px;padding:7px 4px;border:0;border-right:1px solid var(--ink);background:var(--card);color:var(--ink);cursor:pointer}
-.seg button:last-child{border-right:0}
-.seg button:hover{background:var(--paper-2)}
-.seg button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
-
-.chartwrap canvas{width:100%;height:190px;display:block}
-.key{display:flex;gap:18px;font-family:var(--sans);font-size:12.5px;color:var(--ink-2);margin-top:8px}
-.key span{display:inline-flex;align-items:center;gap:7px}
-.key i{width:18px;border-top:2px solid var(--ink);display:inline-block}
-.key i.d{border-top:2px dashed var(--c1)}
-
-table.params{width:100%;border-collapse:collapse;font-family:var(--mono);font-size:12.5px;font-variant-numeric:tabular-nums}
-.params th{font-weight:400;color:var(--mute);text-align:right;font-size:11px;letter-spacing:.06em;text-transform:uppercase;padding:0 0 8px}
-.params th:first-child{text-align:left}
-.params td{padding:7px 0;border-top:1px solid var(--rule);text-align:right}
-.params td:first-child{text-align:left;font-family:var(--serif);font-style:italic;font-size:17px}
-.params td.bar{width:34%;padding:7px 14px}
-.bar .tr{height:8px;background:var(--paper-2);position:relative}
-.bar .tr:before{content:"";position:absolute;left:50%;top:-3px;bottom:-3px;border-left:1px solid var(--rule-2)}
-.bar .tr i{position:absolute;top:0;bottom:0;background:var(--ink)}
+.card .cb{padding:18px}
 .note{font-family:var(--sans);font-size:12.5px;color:var(--mute);margin:12px 0 0;line-height:1.5}
 
-.metrics{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:center}
-.metrics.wide{grid-template-columns:1fr 1.1fr}
-.mgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px 18px}
-.m .v{font-size:32px;line-height:1;font-weight:350;letter-spacing:-.02em;font-variant-numeric:lining-nums tabular-nums}
-.m .k{font-family:var(--sans);font-size:12px;color:var(--mute);margin-top:5px}
-.cm{display:grid;grid-template-columns:auto 1fr 1fr;grid-template-rows:auto 1fr 1fr auto;gap:3px;font-family:var(--sans);font-size:11px;color:var(--mute)}
-.cm .h{text-align:center;padding:2px 0}
-.cm .rl{writing-mode:vertical-rl;transform:rotate(180deg);text-align:center;padding:0 4px}
-.cm .c{aspect-ratio:1.25;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:var(--mono);font-size:19px;color:var(--ink);position:relative;border:1px solid var(--rule)}
-.cm .c small{font-size:10px;color:var(--ink-2);opacity:.75;letter-spacing:.04em}
-.cm .axis{grid-column:2/4;text-align:center;font-size:11px}
+/* chips */
+.chip{display:inline-flex;align-items:center;gap:6px;font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;padding:3px 8px;border:1px solid currentColor;white-space:nowrap;line-height:1.4}
+.chip.done,.chip.sup{color:var(--teal);background:var(--teal-soft);border-color:transparent}
+.chip.block,.chip.contra{color:#fff;background:var(--red);border-color:transparent}
+.chip.plan,.chip.prop{color:var(--ink-2);background:transparent;border-style:dashed}
+.chip.inc,.chip.open{color:var(--amber);background:var(--amber-soft);border-color:transparent}
+.chip.lit{color:var(--teal);background:transparent}
+.chip.acc{color:var(--teal);background:var(--teal-soft);border-color:transparent}
+.chip.kind{color:var(--mute);border-color:var(--rule-2)}
+.chip.priv{color:#fff;background:var(--ink);border-color:transparent}
 
-/* ---------- math ---------- */
-.steps{border-top:1px solid var(--ink)}
-.step{display:grid;grid-template-columns:200px minmax(0,.9fr) minmax(0,1.1fr);gap:32px;padding:38px 0;border-bottom:1px solid var(--rule)}
-.step .no{font-size:64px;line-height:.9;font-weight:300;color:var(--c1);letter-spacing:-.03em;font-variant-numeric:lining-nums}
-.step h3{font-size:25px;line-height:1.15;font-weight:420;margin:0 0 10px;letter-spacing:-.01em}
-.step p{margin:0 0 12px;color:var(--ink-2);font-size:18px}
-.eq{font-family:var(--serif);font-size:clamp(22px,2.3vw,30px);line-height:1.3;font-style:italic;margin:16px 0;padding:14px 0 14px 18px;border-left:3px solid var(--c1);letter-spacing:.01em}
-.eq .u{font-style:normal}
-.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 .15em;line-height:1.15}
-.frac>span:first-child{border-bottom:1px solid currentColor;padding:0 .2em}
-.frac>span:last-child{padding:0 .2em}
-.widget{background:var(--card);border:1px solid var(--rule-2);padding:18px}
-.widget canvas{width:100%;height:230px;display:block}
-.readout{display:flex;gap:26px;margin-top:10px;font-family:var(--mono);font-size:13px}
-.readout b{font-weight:500}
-.readout .big{font-family:var(--serif);font-size:30px;font-weight:350;line-height:1;letter-spacing:-.01em}
-.readout small{display:block;color:var(--mute);font-size:11px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:4px}
-.wl{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:center;margin-top:14px;font-family:var(--sans);font-size:13px}
-.deriv{font-family:var(--serif);font-size:23px;font-style:italic;align-self:start}
-.deriv .row{display:grid;grid-template-columns:1fr auto;gap:14px;align-items:center;padding:12px 0;border-top:1px solid var(--rule)}
-.deriv .row:first-child{border-top:0;padding-top:0}
-.deriv .why{font-family:var(--sans);font-style:normal;font-size:12.5px;color:var(--mute);text-align:right;max-width:15em;line-height:1.35}
-.deriv s{text-decoration-color:var(--c1);text-decoration-thickness:2px;color:var(--mute)}
-.deriv .res{background:var(--ink);color:var(--paper);padding:14px 18px;margin-top:6px;display:flex;justify-content:space-between;align-items:center}
-.deriv .res .why{color:#b9b2a0}
-.presets{display:grid;gap:8px;margin-top:14px}
-.preset{display:grid;grid-template-columns:76px 1fr auto;gap:12px;align-items:center;text-align:left;font-family:var(--sans);font-size:14px;background:var(--card);border:1px solid var(--rule-2);padding:12px 14px;cursor:pointer;color:var(--ink)}
-.preset:hover{border-color:var(--ink);background:#fff}
-.preset .lr{font-family:var(--mono);font-size:13px;color:var(--c1-text)}
-.preset span.d{color:var(--ink-2);font-size:13.5px}
-.preset svg{width:14px;height:14px;stroke:var(--ink);fill:none;stroke-width:1.6}
+/* status split */
+.split{display:flex;height:44px;border:1px solid var(--ink);margin-bottom:14px}
+.split div{display:flex;align-items:center;padding:0 14px;font-family:var(--mono);font-size:12px;white-space:nowrap;overflow:hidden;min-width:0;transition:flex-grow .9s cubic-bezier(.2,.7,.2,1)}
+.split .s-done{background:var(--teal);color:#fff}
+.split .s-block{background:var(--red);color:#fff}
+.split .s-plan{background:repeating-linear-gradient(135deg,var(--paper-2) 0 6px,var(--card) 6px 12px);color:var(--ink)}
+.two{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:28px}
+.blk{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.blk li{display:grid;grid-template-columns:62px 1fr;gap:12px;font-family:var(--sans);font-size:14px;line-height:1.45;padding:10px 0;border-top:1px solid var(--rule)}
+.blk li:first-child{border-top:0;padding-top:0}
+.blk .id{font-family:var(--mono);font-size:11.5px;color:var(--red-text);padding-top:2px}
 
-/* ---------- results ---------- */
-.tabs{display:flex;gap:0;margin-bottom:22px}
-.tab{font-family:var(--sans);font-size:14px;padding:10px 20px;border:1px solid var(--ink);background:transparent;cursor:pointer;color:var(--ink);margin-right:-1px}
-.tab[aria-selected=true]{background:var(--ink);color:var(--paper)}
-.res-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
-.cmp{display:grid;gap:22px}
-.cmprow .t{display:flex;justify-content:space-between;font-family:var(--sans);font-size:13.5px;margin-bottom:7px}
-.cmprow .t b{font-family:var(--mono);font-weight:500}
-.hbar{height:22px;background:var(--paper-2);position:relative}
-.hbar i{position:absolute;inset:0 auto 0 0;background:var(--ink);transition:width .9s cubic-bezier(.2,.7,.2,1)}
-.hbar i.sk{background:var(--c0)}
-.hbar i.cpp{background:var(--c1)}
-.verdict{font-family:var(--serif);font-size:19px;line-height:1.5;color:var(--ink-2);margin:20px 0 0;border-top:1px solid var(--rule);padding-top:16px}
-.verdict strong{color:var(--ink);font-weight:600}
-.facts{display:grid;grid-template-columns:1fr 1fr;gap:16px 24px;margin-top:6px}
-.facts .m .v{font-size:30px}
+/* findings */
+.finds{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.find{background:var(--card);border:1px solid var(--rule-2);padding:22px 24px 20px;position:relative}
+.find .no{font-size:52px;line-height:.9;font-weight:300;color:var(--red);letter-spacing:-.03em}
+.find p{margin:12px 0 14px;font-size:17.5px;line-height:1.5;color:var(--ink-2)}
+.find p b{color:var(--ink)}
+.find .refs{display:flex;gap:8px;flex-wrap:wrap}
 
-/* ---------- cpp ---------- */
-.cppgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start}
-.lesson{padding:24px 26px;background:var(--ink);color:var(--paper)}
-.lesson h3{font-weight:380;font-size:30px;line-height:1.1;letter-spacing:-.015em;margin:0 0 14px}
-.lesson h3 em{color:#f08a73}
-.lesson p{color:#d6cfbd;font-size:17.5px;margin:0 0 12px}
-.lesson code{background:#2c2820;color:#f4f0e8}
-.parity{width:100%;border-collapse:collapse;font-family:var(--mono);font-size:13px;margin-top:4px}
-.parity td{padding:9px 0;border-top:1px solid var(--rule)}
-.parity td:last-child{text-align:right;font-weight:500}
-.parity tr:first-child td{border-top:0}
-.pass{display:inline-block;font-family:var(--mono);font-size:11px;letter-spacing:.08em;background:var(--c0);color:#fff;padding:3px 8px;margin-left:10px;vertical-align:middle}
+/* leaderboard */
+.tabs{display:flex;flex-wrap:wrap;margin-bottom:18px}
+.tab{font-family:var(--sans);font-size:13.5px;padding:9px 16px;border:1px solid var(--ink);background:transparent;cursor:pointer;color:var(--ink);margin-right:-1px}
+.tab:hover{background:var(--paper-2)}
+.tab[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.lb{position:relative}
+.lbrow{position:absolute;left:0;right:0;height:66px;display:grid;grid-template-columns:44px minmax(200px,300px) 1fr 84px;gap:14px;align-items:center;border-top:1px solid var(--rule);transition:top .6s cubic-bezier(.2,.7,.2,1);font-family:var(--sans);font-size:14px}
+.lbrow .code{font-family:var(--mono);font-size:12px;color:var(--mute)}
+.lbrow .nm{line-height:1.25}
+.lbrow .nm small{display:block;margin-top:3px}
+.lbrow .track{height:18px;background:var(--paper-2);position:relative}
+.lbrow .track i{position:absolute;inset:0 auto 0 0;background:var(--ink);transition:width .7s cubic-bezier(.2,.7,.2,1)}
+.lbrow.k-oracle .track i,.lbrow.k-control .track i{background:var(--red)}
+.lbrow.k-reference .track i{background:var(--rule-2)}
+.lbrow.k-probe .track i{background:var(--teal)}
+.lbrow .ci{position:absolute;top:50%;height:0;border-top:2px solid var(--ink);opacity:0;transition:opacity .3s}
+.lbrow .ci:before,.lbrow .ci:after{content:"";position:absolute;top:-5px;height:8px;border-left:2px solid var(--ink)}
+.lbrow .ci:before{left:0}.lbrow .ci:after{right:0}
+.lbrow .ci.on{opacity:1;filter:drop-shadow(0 0 1.5px #fff) drop-shadow(0 0 1px #fff)}
+.lbrow .val{font-family:var(--mono);font-size:14px;text-align:right;font-variant-numeric:tabular-nums}
+.lbwrap{border-bottom:1px solid var(--rule)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:14px;font-family:var(--sans);font-size:12.5px;color:var(--ink-2)}
+.legend span{display:inline-flex;align-items:center;gap:7px}
+.legend i{width:12px;height:12px;display:inline-block}
 
-/* ---------- code ---------- */
-.codegrid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:0;border:1px solid var(--ink);background:#1b1913;color:#ece6da}
-pre{margin:0;padding:22px 0;font-family:var(--mono);font-size:13.5px;line-height:1.75;overflow-x:auto;counter-reset:ln}
-pre .l{display:block;min-height:1.75em;padding:0 22px 0 58px;position:relative;white-space:pre}
-pre .l:before{counter-increment:ln;content:counter(ln);position:absolute;left:0;width:38px;text-align:right;color:#8b846f}
-pre .l.hl{background:rgba(212,69,42,.16);box-shadow:inset 3px 0 0 var(--c1)}
-.k{color:#f08a73}.f{color:#9fc7d8}.s{color:#d9c88a}.cm_{color:#8b846f;font-style:italic}.nm{color:#c9d6a0}
-.annot{background:var(--card);color:var(--ink);padding:26px 26px;border-left:1px solid var(--ink)}
-.annot ol{margin:0;padding:0;list-style:none;counter-reset:a}
-.annot li{counter-increment:a;padding:0 0 18px 38px;position:relative;font-size:16.5px;line-height:1.45;color:var(--ink-2)}
-.annot li:before{content:counter(a);position:absolute;left:0;top:1px;width:24px;height:24px;border-radius:50%;background:var(--c1);color:#fff;font-family:var(--mono);font-size:11.5px;display:flex;align-items:center;justify-content:center}
-.annot li b{color:var(--ink);font-weight:600}
-.filetable{width:100%;border-collapse:collapse;margin-top:44px;font-size:16px}
-.filetable td{padding:13px 0;border-top:1px solid var(--rule);vertical-align:top}
-.filetable td:first-child{font-family:var(--mono);font-size:13px;width:250px;padding-right:20px;color:var(--c1-text)}
-.filetable td:last-child{color:var(--ink-2)}
-.run{margin-top:44px;background:var(--paper-2);padding:22px 26px;border-left:3px solid var(--ink);font-family:var(--mono);font-size:13.5px;line-height:1.9}
-.run .p{color:var(--c1-text);user-select:none}
+/* heatmap */
+.hmwrap{overflow-x:auto;padding-bottom:4px}
+table.hm{border-collapse:separate;border-spacing:2px;font-family:var(--sans);min-width:860px;width:100%}
+.hm th{font-weight:400;font-size:12px;color:var(--ink-2);text-align:left}
+.hm thead th{height:112px;vertical-align:bottom;padding:0 0 6px}
+.hm thead th div{writing-mode:vertical-rl;transform:rotate(180deg);white-space:nowrap;margin:0 auto;font-size:12px}
+.hm thead th.rec div{color:var(--mute)}
+.hm tbody th{padding:0 12px 0 0;white-space:nowrap;position:sticky;left:0;background:var(--card);z-index:2;font-size:13px}
+.hm tbody th small{font-family:var(--mono);color:var(--mute);margin-right:8px;font-size:11px}
+.hm td{height:40px;text-align:center;font-family:var(--mono);font-size:11.5px;min-width:46px;cursor:default;transition:outline-color .1s;outline:2px solid transparent;outline-offset:-2px;font-variant-numeric:tabular-nums}
+.hm td:hover{outline-color:var(--ink)}
+.hm tr.dim td,.hm tr.dim th{opacity:.35}
+.hm .gap{width:14px;min-width:14px}
+.bracket{display:flex;font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin:0 0 6px}
+.bracket div{border-bottom:2px solid var(--ink);padding-bottom:4px}
+.bracket div.r{border-color:var(--rule-2)}
+
+/* forest */
+.forest{display:grid;gap:0}
+.frow{display:grid;grid-template-columns:minmax(180px,300px) 1fr 200px;gap:18px;align-items:center;padding:14px 0;border-top:1px solid var(--rule);font-family:var(--sans);font-size:14px}
+.frow:first-of-type{border-top:0}
+.fplot{position:relative;height:34px}
+.fplot .zero{position:absolute;top:-4px;bottom:-4px;border-left:1px dashed var(--ink)}
+.fplot .ci{position:absolute;top:50%;height:2px;background:var(--ink)}
+.fplot .ci:before,.fplot .ci:after{content:"";position:absolute;top:-5px;height:12px;border-left:2px solid var(--ink)}
+.fplot .ci:before{left:0}.fplot .ci:after{right:0}
+.fplot .pt{position:absolute;top:50%;width:14px;height:14px;margin:-6px 0 0 -7px;border-radius:50%;background:var(--red);border:2px solid var(--card)}
+.fplot .tk{position:absolute;bottom:-18px;font-family:var(--mono);font-size:10.5px;color:var(--mute);transform:translateX(-50%)}
+.frow .res{font-family:var(--mono);font-size:12px;text-align:right;line-height:1.45}
+.frow .nm b{font-family:var(--mono);font-weight:500}
+.frow.axis{border-top:0;padding:0}
+.frow.axis .fplot{height:22px}
+.frow.axis .tk{bottom:auto;top:0;white-space:nowrap}
+
+/* experiments */
+.xp{border-top:1px solid var(--rule)}
+.xrow{border-bottom:1px solid var(--rule)}
+.xhead{display:grid;grid-template-columns:62px minmax(0,1fr) 54px 118px 24px;gap:14px;align-items:center;width:100%;text-align:left;background:none;border:0;padding:15px 4px;font-family:var(--sans);font-size:14.5px;cursor:pointer;color:var(--ink)}
+.xhead:hover{background:var(--paper-2)}
+.xhead .id{font-family:var(--mono);font-size:12px;color:var(--mute)}
+.xhead .tt{line-height:1.3}
+.xhead .caret{width:10px;height:10px;border-right:2px solid var(--ink);border-bottom:2px solid var(--ink);transform:rotate(45deg);transition:transform .2s;margin-left:6px}
+.xrow.open .caret{transform:rotate(-135deg)}
+.xbody{display:none;padding:2px 4px 20px 80px;font-family:var(--sans);font-size:14px;color:var(--ink-2);line-height:1.55}
+.xrow.open .xbody{display:block}
+.xbody dl{display:grid;grid-template-columns:110px 1fr;gap:6px 14px;margin:0}
+.xbody dt{font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);padding-top:2px}
+.xbody dd{margin:0}
+.ms{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);padding:22px 4px 8px}
+
+/* hypotheses & claims */
+.hyps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:28px}
+.hyp{background:var(--card);border:1px solid var(--rule-2);padding:18px;display:flex;flex-direction:column;gap:10px}
+.hyp .hid{font-size:38px;line-height:1;font-weight:300;letter-spacing:-.02em}
+.hyp p{margin:0;font-family:var(--sans);font-size:13.5px;line-height:1.5;color:var(--ink-2);flex:1}
+.hyp.primary{border-color:var(--ink);box-shadow:5px 5px 0 var(--paper-2),5px 5px 0 1px var(--rule-2)}
+.cl{border-top:1px solid var(--rule)}
+.crow{border-bottom:1px solid var(--rule)}
+.chead{display:grid;grid-template-columns:42px minmax(0,1fr) 168px 24px;gap:14px;align-items:center;width:100%;text-align:left;background:none;border:0;padding:14px 4px;font-family:var(--sans);font-size:14.5px;cursor:pointer;color:var(--ink);line-height:1.4}
+.chead:hover{background:var(--paper-2)}
+.chead .id{font-family:var(--mono);font-size:12px;color:var(--mute)}
+.chead .caret{width:10px;height:10px;border-right:2px solid var(--ink);border-bottom:2px solid var(--ink);transform:rotate(45deg);transition:transform .2s;margin-left:6px}
+.crow.open .caret{transform:rotate(-135deg)}
+.cbody{display:none;padding:0 4px 20px 56px;font-family:var(--sans);font-size:14px;color:var(--ink-2);line-height:1.55}
+.crow.open .cbody{display:grid;grid-template-columns:1fr 1fr;gap:6px 28px}
+.cbody h5{margin:0 0 3px;font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);font-weight:500}
+.cbody p{margin:0}
+
+/* integrity */
+.sbar{display:flex;height:54px;border:1px solid var(--ink);margin-bottom:6px}
+.sbar div{display:flex;flex-direction:column;justify-content:center;padding:0 12px;font-family:var(--mono);font-size:12px;overflow:hidden;white-space:nowrap;border-right:1px solid var(--card);min-width:0}
+.sbar div small{font-size:10.5px;opacity:.8;text-transform:uppercase;letter-spacing:.05em}
+.sbar .sp-train{background:var(--ink);color:var(--paper)}
+.sbar .sp-calibration{background:var(--teal);color:#fff}
+.sbar .sp-development{background:#4d8aa3;color:#fff}
+.sbar .sp-test{background:var(--red);color:#fff}
+.sbar .sp-ood_test{background:#e58b76;color:var(--ink)}
+table.tbl{width:100%;border-collapse:collapse;font-family:var(--mono);font-size:12.5px;font-variant-numeric:tabular-nums;margin-top:16px}
+.tbl th{font-weight:400;color:var(--mute);font-size:11px;letter-spacing:.06em;text-transform:uppercase;text-align:right;padding:0 0 8px}
+.tbl th:first-child,.tbl td:first-child{text-align:left}
+.tbl td{padding:8px 0;border-top:1px solid var(--rule);text-align:right}
+table.cm{border-collapse:separate;border-spacing:3px;font-family:var(--sans);width:100%}
+.cm th{font-weight:400;font-size:11.5px;color:var(--ink-2);text-align:center;padding:2px}
+.cm th.l{text-align:right;padding-right:8px;white-space:nowrap}
+.cm td{height:56px;text-align:center;border:1px solid var(--rule);font-family:var(--mono);font-size:17px;position:relative;cursor:default}
+.cm td small{display:block;font-size:10px;color:var(--mute);margin-top:1px}
+.cm td.ok{background:var(--teal-soft);color:var(--teal)}
+.cm td.self{background:var(--paper-2);color:var(--rule-2)}
+.cm td.bad{background:var(--red);color:#fff}
+.caveat{background:var(--ink);color:var(--paper);padding:24px 28px;margin-top:28px}
+.caveat h3{margin:0 0 10px;font-weight:400;font-size:24px;letter-spacing:-.01em}
+.caveat h3 em{color:#f08a73}
+.caveat p{margin:0;color:#d6cfbd;font-size:17px;line-height:1.55}
+
+/* decisions */
+.dec{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start}
+.steps{margin:0;padding:0;list-style:none;counter-reset:s}
+.steps li{counter-increment:s;display:grid;grid-template-columns:34px 1fr;gap:12px;padding:14px 0;border-top:1px solid var(--rule);font-family:var(--sans);font-size:14.5px;line-height:1.5}
+.steps li:first-child{border-top:0;padding-top:0}
+.steps li:before{content:counter(s);width:26px;height:26px;border-radius:50%;background:var(--red);color:#fff;font-family:var(--mono);font-size:12px;display:flex;align-items:center;justify-content:center}
+.adr{display:grid;grid-template-columns:62px minmax(0,1fr) auto;gap:12px;align-items:baseline;padding:11px 0;border-top:1px solid var(--rule);font-family:var(--sans);font-size:14px;line-height:1.4}
+.adr:first-of-type{border-top:0}
+.adr .id{font-family:var(--mono);font-size:12px;color:var(--mute)}
+.adr a{text-decoration:none;border-bottom:1px solid var(--rule-2)}
+.adr a:hover{border-bottom-color:var(--ink)}
+.run{background:var(--paper-2);padding:22px 26px;border-left:3px solid var(--ink);font-family:var(--mono);font-size:13px;line-height:1.95;overflow-x:auto}
+.run .p{color:var(--red-text);user-select:none}
 .run .c{color:var(--mute)}
+.map{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:28px}
+.mapc{background:var(--card);border:1px solid var(--rule-2);padding:18px 20px;text-decoration:none;display:block;transition:border-color .15s,transform .15s}
+a.mapc:hover{border-color:var(--ink);transform:translateY(-2px)}
+.mapc .t{font-family:var(--mono);font-size:12px;color:var(--red-text);margin-bottom:8px}
+.mapc p{margin:0;font-family:var(--sans);font-size:14px;line-height:1.5;color:var(--ink-2)}
+.mapc .go{display:inline-block;margin-top:12px;font-family:var(--sans);font-size:13px;font-weight:500;border-bottom:1px solid var(--ink)}
+footer{margin-top:100px;border-top:1px solid var(--ink);padding:28px 0 56px;font-family:var(--sans);font-size:13px;color:var(--mute)}
+footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
 
-footer{margin-top:110px;border-top:1px solid var(--ink);padding:30px 0 56px;font-family:var(--sans);font-size:13px;color:var(--mute)}
-footer .wrap{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap}
+#tip{position:fixed;z-index:100;pointer-events:none;background:var(--ink);color:var(--paper);font-family:var(--mono);font-size:11.5px;line-height:1.5;padding:8px 11px;max-width:280px;opacity:0;transform:translateY(4px);transition:opacity .12s,transform .12s;white-space:normal}
+#tip.on{opacity:1;transform:none}
+#tip b{color:#f08a73;font-weight:500}
 
-/* reveal */
 .rv{opacity:0;transform:translateY(14px);transition:opacity .7s ease,transform .7s ease}
 .rv.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   .rv{opacity:1;transform:none;transition:none}
-  .hbar i{transition:none}
+  .vbar .t i,.lbrow,.lbrow .track i,.split div{transition:none}
+  .pill i{animation:none}
 }
-
-/* ---------- responsive ---------- */
 @media (max-width:1020px){
-  .hero .grid,.lab,.res-grid,.cppgrid,.codegrid{grid-template-columns:minmax(0,1fr)}
-  .shead{grid-template-columns:1fr;gap:6px}
-  .shead .idx{padding-top:0}
-  .step{grid-template-columns:1fr;gap:18px}
-  .step .no{font-size:44px}
-  .annot{border-left:0;border-top:1px solid var(--ink)}
+  .hero .grid,.two,.dec,.finds{grid-template-columns:minmax(0,1fr)}
+  .shead{grid-template-columns:1fr;gap:6px}.shead .idx{padding-top:0}
   .stats{grid-template-columns:1fr 1fr}
-  .stat:nth-child(3){padding-left:0;border-left:0}
-  .stat{padding-bottom:18px}
-  nav ul{gap:16px}
-}
-@media (pointer:coarse),(max-width:620px){
-  .seg button{padding:12px 4px;min-height:44px}
-  .tbtn{min-height:44px}
-  nav ul a{padding:12px 4px;display:inline-block}
-  input[type=range]{height:44px}
-  input[type=range]::-webkit-slider-thumb{width:22px;height:22px;margin-top:-10px}
-  input[type=range]::-moz-range-thumb{width:16px;height:16px}
+  .stat:nth-child(odd){padding-left:0;border-left:0}.stat{padding-bottom:16px}
+  .hyps{grid-template-columns:1fr 1fr}
+  .map{grid-template-columns:1fr}
+  .frow{grid-template-columns:1fr}
+  .frow .res{text-align:left}
+  .fplot{margin:6px 8px 24px}
 }
 @media (max-width:620px){
-  .transport{flex-wrap:wrap}
-  .iter{flex-basis:100%;margin-left:0}
-  .card .ch{flex-wrap:wrap;gap:4px 12px}
   body{font-size:17px}
   .wrap{padding:0 18px}
-  nav ul{gap:12px}
-  nav ul a{font-size:12.5px}
   .brand span{display:none}
-  .filetable td{overflow-wrap:anywhere}
-  .filetable code{word-break:break-all}
-  .metrics,.metrics.wide{grid-template-columns:1fr}
-  .ctl{grid-template-columns:86px 1fr 52px}
-  .facts{grid-template-columns:1fr 1fr}
-  .filetable td:first-child{width:130px;font-size:12px}
-  .deriv{font-size:19px}
-  .eq{font-size:24px}
+  .hyps{grid-template-columns:1fr}
+  .lbrow{grid-template-columns:34px 1fr 70px;height:84px;row-gap:4px}
+  .lbrow .track{grid-column:2/4;grid-row:2}
+  .lbrow .code{grid-row:1}
+  .lb{min-height:0}
+  .vbar{grid-template-columns:100px 1fr 50px}
+  .xhead{grid-template-columns:50px minmax(0,1fr) 24px}
+  .xhead .hy,.xhead .chip{display:none}
+  .xhead .st-m{display:inline-flex}
+  .xbody{padding-left:8px}.xbody dl{grid-template-columns:1fr}
+  .chead{grid-template-columns:36px minmax(0,1fr) 24px}
+  .chead .chip{display:none}
+  .cbody{padding-left:8px}.crow.open .cbody{grid-template-columns:1fr}
+  .tab,.xhead,.chead{min-height:44px}
+  .stat .n{font-size:30px}
 }
 </style>
 </head>
@@ -295,13 +309,17 @@ footer .wrap{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap}
 
 <nav>
   <div class="wrap">
-    <a class="brand" href="#top"><i></i><span>logreg / scratch</span></a>
-    <ul>
-      <li><a href="#lab">Lab</a></li>
-      <li><a href="#math">The math</a></li>
-      <li><a href="#results">Results</a></li>
-      <li><a href="#cpp">C++</a></li>
-      <li><a href="#code">Code</a></li>
+    <a class="brand" href="#top"><i></i><span>APEX-1 &nbsp;/&nbsp; research console</span></a>
+    <ul id="navlinks">
+      <li><a href="#status">Status</a></li>
+      <li><a href="#findings">Findings</a></li>
+      <li><a href="#leaderboard">Baselines</a></li>
+      <li><a href="#families">Families</a></li>
+      <li><a href="#experiments">Experiments</a></li>
+      <li><a href="#claims">Claims</a></li>
+      <li><a href="#integrity">Data integrity</a></li>
+      <li><a href="#next">Next</a></li>
+      <li><a class="ext" href="logreg.html">LogReg lab &rarr;</a></li>
     </ul>
   </div>
 </nav>
@@ -310,690 +328,416 @@ footer .wrap{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap}
   <div class="wrap">
     <div class="grid">
       <div>
-        <div class="eyebrow">A NumPy-only classifier &middot; an interactive companion</div>
-        <h1>Logistic regression, <em>from scratch.</em></h1>
-        <p class="lede">No <code>.fit()</code> to hide behind. A sigmoid, a log loss and a one-line gradient, written out explicitly &mdash; then checked against scikit-learn and rewritten in C++. Everything below runs the same algorithm, live, in your browser.</p>
+        <span class="pill"><i></i><span id="pillTxt">Milestone 1 &middot; in progress</span></span>
+        <h1>Where APEX-1 stands, <em>including the bad news.</em></h1>
+        <p class="lede" id="heroLede"></p>
         <div class="cta">
-          <a class="btn" href="#lab">Train it yourself
+          <a class="btn" href="#findings">Read the findings
             <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 1v10M1.5 6.5 6 11l4.5-4.5"/></svg></a>
-          <a class="btn ghost" href="#math">Read the math</a>
+          <a class="btn ghost" href="#leaderboard">See the baselines</a>
         </div>
       </div>
-      <figure class="heroFig" style="margin:0">
-        <canvas id="heroCanvas" role="img" aria-label="The sigmoid function with a moving input"></canvas>
-        <div class="cap"><span>&sigma;(z) = 1 / (1 + e<sup>&minus;z</sup>)</span><span id="heroRead">z = 0.00 &rarr; <b>0.500</b></span></div>
+      <figure class="verdict" style="margin:0">
+        <div class="vh"><span>The control that changed the plan</span><span>dev &middot; n = 481</span></div>
+        <div class="vb">
+          <h3>A hand-written parser matches a perfect oracle. The learned baseline doesn&rsquo;t.</h3>
+          <div id="vbars"></div>
+        </div>
+        <div class="vf">Accuracy on the APEX-T development split. Exploratory, single seed. A deterministic parser plus state machine solves in-distribution APEX-T v0.1 exactly &mdash; so H1 is being reframed (ADR-006).</div>
       </figure>
     </div>
-
-    <div class="stats">
-      <div class="stat"><div class="n">10,000</div><div class="l">synthetic samples, 20 features,<br>2% label noise</div></div>
-      <div class="stat"><div class="n">81.9<small>%</small></div><div class="l">test accuracy &mdash; identical to<br>scikit-learn&rsquo;s, to four decimals</div></div>
-      <div class="stat"><div class="n">4.4<small>&times;10<sup>&minus;16</sup></small></div><div class="l">largest weight gap between the<br>NumPy and C++ versions</div></div>
-      <div class="stat"><div class="n">0.85<small>&times;</small></div><div class="l">C++ speed vs. NumPy &mdash; the<br>&ldquo;faster&rdquo; rewrite lost</div></div>
-    </div>
+    <div class="stats" id="stats"></div>
   </div>
 </header>
 
-<!-- ======================= LAB ======================= -->
-<section id="lab">
+<!-- STATUS -->
+<section id="status">
   <div class="wrap">
-    <div class="shead rv">
-      <div class="idx">01 &mdash; LAB</div>
-      <div>
-        <h2>Watch gradient descent find the boundary.</h2>
-        <p>This is <code>LogisticRegressionScratch</code> ported line for line: zero-initialised weights, full-batch updates, 2,000 iterations, 80/20 split, features standardised with <em>train-set</em> statistics only. Two features so you can see it. Change the data, break the learning rate, slide the threshold.</p>
-      </div>
-    </div>
-
-    <div class="lab rv">
+    <div class="shead rv"><div class="idx">01 &mdash; STATUS</div>
+      <div><h2>Milestone 1 is partially complete.</h2>
+      <p id="statusP"></p></div></div>
+    <div class="two rv">
       <div class="card">
-        <div class="ch"><span>Feature space &middot; <b id="dsLabel">two blobs</b></span><span id="probeHint">hover to probe P(y=1)</span></div>
-        <div class="fieldWrap"><canvas id="field" role="img" aria-label="Scatter plot of the dataset with the learned probability field and decision boundary"></canvas></div>
-        <div class="prog"><i id="prog"></i></div>
-        <div class="transport">
-          <button class="tbtn primary" id="play"><svg viewBox="0 0 12 12"><path d="M2 1l9 5-9 5z"/></svg><span>Train</span></button>
-          <button class="tbtn" id="step" title="Advance one iteration">Step</button>
-          <button class="tbtn" id="reset">Reset</button>
-          <div class="iter" aria-live="off">iter <b id="iterN">0</b> / 2000</div>
-        </div>
-        <div class="legend">
-          <span><i class="dot t0"></i>class 0</span>
-          <span><i class="dot t1"></i>class 1</span>
-          <span><i class="dot o"></i>held-out test</span>
-          <span><i class="dot m"></i>misclassified</span>
-          <span><i class="ln"></i>decision boundary</span>
-        </div>
-      </div>
-
-      <div class="stack">
-        <div class="card">
-          <div class="ch"><span>Setup</span></div>
-          <div class="cb">
-            <div class="ctl"><label>Dataset</label>
-              <div class="seg" id="dsSeg" role="group" aria-label="Dataset">
-                <button data-ds="blobs" aria-pressed="true">Blobs</button>
-                <button data-ds="moons" aria-pressed="false">Moons</button>
-                <button data-ds="xor" aria-pressed="false">XOR</button>
-                <button data-ds="circles" aria-pressed="false">Rings</button>
-              </div>
-            </div>
-            <div class="ctl"><label for="noise">Noise</label><input id="noise" type="range" min="0.1" max="1.2" step="0.05" value="0.6"><output id="noiseO">0.60</output></div>
-            <div class="ctl"><label for="lr">Learning rate</label><input id="lr" type="range" min="-3" max="0.8" step="0.01" value="-1"><output id="lrO">0.100</output></div>
-            <div class="ctl"><label>Speed</label>
-              <div class="seg" id="spSeg" role="group" aria-label="Training speed">
-                <button data-sp="1" aria-pressed="false">Slow</button>
-                <button data-sp="4" aria-pressed="true">Normal</button>
-                <button data-sp="16" aria-pressed="false">Fast</button>
-                <button data-sp="64" aria-pressed="false">Max</button>
-              </div>
-            </div>
-            <div class="ctl"><label for="thr">Threshold</label><input id="thr" type="range" min="0.05" max="0.95" step="0.01" value="0.5"><output id="thrO">0.50</output></div>
-            <p class="dsnote" id="dsNote"></p>
-          </div>
-        </div>
-
-        <div class="card">
-          <div class="ch"><span>Binary cross-entropy</span><span id="lossNow">&mdash;</span></div>
-          <div class="cb chartwrap">
-            <canvas id="lossChart" role="img" aria-label="Training and test loss over iterations"></canvas>
-            <div class="key"><span><i></i>train loss</span><span><i class="d"></i>test loss</span></div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="lab rv" style="margin-top:28px">
-      <div class="card">
-        <div class="ch"><span>Learned parameters</span><span>what gradient descent sees</span></div>
+        <div class="ch"><span>Experiment registry</span><span id="regCount"></span></div>
         <div class="cb">
-          <table class="params">
-            <thead><tr><th></th><th>value</th><th style="width:34%"></th><th title="Slope of the loss with respect to this parameter">gradient</th><th title="How much the parameter moved on the last iteration">last update</th></tr></thead>
-            <tbody id="ptable"></tbody>
-          </table>
-          <p class="note">Each step is <code>&minus;lr &times; gradient</code>. As the loss flattens the gradient &rarr; 0 and the weights stop moving: that is convergence.</p>
+          <div class="split" id="regSplit" role="img" aria-label="Experiment status split"></div>
+          <div class="legend" id="regLegend"></div>
+          <p class="note" id="computeNote"></p>
         </div>
       </div>
       <div class="card">
-        <div class="ch"><span>Held-out test set</span><span id="nTest"></span></div>
-        <div class="cb metrics">
-          <div class="mgrid">
-            <div class="m"><div class="v" id="mAcc">&mdash;</div><div class="k">accuracy</div></div>
-            <div class="m"><div class="v" id="mF1">&mdash;</div><div class="k">F1</div></div>
-            <div class="m"><div class="v" id="mP">&mdash;</div><div class="k">precision</div></div>
-            <div class="m"><div class="v" id="mR">&mdash;</div><div class="k">recall</div></div>
-          </div>
-          <div class="cm" id="cm"></div>
-        </div>
+        <div class="ch"><span>What is blocking progress</span><span id="blkCount"></span></div>
+        <div class="cb"><ul class="blk" id="blockers"></ul></div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ======================= MATH ======================= -->
-<section id="math">
+<!-- FINDINGS -->
+<section id="findings">
   <div class="wrap">
-    <div class="shead rv">
-      <div class="idx">02 &mdash; THE MATH</div>
-      <div>
-        <h2>Five ideas, and the cancellation that makes them work.</h2>
-        <p>Everything in <code>src/model.py</code> comes from these steps. The widgets are live.</p>
-      </div>
-    </div>
+    <div class="shead rv"><div class="idx">02 &mdash; FINDINGS</div>
+      <div><h2>Four results that change the research plan.</h2>
+      <p>Taken verbatim from the team&rsquo;s progress log. The most important one is negative: the benchmark does not yet measure what the primary hypothesis needs.</p></div></div>
+    <div class="finds rv" id="finds"></div>
+  </div>
+</section>
 
-    <div class="steps">
-      <!-- 1 + 2 -->
-      <div class="step rv">
-        <div class="no">1&ndash;2</div>
-        <div>
-          <h3>A score, squashed into a probability</h3>
-          <p>Each sample gets one unbounded score from a weighted sum. The sigmoid then maps any real number into (0,&nbsp;1), which we read as <i>P</i>(y&nbsp;=&nbsp;1&nbsp;|&nbsp;x).</p>
-          <div class="eq">z = <b class="u">w</b> &middot; <b class="u">x</b> + b <br>&sigma;(z) = <span class="frac"><span>1</span><span>1 + e<sup>&minus;z</sup></span></span></div>
-          <p style="font-size:16px;color:var(--mute)">The implementation branches on the sign of z so it never exponentiates a large positive number &mdash; that is the whole reason <code>sigmoid()</code> is written with <code>np.where</code>.</p>
-        </div>
-        <div class="widget">
-          <canvas id="sigCanvas" role="img" aria-label="Interactive sigmoid"></canvas>
-          <div class="wl"><label for="zIn">z</label><input id="zIn" type="range" min="-8" max="8" step="0.01" value="1.5"></div>
-          <div class="readout">
-            <div><small>score z</small><span class="big" id="zV">1.50</span></div>
-            <div><small>&sigma;(z)</small><span class="big" id="sV" style="color:var(--c1)">0.818</span></div>
-            <div style="margin-left:auto;text-align:right;max-width:13em;font-family:var(--sans);font-size:12.5px;color:var(--mute);align-self:end" id="sNote"></div>
-          </div>
-        </div>
-      </div>
-
-      <!-- 3 -->
-      <div class="step rv">
-        <div class="no">3</div>
-        <div>
-          <h3>A loss that punishes confident mistakes</h3>
-          <p>Binary cross-entropy is small when the predicted probability agrees with the label and explodes as it becomes confidently wrong &mdash; far harsher, and far better behaved, than squared error.</p>
-          <div class="eq">L = &minus;<span class="frac"><span>1</span><span>n</span></span> &Sigma; [ y log &#375; + (1&minus;y) log(1&minus;&#375;) ]</div>
-        </div>
-        <div class="widget">
-          <canvas id="bceCanvas" role="img" aria-label="Cross-entropy loss curves"></canvas>
-          <div class="wl"><label for="yhIn">&#375;</label><input id="yhIn" type="range" min="0.005" max="0.995" step="0.005" value="0.2"></div>
-          <div class="seg" style="margin-top:12px;grid-column:auto">
-            <button id="y1" aria-pressed="true">true label y = 1</button>
-            <button id="y0" aria-pressed="false">true label y = 0</button>
-          </div>
-          <div class="readout">
-            <div><small>prediction &#375;</small><span class="big" id="yhV">0.200</span></div>
-            <div><small>loss</small><span class="big" id="bceV" style="color:var(--c1)">1.609</span></div>
-            <div style="margin-left:auto;text-align:right;max-width:13em;font-family:var(--sans);font-size:12.5px;color:var(--mute);align-self:end" id="bceNote"></div>
-          </div>
-        </div>
-      </div>
-
-      <!-- 4 -->
-      <div class="step rv">
-        <div class="no">4</div>
-        <div>
-          <h3>The gradient collapses to the error</h3>
-          <p>Chain rule: loss &rarr; prediction &rarr; score &rarr; weight. The sigmoid&rsquo;s derivative &#375;(1&minus;&#375;) cancels the <sup>1</sup>&frasl;<sub>&#375;</sub> and <sup>1</sup>&frasl;<sub>1&minus;&#375;</sub> from the log. What survives is the plain prediction error &mdash; as cheap as linear regression.</p>
-          <div class="eq">dw = <span class="frac"><span>1</span><span>n</span></span> X<sup>T</sup>(&#375; &minus; y)<br>db = <span class="frac"><span>1</span><span>n</span></span> &Sigma;(&#375; &minus; y)</div>
-        </div>
-        <div class="widget deriv">
-          <div class="row"><span>&part;L/&part;&#375; = &minus;<span class="frac"><span>y</span><span><s>&#375;</s></span></span> + <span class="frac"><span>1&minus;y</span><span><s>1&minus;&#375;</s></span></span></span><span class="why">from d/d&#375; of the log terms</span></div>
-          <div class="row"><span>&part;&#375;/&part;z = <s>&#375;(1&minus;&#375;)</s></span><span class="why">sigmoid&rsquo;s derivative &mdash; cancels the denominators</span></div>
-          <div class="row"><span>&part;z/&part;w = x</span><span class="why">z is linear in w</span></div>
-          <div class="res"><span>&part;L/&part;w = (&#375; &minus; y) &middot; x</span><span class="why">averaged over n samples</span></div>
-        </div>
-      </div>
-
-      <!-- 5 -->
-      <div class="step rv">
-        <div class="no">5</div>
-        <div>
-          <h3>Step downhill, repeat</h3>
-          <p>Move the parameters a small step against the gradient, 2,000 times. The learning rate sets the stride: too small and training crawls, too large and it overshoots the valley and bounces.</p>
-          <div class="eq">w := w &minus; lr &middot; dw<br>b := b &minus; lr &middot; db</div>
-        </div>
-        <div>
-          <p style="margin:0 0 4px;font-size:16px;color:var(--mute)">Try each regime in the lab &mdash; it resets and runs:</p>
-          <div class="presets">
-            <button class="preset" data-lr="0.002"><span class="lr">lr 0.002</span><span class="d">Crawls &mdash; still far from converged after 2,000 steps.</span><svg viewBox="0 0 14 14"><path d="M2 7h10M8 3l4 4-4 4"/></svg></button>
-            <button class="preset" data-lr="0.1"><span class="lr">lr 0.1</span><span class="d">The project default. Smooth, converges.</span><svg viewBox="0 0 14 14"><path d="M2 7h10M8 3l4 4-4 4"/></svg></button>
-            <button class="preset" data-lr="6"><span class="lr">lr 6.0</span><span class="d">Huge steps &mdash; the boundary lurches early before settling.</span><svg viewBox="0 0 14 14"><path d="M2 7h10M8 3l4 4-4 4"/></svg></button>
-          </div>
-        </div>
+<!-- LEADERBOARD -->
+<section id="leaderboard">
+  <div class="wrap">
+    <div class="shead rv"><div class="idx">03 &mdash; BASELINES</div>
+      <div><h2>Every baseline, on every metric.</h2>
+      <p>Accuracy is not the whole story: the project also tracks log-loss, Brier score, calibration error and selective-prediction risk. Change the metric and the table re-ranks.</p></div></div>
+    <div class="card rv">
+      <div class="ch"><span>APEX-T <b id="dsVer"></b> &middot; development split</span><span id="dsMeta"></span></div>
+      <div class="cb">
+        <div class="tabs" id="metricTabs" role="group" aria-label="Ranking metric"></div>
+        <div class="lbwrap"><div class="lb" id="lb"></div></div>
+        <div class="legend" id="lbLegend"></div>
+        <p class="note" id="lbNote"></p>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ======================= RESULTS ======================= -->
-<section id="results">
+<!-- FAMILIES -->
+<section id="families">
   <div class="wrap">
-    <div class="shead rv">
-      <div class="idx">03 &mdash; RESULTS</div>
-      <div>
-        <h2>Does the from-scratch model hold up?</h2>
-        <p>Each figure here is the output of <code>python -m src.train</code> on the full 20-feature data &mdash; no simulation. The reference is scikit-learn&rsquo;s <code>LogisticRegression</code> on identical splits.</p>
+    <div class="shead rv"><div class="idx">04 &mdash; FAMILIES</div>
+      <div><h2>Where each model actually succeeds.</h2>
+      <p>APEX-T has 13 problem families. Six are solved perfectly by &ldquo;the latest timestamp wins&rdquo;, so they cannot tell temporal reasoning from recency. The rest are the families that discriminate.</p></div></div>
+    <div class="card rv">
+      <div class="ch"><span>Accuracy by family</span><span>hover a cell &middot; click a model to focus</span></div>
+      <div class="cb">
+        <div class="hmwrap" id="hmwrap"></div>
+        <p class="note">Left of the gap: families where naive recency is below 100% (discriminative). Right: families recency already solves. Cell shade = accuracy. Per-family sample sizes are small (about 27&ndash;66 examples) &mdash; read the pattern, not the decimals.</p>
       </div>
     </div>
+    <div class="card rv" style="margin-top:24px">
+      <div class="ch"><span>Accuracy by event depth</span><span id="depthChips"></span></div>
+      <div class="cb"><div id="depthChart"></div>
+        <p class="note"><b>Caveat from the team:</b> event depth is confounded with family, so accuracy is not monotone in depth. Difficulty has to be analysed within a family.</p></div>
+    </div>
+  </div>
+</section>
 
+<!-- COMPARISONS -->
+<section id="compare">
+  <div class="wrap">
+    <div class="shead rv"><div class="idx">05 &mdash; COMPARISONS</div>
+      <div><h2>Which differences are real?</h2>
+      <p>Paired accuracy differences with 95% cluster-bootstrap intervals (clusters are the 48 problem templates), with Holm correction. An interval that crosses zero means no detectable difference.</p></div></div>
+    <div class="card rv">
+      <div class="ch"><span>Accuracy difference, A &minus; B</span><span>B = 10,000 resamples</span></div>
+      <div class="cb"><div class="forest" id="forest"></div><p class="note">Notable: the learned TF-IDF baseline is statistically indistinguishable from naive recency overall (P2 vs B2). That is why claim C5, that classical models fail on the discriminative families, is only <i>inconclusive</i>. Temperature scaling (B2 vs B2u) changes accuracy not at all.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIMENTS -->
+<section id="experiments">
+  <div class="wrap">
+    <div class="shead rv"><div class="idx">06 &mdash; EXPERIMENTS</div>
+      <div><h2>The registry, run by run.</h2>
+      <p>Every experiment is an immutable record in <code>experiments/registry.yaml</code>. Open a row for its dataset, conclusion and what is blocking it.</p></div></div>
     <div class="rv">
-      <div class="tabs" role="tablist">
-        <button class="tab" role="tab" aria-selected="true" data-r="synthetic">Synthetic &middot; 20 features</button>
-        <button class="tab" role="tab" aria-selected="false" data-r="titanic">Titanic &middot; real, messy data</button>
-      </div>
-      <div class="res-grid">
-        <div class="card">
-          <div class="ch"><span>Test accuracy</span><span id="rSplit"></span></div>
-          <div class="cb">
-            <div class="cmp">
-              <div class="cmprow"><div class="t"><span>This project (NumPy)</span><b id="rA"></b></div><div class="hbar"><i id="rAb"></i></div></div>
-              <div class="cmprow"><div class="t"><span>scikit-learn</span><b id="rB"></b></div><div class="hbar"><i class="sk" id="rBb"></i></div></div>
-            </div>
-            <p class="verdict" id="rVerdict"></p>
-          </div>
-        </div>
-        <div class="card">
-          <div class="ch"><span>Confusion matrix &amp; metrics</span><span id="rLbl"></span></div>
-          <div class="cb">
-            <div class="metrics wide">
-              <div class="mgrid">
-                <div class="m"><div class="v" id="rAcc"></div><div class="k">accuracy</div></div>
-                <div class="m"><div class="v" id="rF1"></div><div class="k">F1</div></div>
-                <div class="m"><div class="v" id="rP"></div><div class="k">precision</div></div>
-                <div class="m"><div class="v" id="rR"></div><div class="k">recall</div></div>
-              </div>
-              <div class="cm" id="rCm"></div>
-            </div>
-          </div>
-        </div>
-      </div>
+      <div class="tabs" id="xFilter" role="group" aria-label="Filter experiments"></div>
+      <div class="xp" id="xp"></div>
     </div>
   </div>
 </section>
 
-<!-- ======================= CPP ======================= -->
-<section id="cpp">
+<!-- CLAIMS -->
+<section id="claims">
   <div class="wrap">
-    <div class="shead rv">
-      <div class="idx">04 &mdash; THE C++ REWRITE</div>
-      <div>
-        <h2>Same maths. Identical weights. Slower.</h2>
-        <p><code>cpp/logistic_regression.cpp</code> reimplements the algorithm and exposes it through pybind11. <code>src/benchmark.py</code> proves the two agree, then times them: 8,000 samples, 20 features, 2,000 iterations.</p>
-      </div>
-    </div>
-
-    <div class="cppgrid rv">
-      <div class="stack">
-        <div class="card">
-          <div class="ch"><span>fit() wall-clock time</span><span>lower is better</span></div>
-          <div class="cb">
-            <div class="cmp">
-              <div class="cmprow"><div class="t"><span>NumPy &middot; BLAS-backed <code>X @ w</code></span><b>0.775 s</b></div><div class="hbar"><i data-w="85.4" id="bNp"></i></div></div>
-              <div class="cmprow"><div class="t"><span>C++ &middot; hand-written loops, <code>/O2</code></span><b>0.908 s</b></div><div class="hbar"><i class="cpp" data-w="100" id="bCpp"></i></div></div>
-            </div>
-          </div>
-        </div>
-        <div class="card">
-          <div class="ch"><span>Numerical parity</span><span class="pass-wrap">NumPy vs C++<span class="pass">PASS</span></span></div>
-          <div class="cb">
-            <table class="parity">
-              <tr><td>max |weight difference|</td><td>4.44 &times; 10<sup>&minus;16</sup></td></tr>
-              <tr><td>|bias difference|</td><td>2.78 &times; 10<sup>&minus;17</sup></td></tr>
-              <tr><td>max |probability difference|</td><td>2.22 &times; 10<sup>&minus;16</sup></td></tr>
-              <tr><td>|final loss difference|</td><td>1.17 &times; 10<sup>&minus;15</sup></td></tr>
-            </table>
-            <p class="note">That is machine epsilon: the two programs compute the same numbers, to the last bit that floating point can resolve.</p>
-          </div>
-        </div>
-      </div>
-      <div class="lesson">
-        <div class="eyebrow" style="color:#a89f88">The actual lesson</div>
-        <h3 style="margin-top:10px">&ldquo;I wrote it in C++&rdquo; is not <em>&ldquo;I wrote it fast.&rdquo;</em></h3>
-        <p>NumPy&rsquo;s <code>X @ w</code> never runs a Python loop. It dispatches to <strong>OpenBLAS</strong> &mdash; multi-threaded, cache-blocked and hand-tuned in assembly for the CPU&rsquo;s SIMD vector units.</p>
-        <p>A straightforward C++ triple loop gets none of that for free. At 0.85&times; it was the slower program, even with optimisation on.</p>
-        <p>Closing the gap means doing what BLAS does: explicit SIMD intrinsics, OpenMP across samples, or handing the matrix&ndash;vector product to Eigen. That is the project&rsquo;s suggested next experiment.</p>
-      </div>
+    <div class="shead rv"><div class="idx">07 &mdash; HYPOTHESES &amp; CLAIMS</div>
+      <div><h2>What we claim, and what the evidence says.</h2>
+      <p>Four pre-registered hypotheses, still in <b id="hypStatus">draft</b>, and a register of every claim with the evidence that exists today. Nothing is called supported without a test behind it.</p></div></div>
+    <div class="hyps rv" id="hyps"></div>
+    <div class="rv">
+      <div class="tabs" id="cFilter" role="group" aria-label="Filter claims"></div>
+      <div class="cl" id="cl"></div>
     </div>
   </div>
 </section>
 
-<!-- ======================= CODE ======================= -->
-<section id="code">
+<!-- INTEGRITY -->
+<section id="integrity">
   <div class="wrap">
-    <div class="shead rv">
-      <div class="idx">05 &mdash; THE CODE</div>
-      <div>
-        <h2>The whole training loop fits on one screen.</h2>
-        <p>This is the core of <code>LogisticRegressionScratch.fit</code> from <code>src/model.py</code>, verbatim.</p>
+    <div class="shead rv"><div class="idx">08 &mdash; DATA INTEGRITY</div>
+      <div><h2>Is the benchmark clean?</h2>
+      <p>Splits are grouped by problem structure, validated, and audited for leakage. The audit is honest about its scope: it covers this project, not the pretraining data of third-party models.</p></div></div>
+    <div class="two rv">
+      <div class="card">
+        <div class="ch"><span>Splits</span><span id="splitTotal"></span></div>
+        <div class="cb"><div class="sbar" id="sbar"></div><table class="tbl" id="splitTbl"></table></div>
+      </div>
+      <div class="card">
+        <div class="ch"><span>Leakage between splits</span><span id="leakBadge"></span></div>
+        <div class="cb"><table class="cm" id="cm"></table>
+          <p class="note" id="leakNote"></p></div>
       </div>
     </div>
+    <div class="caveat rv" id="caveat" hidden></div>
+  </div>
+</section>
 
-    <div class="codegrid rv">
-<pre><span class="l"><span class="k">for</span> i <span class="k">in</span> <span class="f">range</span>(self.n_iters):</span><span class="l cm_">    # Forward pass: linear score -&gt; probability via sigmoid.</span><span class="l hl">    z = X @ self.weights + self.bias</span><span class="l hl">    y_hat = <span class="f">sigmoid</span>(z)</span><span class="l"></span><span class="l hl">    loss = <span class="f">_binary_cross_entropy</span>(y, y_hat)</span><span class="l">    self.loss_history.<span class="f">append</span>(loss)</span><span class="l"></span><span class="l cm_">    # The (y_hat - y) term is the prediction error per sample.</span><span class="l hl">    error = y_hat - y</span><span class="l hl">    dw = (<span class="nm">1</span> / n_samples) * (X.T @ error)</span><span class="l hl">    db = (<span class="nm">1</span> / n_samples) * np.<span class="f">sum</span>(error)</span><span class="l"></span><span class="l cm_">    # Step downhill: move opposite the gradient.</span><span class="l hl">    self.weights -= self.lr * dw</span><span class="l hl">    self.bias    -= self.lr * db</span></pre>
-      <div class="annot">
-        <ol>
-          <li><b>Score &amp; squash.</b> One matrix&ndash;vector product for all samples, then the numerically stable sigmoid.</li>
-          <li><b>Measure.</b> Mean cross-entropy, logged every iteration so the loss curve is free.</li>
-          <li><b>Gradient.</b> Two lines, straight from step 4. No autograd, no derivative of the sigmoid anywhere in the code &mdash; it already cancelled.</li>
-          <li><b>Update.</b> Subtract <code>lr</code> times the gradient from each parameter. That is all of &ldquo;learning&rdquo;.</li>
-        </ol>
-      </div>
+<!-- NEXT -->
+<section id="next">
+  <div class="wrap">
+    <div class="shead rv"><div class="idx">09 &mdash; NEXT</div>
+      <div><h2>Waiting on a decision.</h2>
+      <p>Milestone 2 has not started. These are the open items that need a researcher&rsquo;s call, and the design decisions recorded so far.</p></div></div>
+    <div class="dec rv">
+      <div class="card"><div class="ch"><span>Awaiting researcher</span></div><div class="cb"><ol class="steps" id="nextSteps"></ol></div></div>
+      <div class="card"><div class="ch"><span>Architecture decision records</span><span id="adrCount"></span></div><div class="cb" id="adrs"></div></div>
     </div>
 
-    <table class="filetable rv">
-      <tr><td>src/data.py</td><td>Synthetic loader and a Titanic loader with median/mode imputation and one-hot encoding. Both standardise with <b>train-set</b> statistics only &mdash; no leakage.</td></tr>
-      <tr><td>src/model.py</td><td><code>sigmoid</code>, binary cross-entropy and <code>LogisticRegressionScratch</code> with <code>fit</code>, <code>predict_proba</code>, <code>predict</code>.</td></tr>
-      <tr><td>src/metrics.py</td><td>Accuracy, confusion matrix, precision / recall / F1 &mdash; all hand-rolled &mdash; plus the loss-curve and confusion-matrix plots.</td></tr>
-      <tr><td>src/train.py</td><td>Load, train, evaluate, compare against scikit-learn, save plots. <code>--dataset synthetic|titanic</code>.</td></tr>
-      <tr><td>cpp/logistic_regression.cpp</td><td>The identical algorithm in C++ behind pybind11, for the benchmark.</td></tr>
-      <tr><td>src/benchmark.py</td><td>Asserts numerical parity between NumPy and C++, then times both.</td></tr>
-    </table>
-
+    <div class="shead rv" style="margin-top:84px"><div class="idx">10 &mdash; THE REPO</div>
+      <div><h2>Run it yourself.</h2>
+      <p>Everything on this page is read from files in the repository. After new experiments, regenerate it with one command.</p></div></div>
+    <div class="map rv">
+      <div class="mapc"><div class="t">apex/</div><p>APEX-1 research infrastructure: decision schema, the APEX-T generator, baselines, evaluation and statistics engine, experiment registry.</p></div>
+      <div class="mapc"><div class="t">research/ &middot; paper/ &middot; reports/</div><p>Specification, ADRs, adversarial review, claims register and the milestone report this console summarises.</p></div>
+      <a class="mapc" href="logreg.html"><div class="t">src/ &middot; cpp/</div><p>The original from-scratch logistic regression learning project, kept intact, with its own interactive lab.</p><span class="go">Open the LogReg lab &rarr;</span></a>
+    </div>
     <div class="run rv">
-      <span class="c"># from the project root, with the venv active</span><br>
-      <span class="p">$ </span>python -m src.train <span class="c">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;# synthetic, writes plots to results/</span><br>
-      <span class="p">$ </span>python -m src.train --dataset titanic<br>
-      <span class="p">$ </span>python -m src.benchmark <span class="c">&nbsp;&nbsp;# NumPy vs C++</span>
+      <span class="c"># regenerate the experiment results, then refresh this console</span><br>
+      <span class="p">$ </span>make evaluate-dev export-registry<br>
+      <span class="p">$ </span>python web/build_data.py <span class="c">&nbsp;&nbsp;# reads reports/, research/, paper/ &rarr; web/data.js</span><br>
+      <span class="p">$ </span>python -m http.server --directory web <span class="c">&nbsp;&nbsp;# open http://127.0.0.1:8000</span>
     </div>
   </div>
 </section>
 
 <footer>
   <div class="wrap">
-    <span>Logistic regression from scratch &mdash; a learning project. The lab above is a JavaScript port of <code>src/model.py</code>; results in &sect;03 and &sect;04 are measured from the Python and C++ code.</span>
-    <span>Not production code.</span>
+    <span id="foot"></span>
+    <span>Read-only view of the repository. Every figure is traceable to a file under <code>reports/</code>, <code>research/</code> or <code>paper/</code>.</span>
   </div>
 </footer>
+<div id="tip" role="tooltip"></div>
 
+<script src="data.js"></script>
 <script>
 (() => {
 'use strict';
+const D = window.APEX;
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
-const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
-const C = { ink: css('--ink'), mute: css('--mute'), rule: css('--rule'), rule2: css('--rule-2'), paper: css('--paper'), card: css('--card'), c0: css('--c0'), c1: css('--c1') };
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const MINUS = '−';
-const num = (v, d = 3) => (v < 0 && Math.abs(v) >= Math.pow(10, -d) / 2 ? MINUS : '') + Math.abs(v).toFixed(d);
-const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const md = s => esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/`(.+?)`/g, '<code>$1</code>');
+const pct = (v, d = 1) => (v * 100).toFixed(d) + '%';
+const fam = f => f.replace(/_/g, ' ');
+const MODEL = Object.fromEntries(D.leaderboard.map(m => [m.id, m]));
+const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
 const hex = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
-const RGB0 = hex(C.c0), RGB1 = hex(C.c1), RGBP = hex(C.card);
+const TEAL = hex('#1d5c78'), PAPER = hex('#faf8f3');
+const mix = (t, c = TEAL) => `rgb(${PAPER.map((p, i) => Math.round(p + (c[i] - p) * t)).join(',')})`;
 
-function fit(cv) {
-  const r = cv.getBoundingClientRect(), dpr = Math.min(window.devicePixelRatio || 1, 2);
-  const w = Math.max(1, Math.round(r.width * dpr)), h = Math.max(1, Math.round(r.height * dpr));
-  if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
-  const ctx = cv.getContext('2d');
-  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  return { ctx, w: r.width, h: r.height };
+/* ---------------- tooltip ---------------- */
+const tip = $('#tip');
+function showTip(e) {
+  const t = e.target.closest('[data-tip]'); if (!t) return hideTip();
+  tip.innerHTML = t.dataset.tip; tip.classList.add('on');
+  const w = tip.offsetWidth, h = tip.offsetHeight;
+  let x = e.clientX + 14, y = e.clientY - h - 12; if (x + w > innerWidth - 8) x = e.clientX - w - 14; if (y < 8) y = e.clientY + 18;
+  tip.style.left = x + 'px'; tip.style.top = y + 'px';
 }
-const sig = z => z >= 0 ? 1 / (1 + Math.exp(-z)) : Math.exp(z) / (1 + Math.exp(z));
-function onResize(cv, fn) { new ResizeObserver(() => fn()).observe(cv); }
+function hideTip() { tip.classList.remove('on'); }
+document.addEventListener('mousemove', showTip); document.addEventListener('scroll', hideTip, true);
+document.addEventListener('focusin', e => { const t = e.target.closest('[data-tip]'); if (t) { const r = t.getBoundingClientRect(); showTip({ target: t, clientX: r.left + r.width / 2, clientY: r.top }); } });
+document.addEventListener('focusout', hideTip);
 
-/* ============ shared: sigmoid plot ============ */
-function drawSigmoid(cv, z, opt = {}) {
-  const { ctx, w, h } = fit(cv); ctx.clearRect(0, 0, w, h);
-  const pl = opt.pl ?? 34, pr = 12, pt = 12, pb = 26, W = w - pl - pr, H = h - pt - pb;
-  const X = v => pl + (v + 8) / 16 * W, Y = v => pt + (1 - v) * H;
-  ctx.font = '11px ' + css('--mono'); ctx.textBaseline = 'middle';
-  ctx.lineWidth = 1; ctx.strokeStyle = C.rule;
-  [0, .5, 1].forEach(v => { ctx.beginPath(); ctx.moveTo(pl, Y(v)); ctx.lineTo(w - pr, Y(v)); ctx.stroke(); ctx.fillStyle = C.mute; ctx.textAlign = 'right'; ctx.fillText(v === .5 ? '0.5' : v, pl - 7, Y(v)); });
-  ctx.textAlign = 'center'; ctx.textBaseline = 'top';
-  [-8, -4, 0, 4, 8].forEach(v => { ctx.fillText(v, X(v), h - pb + 8); ctx.beginPath(); ctx.moveTo(X(v), pt + H); ctx.lineTo(X(v), pt + H + 4); ctx.strokeStyle = C.rule2; ctx.stroke(); });
-  ctx.strokeStyle = C.rule2; ctx.beginPath(); ctx.moveTo(X(0), pt); ctx.lineTo(X(0), pt + H); ctx.stroke();
-  // area to the left of marker
-  if (opt.marker !== false) {
-    ctx.beginPath(); ctx.moveTo(X(-8), Y(0));
-    for (let i = 0; i <= 160; i++) { const v = -8 + (z + 8) * i / 160; ctx.lineTo(X(v), Y(sig(v))); }
-    ctx.lineTo(X(z), Y(0)); ctx.closePath(); ctx.fillStyle = 'rgba(212,69,42,.10)'; ctx.fill();
-  }
-  ctx.beginPath();
-  for (let i = 0; i <= 240; i++) { const v = -8 + 16 * i / 240; i ? ctx.lineTo(X(v), Y(sig(v))) : ctx.moveTo(X(v), Y(sig(v))); }
-  ctx.strokeStyle = C.ink; ctx.lineWidth = 2.2; ctx.stroke();
-  if (opt.marker !== false) {
-    const s = sig(z);
-    ctx.setLineDash([3, 3]); ctx.lineWidth = 1; ctx.strokeStyle = C.c1;
-    ctx.beginPath(); ctx.moveTo(X(z), Y(0)); ctx.lineTo(X(z), Y(s)); ctx.lineTo(pl, Y(s)); ctx.stroke(); ctx.setLineDash([]);
-    ctx.beginPath(); ctx.arc(X(z), Y(s), 6, 0, 7); ctx.fillStyle = C.c1; ctx.fill(); ctx.lineWidth = 2.5; ctx.strokeStyle = C.card; ctx.stroke();
-  }
-}
+/* ---------------- hero ---------------- */
+const nTotal = Object.values(D.splits).reduce((a, s) => a + s.n, 0);
+const reg = D.registry, cnt = s => reg.filter(e => e.status === s).length;
+const nDone = cnt('COMPLETED'), nBlock = cnt('BLOCKED'), nPlan = cnt('PLANNED');
+$('#pillTxt').textContent = `Milestone ${D.progress.milestone.split(' ')[0]} · ${D.progress.status_line.toLowerCase()} · updated ${D.progress.updated}`;
+$('#heroLede').innerHTML = `APEX-1 is a research effort on calibrated, verified temporal-state reasoning. The first milestone built the benchmark, the evaluation engine and the baselines &mdash; and found that <b>APEX-T v0.1 is too easy to test the main hypothesis</b>. This console reads the live results from the repository.`;
+$('#statusP').textContent = `${nDone} of ${reg.length} registered experiments are complete, ${nBlock} are blocked on resources, and ${nPlan} are planned for later milestones. Last updated ${D.progress.updated}.`;
 
-/* ============ hero ============ */
-(() => {
-  const cv = $('#heroCanvas'), rd = $('#heroRead'); let z = reduce ? 1.6 : 0, vis = true;
-  const draw = () => { drawSigmoid(cv, z, { pl: 30 }); rd.innerHTML = `z = ${num(z, 2)} &rarr; <b>${sig(z).toFixed(3)}</b>`; };
-  onResize(cv, draw); draw();
-  if (reduce) return;
-  new IntersectionObserver(e => vis = e[0].isIntersecting).observe(cv);
-  const t0 = performance.now();
-  (function loop(t) { if (vis) { z = 6.2 * Math.sin((t - t0) / 2200); draw(); } requestAnimationFrame(loop); })(t0);
-})();
+const vSel = ['e008-template-parser+symbolic', 'b2-tfidf-logreg', 'probe-naive-recency', 'b0-uniform'];
+$('#vbars').innerHTML = vSel.map((id, i) => { const m = MODEL[id]; return `<div class="vbar ${i === 0 ? 'hi' : i === 3 ? 'lo' : ''}"><span>${esc(m.label.replace(' (temp-scaled)', ''))}</span><div class="t"><i data-w="${m.accuracy * 100}"></i></div><b>${pct(m.accuracy)}</b></div>`; }).join('');
+requestAnimationFrame(() => setTimeout(() => $$('#vbars i').forEach(i => i.style.width = i.dataset.w + '%'), reduce ? 0 : 350));
 
-/* ============ LAB ============ */
-const NOTES = {
-  blobs: '<b>Easy case.</b> Two clouds a straight line can split; the few errors are points that overlap.',
-  moons: '<b>Curved classes.</b> A straight line gets most points right but cannot follow the bend.',
-  xor: '<b>Impossible for one line.</b> No straight boundary separates XOR: watch the loss refuse to fall and accuracy hover near 50%. This is the limit of a linear model.',
-  circles: '<b>Impossible for one line.</b> One class sits inside the other, so no straight boundary works. The model can only guess: that is why logistic regression needs feature engineering here.'
+const stats = [
+  [nTotal.toLocaleString(), '', 'examples across 5 splits'],
+  [D.families.length, '', 'problem families'],
+  [`${nDone}<small>/${reg.length}</small>`, '', 'experiments completed'],
+  [D.contamination.every(p => !p.exact && !p.normalized && !p.structure && !p.program && !p.near) ? '0' : '!', '', 'strict overlaps between splits'],
+  ['$0', '', 'GPU-hours and paid API spend so far']
+];
+$('#stats').innerHTML = stats.map(s => `<div class="stat"><div class="n">${s[0]}</div><div class="l">${s[2]}</div></div>`).join('');
+
+/* ---------------- status ---------------- */
+$('#regCount').textContent = `${reg.length} experiments`;
+const sp = [['s-done', nDone, 'completed'], ['s-block', nBlock, 'blocked'], ['s-plan', nPlan, 'planned']];
+$('#regSplit').innerHTML = sp.map(s => `<div class="${s[0]}" style="flex-grow:${reduce ? s[1] : 0.001};flex-basis:0" data-g="${s[1]}">${s[1]} ${s[2]}</div>`).join('');
+requestAnimationFrame(() => setTimeout(() => $$('#regSplit div').forEach(d => d.style.flexGrow = d.dataset.g), reduce ? 0 : 300));
+$('#regLegend').innerHTML = `<span><i style="background:var(--teal)"></i>completed: baselines, shortcut probes, calibration, contamination audit</span><span><i style="background:var(--red)"></i>blocked: no GPU, no Jev access, no paid-API approval</span><span><i style="background:repeating-linear-gradient(135deg,#ece6da 0 3px,#faf8f3 3px 6px);outline:1px solid #a89f88"></i>planned: the core APEX hypotheses (milestones 2&ndash;5)</span>`;
+$('#computeNote').textContent = D.progress.compute;
+$('#blkCount').textContent = `${D.progress.blockers.length} open`;
+$('#blockers').innerHTML = D.progress.blockers.map(b => { const m = b.match(/^(BLK-[\d/]+):\s*(.*)$/); return `<li><span class="id">${esc(m ? m[1] : '')}</span><span>${md(m ? m[2] : b)}</span></li>`; }).join('');
+
+/* ---------------- findings ---------------- */
+const REFS = [['C3', 'contra', 'CONTRADICTED'], ['C4', 'contra', 'CONTRADICTED'], null, null];
+const claimById = Object.fromEntries(D.claims.map(c => [c.id, c]));
+$('#finds').innerHTML = D.progress.findings.map((f, i) => {
+  const r = REFS[i]; const cl = r && claimById[r[0]];
+  return `<article class="find"><div class="no">${i + 1}</div><p>${md(f)}</p><div class="refs">${cl ? `<a href="#claims" class="chip ${r[1]}" style="text-decoration:none" data-tip="${esc(cl.claim)}">${r[0]} · ${r[2].toLowerCase()}</a>` : ''}</div></article>`;
+}).join('');
+
+/* ---------------- leaderboard ---------------- */
+const METRICS = {
+  accuracy: { label: 'Accuracy', better: 'high', fmt: v => pct(v), max: 1, note: 'Higher is better. Whiskers show the 95% interval.' },
+  nll: { label: 'Log-loss (NLL)', better: 'low', fmt: v => v.toFixed(3), max: 1.7, note: 'Lower is better. Punishes confident wrong answers hardest; uniform guessing over 5 options scores ln 5 = 1.609.' },
+  brier: { label: 'Brier', better: 'low', fmt: v => v.toFixed(3), max: 0.85, note: 'Lower is better. Mean squared error of the probability vector.' },
+  ece: { label: 'Calibration (ECE)', better: 'low', fmt: v => v.toFixed(3), max: 0.14, note: 'Lower is better. Gap between stated confidence and actual accuracy. A model that guesses uniformly is trivially calibrated — read it next to accuracy.' },
+  aurc: { label: 'Selective risk (AURC)', better: 'low', fmt: v => v.toFixed(3), max: 0.85, note: 'Lower is better. Area under the risk–coverage curve: how well confidence ranks right above wrong answers.' }
 };
-const NAMES = { blobs: 'two blobs', moons: 'two moons', xor: 'XOR', circles: 'concentric rings' };
-function rng(a) { return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
-
-function makeData(kind, noise, seed) {
-  const r = rng(seed);
-  const g = () => { let u = 0; while (!u) u = r(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * r()); };
-  const n = 500, P = [], Y = [];
-  for (let i = 0; i < n; i++) {
-    const c = i % 2; let x, y;
-    if (kind === 'blobs') { const s = .25 + noise; x = (c ? 1.2 : -1.2) + g() * s; y = (c ? .9 : -.9) + g() * s; }
-    else if (kind === 'moons') { const t = r() * Math.PI, s = noise * .35; x = (c ? 1 - Math.cos(t) : Math.cos(t)) + g() * s; y = (c ? .5 - Math.sin(t) : Math.sin(t)) + g() * s; }
-    else if (kind === 'xor') { const sx = r() < .5 ? 1 : -1, s = .2 + noise * .5; x = sx * 1.1 + g() * s; y = (c ? -sx : sx) * 1.1 + g() * s; }
-    else { const a = r() * 2 * Math.PI, rad = c ? .45 : 1, s = .03 + noise * .14; x = rad * Math.cos(a) + g() * s; y = rad * Math.sin(a) + g() * s; }
-    P.push([x, y]); Y.push(c);
-  }
-  const idx = P.map((_, i) => i);
-  for (let i = n - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [idx[i], idx[j]] = [idx[j], idx[i]]; }
-  const nt = Math.round(n * .8), tr = idx.slice(0, nt), te = idx.slice(nt);
-  const mu = [0, 1].map(k => tr.reduce((s, i) => s + P[i][k], 0) / nt);
-  const sd = [0, 1].map(k => Math.sqrt(tr.reduce((s, i) => s + (P[i][k] - mu[k]) ** 2, 0) / nt));
-  const std = i => [(P[i][0] - mu[0]) / sd[0], (P[i][1] - mu[1]) / sd[1]];
-  return { Xtr: tr.map(std), ytr: tr.map(i => Y[i]), Xte: te.map(std), yte: te.map(i => Y[i]) };
-}
-
-const S = { ds: 'blobs', noise: .6, lr: .1, speed: 4, thr: .5, seed: 11, max: 2000, running: false, iter: 0, w: [0, 0], b: 0, grad: [0, 0, 0], delta: [0, 0, 0], hist: [], thist: [], data: null, mouse: null, dirty: true };
-const LO = -3.2, HI = 3.2, RES = 64;
-const bce = (p, y) => { p = clamp(p, 1e-15, 1 - 1e-15); return -(y * Math.log(p) + (1 - y) * Math.log(1 - p)); };
-
-function loss(X, Y) { let s = 0; for (let i = 0; i < X.length; i++) s += bce(sig(S.w[0] * X[i][0] + S.w[1] * X[i][1] + S.b), Y[i]); return s / X.length; }
-
-function reset(newData) {
-  if (newData || !S.data) S.data = makeData(S.ds, S.noise, S.seed);
-  S.iter = 0; S.w = [0, 0]; S.b = 0; S.grad = [0, 0, 0]; S.delta = [0, 0, 0]; S.hist = []; S.thist = []; S.dirty = true;
-  if (typeof setPlaying === 'function') setPlaying(S.running);
-  const dn = document.getElementById('dsNote'); if (dn) dn.innerHTML = NOTES[S.ds];
-}
-function stepOnce() {
-  const { Xtr, ytr } = S.data, n = Xtr.length; let d0 = 0, d1 = 0, db = 0, L = 0;
-  for (let i = 0; i < n; i++) {
-    const p = sig(S.w[0] * Xtr[i][0] + S.w[1] * Xtr[i][1] + S.b);
-    L += bce(p, ytr[i]);
-    const e = p - ytr[i]; d0 += e * Xtr[i][0]; d1 += e * Xtr[i][1]; db += e;
-  }
-  S.hist.push(L / n); S.thist.push(loss(S.data.Xte, S.data.yte));
-  d0 /= n; d1 /= n; db /= n; S.grad = [d0, d1, db];
-  S.delta = [-S.lr * d0, -S.lr * d1, -S.lr * db];
-  S.w[0] += S.delta[0]; S.w[1] += S.delta[1]; S.b += S.delta[2];
-  S.iter++;
-}
-
-/* ---- field ---- */
-const field = $('#field'), off = document.createElement('canvas'); off.width = off.height = RES;
-const offCtx = off.getContext('2d'), img = offCtx.createImageData(RES, RES);
-
-function drawField() {
-  const { ctx, w, h } = fit(field); ctx.clearRect(0, 0, w, h);
-  const [w0, w1] = S.w, b = S.b, px = x => (x - LO) / (HI - LO) * w, py = y => h - (y - LO) / (HI - LO) * h;
-  for (let j = 0; j < RES; j++) for (let i = 0; i < RES; i++) {
-    const x = LO + (i + .5) / RES * (HI - LO), y = HI - (j + .5) / RES * (HI - LO), p = sig(w0 * x + w1 * y + b);
-    const a = Math.pow(Math.abs(2 * p - 1), .9) * .48, col = p >= .5 ? RGB1 : RGB0, o = (j * RES + i) * 4;
-    img.data[o] = RGBP[0] * (1 - a) + col[0] * a; img.data[o + 1] = RGBP[1] * (1 - a) + col[1] * a; img.data[o + 2] = RGBP[2] * (1 - a) + col[2] * a; img.data[o + 3] = 255;
-  }
-  offCtx.putImageData(img, 0, 0); ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high'; ctx.drawImage(off, 0, 0, w, h);
-  // grid + ticks
-  ctx.lineWidth = 1; ctx.strokeStyle = 'rgba(22,20,15,.09)'; ctx.font = '10.5px ' + css('--mono'); ctx.fillStyle = 'rgba(22,20,15,.45)';
-  for (let v = -3; v <= 3; v++) {
-    ctx.strokeStyle = v === 0 ? 'rgba(22,20,15,.22)' : 'rgba(22,20,15,.07)';
-    ctx.beginPath(); ctx.moveTo(px(v), 0); ctx.lineTo(px(v), h); ctx.stroke();
-    ctx.beginPath(); ctx.moveTo(0, py(v)); ctx.lineTo(w, py(v)); ctx.stroke();
-    if (v && v !== 3) { ctx.textAlign = 'center'; ctx.textBaseline = 'bottom'; ctx.fillText(v, px(v), h - 4); ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.fillText(v, 5, py(v)); }
-  }
-  ctx.textAlign = 'right'; ctx.textBaseline = 'bottom'; ctx.fillText('x₁ (standardised)', w - 8, h - 16);
-  ctx.save(); ctx.translate(14, 10); ctx.rotate(-Math.PI / 2); ctx.textAlign = 'right'; ctx.textBaseline = 'top'; ctx.fillText('x₂', 0, 0); ctx.restore();
-
-  // decision boundary: w0 x + w1 y + b = logit(thr)
-  const t = Math.log(S.thr / (1 - S.thr)), nrm = Math.hypot(w0, w1);
-  if (nrm > 1e-4) {
-    ctx.save(); ctx.beginPath(); ctx.rect(0, 0, w, h); ctx.clip();
-    ctx.beginPath();
-    if (Math.abs(w1) > Math.abs(w0)) { ctx.moveTo(px(LO - 1), py((t - b - w0 * (LO - 1)) / w1)); ctx.lineTo(px(HI + 1), py((t - b - w0 * (HI + 1)) / w1)); }
-    else { ctx.moveTo(px((t - b - w1 * (LO - 1)) / w0), py(LO - 1)); ctx.lineTo(px((t - b - w1 * (HI + 1)) / w0), py(HI + 1)); }
-    ctx.lineWidth = 5; ctx.strokeStyle = 'rgba(244,240,232,.8)'; ctx.stroke();
-    ctx.lineWidth = 2; ctx.strokeStyle = C.ink; ctx.stroke(); ctx.restore();
-  }
-  // points
-  const { Xtr, ytr, Xte, yte } = S.data;
-  const wrong = (p, y) => (sig(w0 * p[0] + w1 * p[1] + b) >= S.thr ? 1 : 0) !== y;
-  const col = y => y ? C.c1 : C.c0;
-  for (let i = 0; i < Xtr.length; i++) {
-    const p = Xtr[i], x = px(p[0]), y = py(p[1]);
-    ctx.beginPath(); ctx.arc(x, y, 3.6, 0, 7); ctx.fillStyle = col(ytr[i]); ctx.fill(); ctx.lineWidth = 1.2; ctx.strokeStyle = C.card; ctx.stroke();
-    if (S.iter && wrong(p, ytr[i])) { ctx.beginPath(); ctx.arc(x, y, 6, 0, 7); ctx.lineWidth = 1.1; ctx.strokeStyle = C.ink; ctx.stroke(); }
-  }
-  for (let i = 0; i < Xte.length; i++) {
-    const p = Xte[i], x = px(p[0]), y = py(p[1]);
-    ctx.beginPath(); ctx.arc(x, y, 4.2, 0, 7); ctx.fillStyle = C.card; ctx.fill(); ctx.lineWidth = 2; ctx.strokeStyle = col(yte[i]); ctx.stroke();
-    if (S.iter && wrong(p, yte[i])) { ctx.beginPath(); ctx.arc(x, y, 7, 0, 7); ctx.lineWidth = 1.1; ctx.strokeStyle = C.ink; ctx.stroke(); }
-  }
-  if (!S.mouse && !S.probed) { ctx.font = '11px ' + css('--mono'); ctx.textAlign = 'left'; ctx.textBaseline = 'bottom'; ctx.fillStyle = 'rgba(22,20,15,.6)'; ctx.fillText(matchMedia('(pointer:coarse)').matches ? 'touch to probe P(y=1)' : 'hover to probe P(y=1)', 30, h - 22); }
-  // probe
-  if (S.mouse) {
-    const mx = S.mouse.x, my = S.mouse.y, x = LO + mx / w * (HI - LO), y = LO + (1 - my / h) * (HI - LO), p = sig(w0 * x + w1 * y + b);
-    ctx.lineWidth = 1; ctx.strokeStyle = 'rgba(22,20,15,.55)'; ctx.setLineDash([3, 3]);
-    ctx.beginPath(); ctx.moveTo(mx, 0); ctx.lineTo(mx, h); ctx.moveTo(0, my); ctx.lineTo(w, my); ctx.stroke(); ctx.setLineDash([]);
-    const txt = `P(y=1) = ${p.toFixed(3)}`; ctx.font = '12px ' + css('--mono'); const tw = ctx.measureText(txt).width + 16;
-    const bx = mx + 14 + tw > w ? mx - 14 - tw : mx + 14, by = my - 34 < 0 ? my + 14 : my - 34;
-    ctx.fillStyle = C.ink; ctx.fillRect(bx, by, tw, 24); ctx.fillStyle = '#f4f0e8'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.fillText(txt, bx + 8, by + 12.5);
-  }
-}
-
-/* ---- loss chart ---- */
-const lossCv = $('#lossChart');
-function drawLoss() {
-  const { ctx, w, h } = fit(lossCv); ctx.clearRect(0, 0, w, h);
-  const pl = 40, pr = 10, pt = 8, pb = 24, W = w - pl - pr, H = h - pt - pb;
-  let mx = .75; for (const v of S.hist) if (v > mx) mx = v; for (const v of S.thist) if (v > mx) mx = v; mx = Math.min(mx, 6);
-  const step = mx > 3 ? 1 : mx > 1.5 ? .5 : .25, top = Math.ceil(mx / step) * step;
-  const X = i => pl + i / S.max * W, Y = v => pt + (1 - clamp(v, 0, top) / top) * H;
-  ctx.font = '10.5px ' + css('--mono'); ctx.lineWidth = 1;
-  for (let v = 0; v <= top + 1e-9; v += step) { ctx.strokeStyle = C.rule; ctx.beginPath(); ctx.moveTo(pl, Y(v)); ctx.lineTo(w - pr, Y(v)); ctx.stroke(); ctx.fillStyle = C.mute; ctx.textAlign = 'right'; ctx.textBaseline = 'middle'; ctx.fillText(v.toFixed(2), pl - 7, Y(v)); }
-  ctx.textAlign = 'center'; ctx.textBaseline = 'top';
-  [0, 500, 1000, 1500, 2000].forEach(v => ctx.fillText(v, clamp(X(v), pl + 6, w - pr - 10), h - pb + 7));
-  const line = (arr, color, dash, wd) => { if (arr.length < 2) return; ctx.beginPath(); const st = Math.max(1, Math.floor(arr.length / (W * 1.5))); for (let i = 0; i < arr.length; i += st) i ? ctx.lineTo(X(i), Y(arr[i])) : ctx.moveTo(X(i), Y(arr[i])); ctx.lineTo(X(arr.length - 1), Y(arr[arr.length - 1])); ctx.setLineDash(dash); ctx.lineWidth = wd; ctx.strokeStyle = color; ctx.stroke(); ctx.setLineDash([]); };
-  line(S.thist, C.c1, [5, 4], 1.6); line(S.hist, C.ink, [], 2.2);
-  if (S.hist.length) { const i = S.hist.length - 1; ctx.beginPath(); ctx.arc(X(i), Y(S.hist[i]), 4, 0, 7); ctx.fillStyle = C.ink; ctx.fill(); }
-}
-
-/* ---- metrics / cm ---- */
-function confusion(X, Y, thr) { let tn = 0, fp = 0, fn = 0, tp = 0; for (let i = 0; i < X.length; i++) { const pr = sig(S.w[0] * X[i][0] + S.w[1] * X[i][1] + S.b) >= thr ? 1 : 0; if (Y[i]) pr ? tp++ : fn++; else pr ? fp++ : tn++; } return { tn, fp, fn, tp }; }
-function renderCM(el, m, labels = ['class 0', 'class 1']) {
-  const rows = [[m.tn, m.fp], [m.fn, m.tp]], tags = [['TN', 'FP'], ['FN', 'TP']];
-  let html = `<div></div><div class="h">pred ${labels[0]}</div><div class="h">pred ${labels[1]}</div>`;
-  rows.forEach((r, i) => {
-    html += `<div class="rl">true ${labels[i]}</div>`;
-    const tot = (r[0] + r[1]) || 1;
-    r.forEach((v, j) => { const good = i === j, a = v / tot * (good ? .62 : .32), c = good ? (i ? RGB1 : RGB0) : [22, 20, 15]; html += `<div class="c" style="background:rgba(${c[0]},${c[1]},${c[2]},${a.toFixed(3)})">${v}<small>${tags[i][j]}</small></div>`; });
+let metric = 'accuracy';
+const KINDS = { reference: ['Reference', 'var(--rule-2)'], learned: ['Learned baseline', 'var(--ink)'], probe: ['Shortcut probe', 'var(--teal)'], control: ['Pipeline control', 'var(--red)'], oracle: ['Privileged oracle', 'var(--red)'] };
+$('#dsVer').textContent = D.dataset.version; $('#dsMeta').textContent = `n = ${D.dataset.n} · 48 template clusters`;
+$('#metricTabs').innerHTML = Object.entries(METRICS).map(([k, m]) => `<button class="tab" data-m="${k}" aria-pressed="${k === metric}">${m.label}</button>`).join('');
+$('#lb').innerHTML = D.leaderboard.map(m => `<div class="lbrow k-${m.kind}" data-id="${m.id}"><span class="code">${esc(m.code)}</span><div class="nm">${esc(m.label)}<small>${m.kind === 'oracle' ? '<span class="chip priv">privileged</span>' : `<span class="chip kind">${KINDS[m.kind][0]}</span>`}</small></div><div class="track"><i></i><span class="ci"></span></div><span class="val"></span></div>`).join('');
+$('#lbLegend').innerHTML = Object.entries(KINDS).map(([k, v]) => `<span><i style="background:${v[1]}"></i>${v[0]}</span>`).join('');
+function renderLb() {
+  const M = METRICS[metric], rows = $$('.lbrow'), H = innerWidth <= 620 ? 84 : 66;
+  const order = [...D.leaderboard].sort((a, b) => M.better === 'high' ? b[metric] - a[metric] : a[metric] - b[metric]);
+  $('#lb').style.height = order.length * H + 'px';
+  order.forEach((m, i) => {
+    const row = rows.find(r => r.dataset.id === m.id); row.style.top = i * H + 'px';
+    const w = clamp01(m[metric] / M.max) * 100; $('.track i', row).style.width = w + '%';
+    $('.val', row).textContent = M.fmt(m[metric]);
+    const ci = $('.ci', row);
+    if (metric === 'accuracy') { ci.style.left = m.ci[0] * 100 + '%'; ci.style.width = Math.max(0, (m.ci[1] - m.ci[0]) * 100) + '%'; ci.classList.add('on'); ci.parentElement.dataset.tip = `${esc(m.label)}<br>accuracy <b>${pct(m.accuracy, 2)}</b><br>95% CI ${pct(m.ci[0], 1)} – ${pct(m.ci[1], 1)}`; }
+    else { ci.classList.remove('on'); ci.parentElement.dataset.tip = `${esc(m.label)}<br>${M.label} <b>${M.fmt(m[metric])}</b>`; }
   });
-  el.innerHTML = html;
+  $('#lbNote').innerHTML = `${esc(M.note)} Exploratory development split, single seed — not a confirmatory result. The <b>${KINDS.oracle[0].toLowerCase()}</b> sees gold events and is a ceiling, not a competitor.`;
 }
-function prf(m) { const p = m.tp + m.fp ? m.tp / (m.tp + m.fp) : NaN, r = m.tp + m.fn ? m.tp / (m.tp + m.fn) : NaN, f = p + r > 0 ? 2 * p * r / (p + r) : NaN; return { acc: (m.tp + m.tn) / (m.tp + m.tn + m.fp + m.fn), p, r, f }; }
-const pct = v => isFinite(v) ? (v * 100).toFixed(1) + '<span style="font-size:.5em;color:var(--mute)">%</span>' : '&mdash;';
+const clamp01 = v => Math.min(1, Math.max(0, v));
+$('#metricTabs').addEventListener('click', e => { const b = e.target.closest('.tab'); if (!b) return; metric = b.dataset.m; $$('#metricTabs .tab').forEach(t => t.setAttribute('aria-pressed', t === b)); renderLb(); });
+renderLb(); let lw = innerWidth; addEventListener('resize', () => { if ((lw <= 620) !== (innerWidth <= 620)) renderLb(); lw = innerWidth; });
 
-function updatePanels() {
-  $('#iterN').textContent = S.iter; $('#prog').style.width = S.iter / S.max * 100 + '%';
-  $('#lossNow').innerHTML = S.hist.length ? `train <b style="color:var(--ink)">${S.hist[S.hist.length - 1].toFixed(4)}</b> &middot; test <b style="color:var(--c1)">${S.thist[S.thist.length - 1].toFixed(4)}</b>` : '&mdash;';
-  const m = confusion(S.data.Xte, S.data.yte, S.thr), q = prf(m);
-  $('#mAcc').innerHTML = pct(q.acc); $('#mP').innerHTML = pct(q.p); $('#mR').innerHTML = pct(q.r); $('#mF1').innerHTML = pct(q.f);
-  renderCM($('#cm'), m); $('#nTest').textContent = `n = ${S.data.Xte.length}`;
-  const vals = [S.w[0], S.w[1], S.b], names = ['w<sub>1</sub>', 'w<sub>2</sub>', 'b'], rng_ = Math.max(2, Math.ceil(Math.max(...vals.map(Math.abs))));
-  $('#ptable').innerHTML = vals.map((v, i) => {
-    const half = Math.min(50, Math.abs(v) / rng_ * 50), left = v >= 0 ? 50 : 50 - half;
-    return `<tr><td>${names[i]}</td><td>${num(v, 3)}</td><td class="bar"><div class="tr"><i style="left:${left}%;width:${half}%"></i></div></td><td>${S.iter ? num(S.grad[i], 4) : '&mdash;'}</td><td>${S.iter ? num(S.delta[i], 4) : '&mdash;'}</td></tr>`;
-  }).join('');
-}
-
-function render() { drawField(); drawLoss(); updatePanels(); S.dirty = false; }
-
-/* ---- loop ---- */
-const playBtn = $('#play');
-function setPlaying(on) {
-  S.running = on && S.iter < S.max;
-  playBtn.innerHTML = S.running ? '<svg viewBox="0 0 12 12"><path d="M2 1h3v10H2zM7 1h3v10H7z"/></svg><span>Pause</span>' : (S.iter >= S.max ? '<svg viewBox="0 0 12 12"><path d="M10 6a4 4 0 1 1-1.2-2.8M10 1v3H7" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>Run again</span>' : '<svg viewBox="0 0 12 12"><path d="M2 1l9 5-9 5z"/></svg><span>' + (S.iter ? 'Resume' : 'Train') + '</span>');
-}
-(function tick() {
-  if (S.running) {
-    for (let k = 0; k < S.speed && S.iter < S.max; k++) stepOnce();
-    S.dirty = true; if (S.iter >= S.max) setPlaying(false);
-  }
-  if (S.dirty && S.data) render();
-  requestAnimationFrame(tick);
-})();
-
-playBtn.onclick = () => { if (S.iter >= S.max) reset(false); setPlaying(!S.running); };
-$('#step').onclick = () => { setPlaying(false); if (S.iter < S.max) { stepOnce(); S.dirty = true; } setPlaying(false); };
-$('#reset').onclick = () => { reset(false); setPlaying(false); };
-
-function seg(id, attr, cb) { $$('#' + id + ' button').forEach(b => b.onclick = () => { $$('#' + id + ' button').forEach(x => x.setAttribute('aria-pressed', x === b)); cb(b.dataset[attr]); }); }
-function setSeg(id, attr, val) { $$('#' + id + ' button').forEach(x => x.setAttribute('aria-pressed', x.dataset[attr] == val)); }
-seg('dsSeg', 'ds', v => { S.ds = v; $('#dsLabel').textContent = NAMES[v]; reset(true); setPlaying(true); });
-seg('spSeg', 'sp', v => { S.speed = +v; });
-$('#noise').oninput = e => { S.noise = +e.target.value; $('#noiseO').textContent = S.noise.toFixed(2); reset(true); setPlaying(S.running || true); };
-const lrFmt = v => v >= 1 ? v.toFixed(2) : v >= .01 ? v.toFixed(3) : v.toFixed(4);
-function setLr(v) { S.lr = v; $('#lr').value = Math.log10(v); $('#lrO').textContent = lrFmt(v); }
-$('#lr').oninput = e => { setLr(Math.pow(10, +e.target.value)); };
-$('#thr').oninput = e => { S.thr = +e.target.value; $('#thrO').textContent = S.thr.toFixed(2); S.dirty = true; };
-function mouse(e) { S.probed = true;  const r = field.getBoundingClientRect(); S.mouse = { x: e.clientX - r.left, y: e.clientY - r.top }; S.dirty = true; }
-field.addEventListener('pointermove', mouse); field.addEventListener('pointerdown', mouse);
-field.addEventListener('pointerleave', () => { S.mouse = null; S.dirty = true; });
-onResize(field, () => S.dirty = true); onResize(lossCv, () => S.dirty = true);
-
-reset(true); setLr(S.lr); setPlaying(false);
-new IntersectionObserver((e, ob) => { if (e[0].isIntersecting) { ob.disconnect(); if (!reduce) setPlaying(true); } }, { threshold: .35 }).observe(field);
-
-/* presets from the math section */
-$$('.preset').forEach(b => b.onclick = () => {
-  setLr(+b.dataset.lr); S.ds = 'blobs'; S.noise = .6; setSeg('dsSeg', 'ds', 'blobs'); $('#dsLabel').textContent = NAMES.blobs;
-  $('#noise').value = .6; $('#noiseO').textContent = '0.60'; reset(true); setSeg('spSeg', 'sp', 16); S.speed = 16;
-  document.getElementById('lab').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
-  setTimeout(() => setPlaying(true), reduce ? 0 : 500);
+/* ---------------- heatmap ---------------- */
+const famOrder = [...D.discriminative.slice().sort((a, b) => avgAcc(a) - avgAcc(b)), ...D.solved_by_recency];
+function avgAcc(f) { return D.leaderboard.reduce((s, m) => s + D.by_family[m.id][f], 0) / D.leaderboard.length; }
+const hmModels = [...D.leaderboard].sort((a, b) => a.accuracy - b.accuracy);
+const nDev = D.family_counts.development || {};
+let html = `<div class="bracket" style="padding-left:var(--lw,0)"></div><table class="hm"><thead><tr><th></th>`;
+famOrder.forEach((f, i) => { const rec = D.solved_by_recency.includes(f); if (i === D.discriminative.length) html += '<th class="gap"></th>'; html += `<th class="${rec ? 'rec' : ''}"><div>${esc(fam(f))}</div></th>`; });
+html += '</tr></thead><tbody>';
+hmModels.forEach(m => {
+  html += `<tr data-id="${m.id}"><th scope="row"><button style="all:unset;cursor:pointer" data-focus="${m.id}"><small>${esc(m.code)}</small>${esc(m.label.replace('TF-IDF + logistic regression', 'TF-IDF + LR').replace('(privileged gold events)', '(privileged)'))}</button></th>`;
+  famOrder.forEach((f, i) => {
+    const v = D.by_family[m.id][f]; if (i === D.discriminative.length) html += '<td class="gap"></td>';
+    html += `<td style="background:${mix(v)};color:${v > .55 ? '#fff' : 'var(--ink)'}" data-tip="${esc(m.label)}<br>${esc(fam(f))}<br>accuracy <b>${pct(v)}</b>${nDev[f] ? '' : ''}">${Math.round(v * 100)}</td>`;
+  });
+  html += '</tr>';
 });
+html += '</tbody></table>';
+$('#hmwrap').innerHTML = html;
+let focusId = null;
+$('#hmwrap').addEventListener('click', e => { const b = e.target.closest('[data-focus]'); if (!b) return; focusId = focusId === b.dataset.focus ? null : b.dataset.focus; $$('#hmwrap tbody tr').forEach(r => r.classList.toggle('dim', !!focusId && r.dataset.id !== focusId)); });
 
-/* ============ math widgets ============ */
-const sigCv = $('#sigCanvas'), zIn = $('#zIn');
-function drawSigW() {
-  const z = +zIn.value, s = sig(z); drawSigmoid(sigCv, z);
-  $('#zV').textContent = num(z, 2); $('#sV').textContent = s.toFixed(3);
-  $('#sNote').textContent = Math.abs(z) < .15 ? 'z = 0: maximum uncertainty.' : z > 0 ? (s > .95 ? 'Very confident: positive class.' : 'Leaning positive.') : (s < .05 ? 'Very confident: negative class.' : 'Leaning negative.');
+/* depth chart */
+const depthModels = ['e008-template-parser+symbolic', 'b2-tfidf-logreg', 'probe-naive-recency', 'b1-prior'];
+const depthOn = new Set(['b2-tfidf-logreg', 'probe-naive-recency']);
+const depths = [...new Set(Object.values(D.by_depth).flatMap(o => Object.keys(o)))].map(Number).sort((a, b) => a - b);
+const DCOL = { 'e008-template-parser+symbolic': '#d4452a', 'b2-tfidf-logreg': '#16140f', 'probe-naive-recency': '#1d5c78', 'b1-prior': '#a89f88' };
+$('#depthChips').innerHTML = depthModels.map(id => `<button class="tab" style="padding:4px 10px;font-size:11.5px" data-d="${id}" aria-pressed="${depthOn.has(id)}">${esc(MODEL[id].code)}</button>`).join('');
+function renderDepth() {
+  const W = 900, H = 260, pl = 40, pr = 16, pt = 14, pb = 34, iw = W - pl - pr, ih = H - pt - pb;
+  const X = i => pl + (depths.length === 1 ? iw / 2 : i / (depths.length - 1) * iw), Y = v => pt + (1 - v) * ih;
+  let s = `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Accuracy by event depth" style="display:block;font-family:var(--mono);font-size:11px">`;
+  [0, .25, .5, .75, 1].forEach(v => s += `<line x1="${pl}" x2="${W - pr}" y1="${Y(v)}" y2="${Y(v)}" stroke="#d8d0bf"/><text x="${pl - 8}" y="${Y(v) + 4}" text-anchor="end" fill="#615b4c">${Math.round(v * 100)}%</text>`);
+  depths.forEach((d, i) => s += `<text x="${X(i)}" y="${H - 12}" text-anchor="middle" fill="#615b4c">${d}</text>`);
+  s += `<text x="${W - pr}" y="${H - 1}" text-anchor="end" fill="#615b4c">event depth →</text>`;
+  depthModels.filter(id => depthOn.has(id)).forEach(id => {
+    const pts = depths.map((d, i) => D.by_depth[id][d] == null ? null : [X(i), Y(D.by_depth[id][d]), d, D.by_depth[id][d]]).filter(Boolean);
+    s += `<path d="${pts.map((p, i) => (i ? 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join(' ')}" fill="none" stroke="${DCOL[id]}" stroke-width="2.2"/>`;
+    pts.forEach(p => s += `<circle cx="${p[0]}" cy="${p[1]}" r="5" fill="${DCOL[id]}" stroke="#faf8f3" stroke-width="2" data-tip="${esc(MODEL[id].label)}<br>depth ${p[2]} · accuracy <b>${pct(p[3])}</b>"/>`);
+  });
+  $('#depthChart').innerHTML = s + '</svg>';
 }
-zIn.oninput = drawSigW; onResize(sigCv, drawSigW);
+$('#depthChips').addEventListener('click', e => { const b = e.target.closest('[data-d]'); if (!b) return; const id = b.dataset.d; depthOn.has(id) ? depthOn.delete(id) : depthOn.add(id); b.setAttribute('aria-pressed', depthOn.has(id)); renderDepth(); });
+renderDepth();
 
-const bceCv = $('#bceCanvas'), yhIn = $('#yhIn'); let yTrue = 1;
-function drawBce() {
-  const yh = +yhIn.value, { ctx, w, h } = fit(bceCv); ctx.clearRect(0, 0, w, h);
-  const pl = 34, pr = 12, pt = 12, pb = 26, W = w - pl - pr, H = h - pt - pb, YM = 5;
-  const X = v => pl + v * W, Y = v => pt + (1 - Math.min(v, YM) / YM) * H;
-  ctx.font = '11px ' + css('--mono'); ctx.lineWidth = 1;
-  for (let v = 0; v <= YM; v++) { ctx.strokeStyle = C.rule; ctx.beginPath(); ctx.moveTo(pl, Y(v)); ctx.lineTo(w - pr, Y(v)); ctx.stroke(); ctx.fillStyle = C.mute; ctx.textAlign = 'right'; ctx.textBaseline = 'middle'; ctx.fillText(v, pl - 7, Y(v)); }
-  ctx.textAlign = 'center'; ctx.textBaseline = 'top';
-  [0, .25, .5, .75, 1].forEach(v => ctx.fillText(v, X(v), h - pb + 8));
-  const curve = (fn, color, on) => { ctx.beginPath(); for (let i = 0; i <= 300; i++) { const v = .004 + .992 * i / 300; i ? ctx.lineTo(X(v), Y(fn(v))) : ctx.moveTo(X(v), Y(fn(v))); } ctx.strokeStyle = color; ctx.globalAlpha = on ? 1 : .28; ctx.lineWidth = on ? 2.6 : 1.8; ctx.stroke(); ctx.globalAlpha = 1; };
-  curve(v => -Math.log(1 - v), C.c0, yTrue === 0); curve(v => -Math.log(v), C.c1, yTrue === 1);
-  const L = yTrue ? -Math.log(yh) : -Math.log(1 - yh), col = yTrue ? C.c1 : C.c0;
-  ctx.setLineDash([3, 3]); ctx.strokeStyle = col; ctx.beginPath(); ctx.moveTo(X(yh), Y(0)); ctx.lineTo(X(yh), Y(L)); ctx.lineTo(pl, Y(L)); ctx.stroke(); ctx.setLineDash([]);
-  ctx.beginPath(); ctx.arc(X(yh), Y(L), 6, 0, 7); ctx.fillStyle = col; ctx.fill(); ctx.lineWidth = 2.5; ctx.strokeStyle = C.card; ctx.stroke();
-  $('#yhV').textContent = yh.toFixed(3); $('#bceV').textContent = L.toFixed(3);
-  const good = yTrue ? yh : 1 - yh;
-  $('#bceNote').textContent = good > .8 ? 'Confident and right: near-zero loss.' : good < .15 ? 'Confident and wrong: loss explodes.' : good < .5 ? 'Wrong side of 0.5: steep penalty.' : 'Right side, but unsure.';
+/* ---------------- forest ---------------- */
+const lo = -0.1, hi = 0.6, P = v => (v - lo) / (hi - lo) * 100;
+$('#forest').innerHTML = D.pairs.map(p => {
+  const sig = p.lo > 0 || p.hi < 0;
+  const verdict = p.holm_reject ? '<span class="chip acc">Holm: significant</span>' : (p.lo <= 0 && p.hi >= 0 ? '<span class="chip inc">no detectable difference</span>' : '<span class="chip kind">not significant (one-sided)</span>');
+  return `<div class="frow"><div class="nm"><b>${esc(MODEL[p.a].code)}</b> vs <b>${esc(MODEL[p.b].code)}</b><br><span style="color:var(--mute);font-size:12.5px">${esc(MODEL[p.a].label)} − ${esc(MODEL[p.b].label)}</span></div>
+  <div class="fplot" role="img" aria-label="difference ${p.diff.toFixed(3)}, interval ${p.lo.toFixed(3)} to ${p.hi.toFixed(3)}"><div class="zero" style="left:${P(0)}%"></div><div class="ci" style="left:${P(p.lo)}%;width:${P(p.hi) - P(p.lo)}%"></div><div class="pt" style="left:${P(p.diff)}%" data-tip="Δ accuracy <b>${(p.diff * 100).toFixed(1)} pts</b><br>95% CI ${(p.lo * 100).toFixed(1)} to ${(p.hi * 100).toFixed(1)}<br>McNemar b=${p.mcnemar_b}, c=${p.mcnemar_c}"></div></div>
+  <div class="res">${p.diff >= 0 ? '+' : '−'}${Math.abs(p.diff * 100).toFixed(1)} pts<br>${verdict}</div></div>`;
+}).join('') + `<div class="frow axis"><div></div><div class="fplot">${[-0.1, 0, .1, .2, .3, .4, .5, .6].map(t => `<span class="tk" style="left:${P(t)}%">${t > 0 ? '+' : t < 0 ? '−' : ''}${Math.abs(Math.round(t * 100))} pts</span>`).join('')}</div><div></div></div>`;
+
+/* ---------------- experiments ---------------- */
+const ST = { COMPLETED: ['done', 'completed'], BLOCKED: ['block', 'blocked'], PLANNED: ['plan', 'planned'] };
+let xf = 'ALL';
+$('#xFilter').innerHTML = [['ALL', `All ${reg.length}`], ['COMPLETED', `Completed ${nDone}`], ['BLOCKED', `Blocked ${nBlock}`], ['PLANNED', `Planned ${nPlan}`]].map(([k, l]) => `<button class="tab" data-f="${k}" aria-pressed="${k === xf}">${l}</button>`).join('');
+function renderX() {
+  const rows = reg.filter(e => xf === 'ALL' || e.status === xf);
+  let out = '', lastMs = null;
+  rows.forEach(e => {
+    if (e.milestone !== lastMs) { out += `<div class="ms">Milestone ${e.milestone}</div>`; lastMs = e.milestone; }
+    const s = ST[e.status] || ['plan', e.status.toLowerCase()];
+    out += `<div class="xrow"><button class="xhead" aria-expanded="false"><span class="id">${esc(e.experiment_id)}</span><span class="tt">${esc(e.title)}</span><span class="hy">${e.hypothesis_id ? `<span class="chip kind">${esc(e.hypothesis_id)}</span>` : ''}</span><span><span class="chip ${s[0]}">${s[1]}</span></span><span class="caret"></span></button>
+    <div class="xbody"><dl><dt>About</dt><dd>${esc(e.description)}</dd>${e.dataset ? `<dt>Dataset</dt><dd>${esc(e.dataset)}</dd>` : ''}${(e.blocked_by || []).length ? `<dt>Blocked by</dt><dd>${e.blocked_by.map(esc).join('<br>')}</dd>` : ''}${e.conclusion ? `<dt>Result</dt><dd>${esc(e.conclusion)}</dd>` : ''}</dl></div></div>`;
+  });
+  $('#xp').innerHTML = out;
 }
-yhIn.oninput = drawBce; onResize(bceCv, drawBce);
-[[1, 'y1'], [0, 'y0']].forEach(([v, id]) => $('#' + id).onclick = () => { yTrue = v; $('#y1').setAttribute('aria-pressed', v === 1); $('#y0').setAttribute('aria-pressed', v === 0); drawBce(); });
-drawSigW(); drawBce();
+$('#xp').addEventListener('click', e => { const h = e.target.closest('.xhead'); if (!h) return; const r = h.parentElement; r.classList.toggle('open'); h.setAttribute('aria-expanded', r.classList.contains('open')); });
+$('#xFilter').addEventListener('click', e => { const b = e.target.closest('.tab'); if (!b) return; xf = b.dataset.f; $$('#xFilter .tab').forEach(t => t.setAttribute('aria-pressed', t === b)); renderX(); });
+renderX();
 
-/* ============ results (measured from the Python pipeline) ============ */
-const R = {
-  synthetic: { split: 'train 8,000 · test 2,000', cm: { tn: 853, fp: 148, fn: 214, tp: 785 }, sk: .8190, labels: ['class 0', 'class 1'], lbl: 'synthetic',
-    verdict: 'Both models land on <strong>81.90%</strong>. The difference is 0.0000 &mdash; on clean data, hand-written gradient descent and scikit-learn converge to the same classifier.' },
-  titanic: { split: 'train 712 · test 179', cm: { tn: 98, fp: 12, fn: 22, tp: 47 }, sk: .8045, labels: ['died', 'survived'], lbl: 'Titanic',
-    verdict: 'A gap of <strong>one passenger</strong> out of 179 (0.56 pts) &mdash; scikit-learn applies L2 regularisation by default, this model does not. Real data, missing values and one-hot columns included.' }
-};
-function showResults(k) {
-  const d = R[k], q = prf(d.cm);
-  $$('.tab').forEach(t => t.setAttribute('aria-selected', t.dataset.r === k));
-  $('#rSplit').textContent = d.split; $('#rLbl').textContent = d.lbl;
-  $('#rA').textContent = (q.acc * 100).toFixed(2) + '%'; $('#rB').textContent = (d.sk * 100).toFixed(2) + '%';
-  $('#rAb').style.width = q.acc * 100 + '%'; $('#rBb').style.width = d.sk * 100 + '%';
-  $('#rVerdict').innerHTML = d.verdict;
-  $('#rAcc').innerHTML = pct(q.acc); $('#rP').innerHTML = pct(q.p); $('#rR').innerHTML = pct(q.r); $('#rF1').innerHTML = pct(q.f);
-  renderCM($('#rCm'), d.cm, d.labels);
+/* ---------------- hypotheses & claims ---------------- */
+$('#hypStatus').textContent = (D.hypotheses.status || 'draft').toLowerCase();
+const H2C = { H1: 'C1', H2: 'C8', H3: 'C9', H4: 'C10' };
+$('#hyps').innerHTML = D.hypotheses.items.map(h => { const c = claimById[H2C[h.id]]; return `<article class="hyp ${h.role}"><div class="hid">${esc(h.id)}</div><span class="chip ${h.role === 'primary' ? 'priv' : 'kind'}" style="align-self:flex-start">${esc(h.role)}</span><p>${esc(h.statement)}</p>${c ? `<span class="chip ${cs(c.status)[0]}" style="align-self:flex-start">${H2C[h.id]} · ${cs(c.status)[1]}</span>` : ''}</article>`; }).join('');
+function cs(s) { return ({ 'PROPOSED': ['prop', 'proposed'], 'CONTRADICTED': ['contra', 'contradicted'], 'INCONCLUSIVE': ['inc', 'inconclusive'], 'EMPIRICALLY-SUPPORTED': ['sup', 'empirically supported'], 'LITERATURE-SUPPORTED': ['lit', 'literature supported'] }[s]) || ['prop', s.toLowerCase()]; }
+let cf = 'ALL'; const cstats = [...new Set(D.claims.map(c => c.status))];
+$('#cFilter').innerHTML = [['ALL', `All ${D.claims.length}`], ...cstats.map(s => [s, `${cs(s)[1]} ${D.claims.filter(c => c.status === s).length}`])].map(([k, l]) => `<button class="tab" data-f="${esc(k)}" aria-pressed="${k === cf}">${esc(l)}</button>`).join('');
+function renderC() {
+  $('#cl').innerHTML = D.claims.filter(c => cf === 'ALL' || c.status === cf).map(c => { const s = cs(c.status);
+    return `<div class="crow"><button class="chead" aria-expanded="false"><span class="id">${esc(c.id)}</span><span>${md(c.claim)}</span><span><span class="chip ${s[0]}">${s[1]}</span></span><span class="caret"></span></button><div class="cbody"><div><h5>Evidence available</h5><p>${md(c.have)}</p></div><div><h5>Evidence still required</h5><p>${md(c.need)}</p></div><div style="grid-column:1/-1"><h5>What would count</h5><p>${md(c.required)}</p></div></div></div>`; }).join('');
 }
-$$('.tab').forEach(t => t.onclick = () => showResults(t.dataset.r));
-// bars start empty, fill when scrolled into view
-$$('#results .hbar i').forEach(i => i.style.width = '0');
-new IntersectionObserver((e, ob) => { if (e[0].isIntersecting) { ob.disconnect(); showResults('synthetic'); } }, { threshold: .3 }).observe($('#results .res-grid'));
-showResults('synthetic'); $$('#results .hbar i').forEach(i => i.style.width = '0');
-if (reduce) showResults('synthetic');
+$('#cl').addEventListener('click', e => { const h = e.target.closest('.chead'); if (!h) return; const r = h.parentElement; r.classList.toggle('open'); h.setAttribute('aria-expanded', r.classList.contains('open')); });
+$('#cFilter').addEventListener('click', e => { const b = e.target.closest('.tab'); if (!b) return; cf = b.dataset.f; $$('#cFilter .tab').forEach(t => t.setAttribute('aria-pressed', t === b)); renderC(); });
+renderC();
 
-/* cpp bars */
-$$('#cpp .hbar i').forEach(i => i.style.width = '0');
-new IntersectionObserver((e, ob) => { if (e[0].isIntersecting) { ob.disconnect(); $$('#cpp .hbar i').forEach(i => i.style.width = i.dataset.w + '%'); } }, { threshold: .4 }).observe($('#bNp'));
+/* ---------------- integrity ---------------- */
+const SPL = ['train', 'calibration', 'development', 'test', 'ood_test'], SLAB = { train: 'train', calibration: 'calibration', development: 'development', test: 'test (sealed)', ood_test: 'OOD test (sealed)' };
+$('#splitTotal').textContent = `${nTotal.toLocaleString()} examples · validation ${D.validation_ok ? 'passed' : 'FAILED'}`;
+$('#sbar').innerHTML = SPL.map(k => `<div class="sp-${k}" style="flex:${D.splits[k].n}" data-tip="${SLAB[k]}<br><b>${D.splits[k].n.toLocaleString()}</b> examples (${pct(D.splits[k].n / nTotal)})">${D.splits[k].n.toLocaleString()}<small>${k === 'ood_test' ? 'ood' : k.slice(0, 5)}</small></div>`).join('');
+$('#splitTbl').innerHTML = `<thead><tr><th>Split</th><th>n</th><th>Templates</th><th>Undetermined</th><th>Answer-pos. p</th></tr></thead><tbody>` + SPL.map(k => { const s = D.splits[k]; return `<tr><td>${SLAB[k]}</td><td>${s.n.toLocaleString()}</td><td>${s.templates ?? '—'}</td><td>${s.undetermined != null ? pct(s.undetermined) : '—'}</td><td>${s.answer_p != null ? s.answer_p.toFixed(2) : '—'}</td></tr>`; }).join('') + '</tbody>';
+const pairMap = {}; D.contamination.forEach(p => { const [a, b] = p.pair.split('~'); pairMap[a + '|' + b] = pairMap[b + '|' + a] = p; });
+const strict = p => p.exact + p.normalized + p.structure + p.program + p.near;
+const allClean = D.contamination.every(p => strict(p) === 0);
+$('#leakBadge').innerHTML = `<span class="chip ${allClean ? 'acc' : 'contra'}">${allClean ? '0 strict overlaps' : 'overlap found'}</span>`;
+let cm = `<thead><tr><th></th>${SPL.map(k => `<th>${k === 'ood_test' ? 'ood' : k.slice(0, 5)}</th>`).join('')}</tr></thead><tbody>`;
+SPL.forEach(r => { cm += `<tr><th class="l">${SLAB[r].replace(' (sealed)', '')}</th>`; SPL.forEach(c => { if (r === c) { cm += '<td class="self">·</td>'; return; } const p = pairMap[r + '|' + c]; const bad = strict(p) > 0; cm += `<td class="${bad ? 'bad' : 'ok'}" data-tip="${SLAB[r]} ↔ ${SLAB[c]}<br>exact ${p.exact} · normalised ${p.normalized}<br>structure ${p.structure} · program ${p.program}<br>near-duplicate pairs ${p.near}<br>skeleton matches <b>${p.skeleton}</b>">${strict(p)}<small>${p.skeleton} skel.</small></td>`; }); cm += '</tr>'; });
+$('#cm').innerHTML = cm + '</tbody>';
+$('#leakNote').innerHTML = `Large number = strict overlaps (exact, normalised, structural, program, near-duplicate at Jaccard ≥ 0.8). Small = shared event <i>skeletons</i>, which the team reports but does not prevent: expected for shallow programs and a documented limitation. Scope: ${esc(D.contamination_scope.replace(/\s+/g, ' '))}`;
+if (D.progress.caveats[0]) { const c = $('#caveat'); c.hidden = false; c.innerHTML = `<h3>A caveat the team <em>wrote down themselves</em></h3><p>${md(D.progress.caveats[0].replace(/^Sealing caveat:\s*/, '').replace(/^./, c => c.toUpperCase()))}</p>`; }
 
-/* reveal */
-const rio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); rio.unobserve(e.target); } }), { threshold: .08 });
+/* ---------------- next ---------------- */
+$('#nextSteps').innerHTML = D.progress.next.map(t => `<li><span>${md(t)}</span></li>`).join('');
+const AS = s => /^accepted/i.test(s) ? ['acc', s.toLowerCase()] : /^open/i.test(s) ? ['open', s.toLowerCase()] : ['inc', 'proposed'];
+$('#adrCount').textContent = plural(D.adrs.length, 'record');
+$('#adrs').innerHTML = D.adrs.map(a => { const s = AS(a.status); return `<div class="adr"><span class="id">ADR-${esc(a.id)}</span><a href="https://github.com/Shashank-Ge/Lead/blob/master/${esc(a.file)}" target="_blank" rel="noopener">${esc(a.title)}</a><span class="chip ${s[0]}" data-tip="${esc(a.status)}">${s[0] === 'inc' ? 'proposed' : s[1].split(' ')[0]}</span></div>`; }).join('');
+$('#foot').textContent = `Generated ${D.generated_at.replace('T', ' ').replace('+00:00', ' UTC')} from commit ${D.git.commit} on ${D.git.branch}. Freeze status: ${D.freeze.status} (APEX-T ${D.freeze.generator_version}).`;
+
+/* ---------------- nav + reveal ---------------- */
+const links = $$('#navlinks a[href^="#"]');
+const secs = links.map(a => $(a.getAttribute('href')));
+const so = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) links.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id)); }), { rootMargin: '-35% 0px -60% 0px' });
+secs.forEach(s => s && so.observe(s));
+const rio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); rio.unobserve(e.target); } }), { threshold: .06 });
 $$('.rv').forEach(el => rio.observe(el));
 })();
 </script>
