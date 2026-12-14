@@ -1,0 +1,18 @@
+experiment_id,hypothesis_id,title,status,milestone,dataset,blocked_by,runs,conclusion
+E000,,Random (uniform) baseline,COMPLETED,1,apex-t 0.1.0-dev / development,,experiments/runs/E000/20261203T155812Z-f7e971fa/manifest.json,Exploratory development-split run recorded; see reports/milestone1-dev-baselines.json.
+E001,,Prior (majority answer-type) baseline,COMPLETED,1,apex-t 0.1.0-dev / development,,experiments/runs/E001/20261203T155813Z-1906f85f/manifest.json,Exploratory development-split run recorded; see reports/milestone1-dev-baselines.json.
+E002,,Classical TF-IDF + logistic regression option scorer,COMPLETED,1,apex-t 0.1.0-dev / development,,experiments/runs/E002/20261203T155813Z-b6812ef5/manifest.json,Exploratory development-split run recorded; see reports/milestone1-dev-baselines.json.
+E003,H1,Frozen open-weight decoder baseline,BLOCKED,1,,BLK-1 no GPU;neural extra not installed;model choice pending ADR-004,,
+E004,,Direct option-logit scoring (letter readout) with position-bias analysis,BLOCKED,1,,BLK-1 no GPU;neural extra not installed,,
+E005,,Encoder / cross-encoder baseline,BLOCKED,1,,BLK-1 no GPU;adapter not yet implemented,,
+E006,,Jev benchmark,BLOCKED,1,,BLK-2 no credentials;BLK-3 paid usage not authorized,,
+E007,,Symbolic oracle (privileged gold events),COMPLETED,1,apex-t 0.1.0-dev / development,,experiments/runs/E007/20261203T155814Z-78d6fa22/manifest.json,Exploratory development-split run recorded; see reports/milestone1-dev-baselines.json.
+E008,,Text-to-event extraction + symbolic solver,COMPLETED,1,apex-t 0.1.0-dev / development,,experiments/runs/E008/20261203T155814Z-889c067b/manifest.json,Exploratory development-split run recorded; see reports/milestone1-dev-baselines.json.
+E009,,Strong reasoning-model baseline,BLOCKED,1,,BLK-3 paid usage not authorized;model selection pending,,
+E010,,Calibration baseline (temperature scaling),COMPLETED,1,apex-t 0.1.0-dev / development,,experiments/runs/E010/20261203T155814Z-f8ed34c0/manifest.json,Exploratory development-split run recorded; see reports/milestone1-dev-baselines.json.
+E011,,Temporal difficulty and shortcut analysis,COMPLETED,1,apex-t 0.1.0-dev / development,,experiments/runs/E011/20261203T155814Z-d4043b8d/manifest.json;experiments/runs/E011/20261203T155814Z-0b0c104b/manifest.json,Exploratory development-split run recorded; see reports/milestone1-dev-baselines.json.
+E012,,Contamination and robustness audit,COMPLETED,1,apex-t 0.1.0-dev / all splits (text only; labels not inspected),,experiments/runs/E012/20261203T155911Z-c37b1bc6/manifest.json,No exact/normalized/structural/program overlap across splits (0); 0 near-duplicate cross pairs at Jaccard>=0.8.
+E100,H1,Learned event extraction + verified state (APEX core) vs matched end-to-end model,PLANNED,3,,,,
+E101,H2,NLL vs Brier vs NLL+coherence objectives,PLANNED,2,,,,
+E102,H3,Fast-only vs always-reason vs entropy vs random vs learned routing (matched budget),PLANNED,4,,,,
+E103,H4,"OOD generalization (held-out templates B, depth 16-32)",PLANNED,5,,,,

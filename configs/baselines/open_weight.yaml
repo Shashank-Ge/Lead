@@ -1,0 +1,6 @@
+adapter: apex.baselines.open_weight.OptionLogitAdapter
+model_name: null      # pending ADR-004 (verified licence, size 0.5B-4B, context >= 8k)
+revision: null        # exact commit hash required
+dtype: bfloat16
+permutation_average: false   # E004 ablation: true
+status: BLOCKED (no GPU; neural extra not installed)

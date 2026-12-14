@@ -1,3 +1,34 @@
+# APEX-1 research workspace
+
+This repository now contains two independent things:
+
+1. **`apex/`: APEX-1 Milestone 1 research infrastructure.** This covers the typed decision
+   schema, the APEX-T temporal-state benchmark generator with formally specified semantics,
+   baselines, the evaluation and statistics engine, the experiment registry and the
+   benchmark freeze. Status and results: `research/PROGRESS.md`. Project rules: `CLAUDE.md`.
+2. **`src/`, `cpp/`: the original from-scratch logistic-regression learning project.** It is
+   unchanged and documented below.
+
+## APEX-1 quick start (CPU only; no paid APIs, no GPU)
+
+```bash
+python3 -m venv .venv && source .venv/bin/activate
+pip install -r requirements-lock.txt && pip install --no-build-isolation --no-deps -e .
+make lint typecheck test        # ruff, mypy --strict, pytest (incl. Hypothesis)
+make generate-dev-data          # APEX-T 0.1.0-dev; test/ood_test go to datasets/sealed/ (gitignored)
+make validate-data audit-contamination
+make evaluate-dev               # CPU baselines on the development split -> experiments/runs/
+make verify-freeze export-registry
+```
+
+Python 3.14 is used for the pinned environment (`requirements-lock.txt`). `uv.lock` is
+**not yet generated**: `uv` could not reach PyPI from the sandbox where this was set up.
+
+Generated datasets are **not committed**. They are regenerated deterministically, and
+`research/benchmark-freeze.json` records their fingerprints.
+
+---
+
 # Logistic Regression From Scratch
 
 A tiny, readable implementation of binary logistic regression built with

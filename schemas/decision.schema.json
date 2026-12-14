@@ -1,0 +1,341 @@
+{
+  "$defs": {
+    "DecisionInput": {
+      "additionalProperties": false,
+      "description": "Model-visible input. Nothing in here may be derived from the answer.",
+      "properties": {
+        "documents": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/EvidenceDocument"
+          },
+          "title": "Documents",
+          "type": "array"
+        },
+        "language": {
+          "default": "en",
+          "title": "Language",
+          "type": "string"
+        },
+        "options": {
+          "items": {
+            "$ref": "#/$defs/Option"
+          },
+          "minItems": 2,
+          "title": "Options",
+          "type": "array"
+        },
+        "question": {
+          "minLength": 1,
+          "title": "Question",
+          "type": "string"
+        },
+        "state": {
+          "title": "State",
+          "type": "string"
+        },
+        "task_type": {
+          "$ref": "#/$defs/TaskType"
+        }
+      },
+      "required": [
+        "task_type",
+        "state",
+        "question",
+        "options"
+      ],
+      "title": "DecisionInput",
+      "type": "object"
+    },
+    "EvidenceDocument": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "minLength": 1,
+          "title": "Id",
+          "type": "string"
+        },
+        "text": {
+          "title": "Text",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "text"
+      ],
+      "title": "EvidenceDocument",
+      "type": "object"
+    },
+    "ExampleMetadata": {
+      "additionalProperties": false,
+      "description": "Evaluation-only metadata (never passed to models).",
+      "properties": {
+        "annotation": {
+          "anyOf": [
+            {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Annotation"
+        },
+        "contamination": {
+          "anyOf": [
+            {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Contamination"
+        },
+        "difficulty": {
+          "additionalProperties": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "number"
+              }
+            ]
+          },
+          "title": "Difficulty",
+          "type": "object"
+        },
+        "program_hash": {
+          "title": "Program Hash",
+          "type": "string"
+        },
+        "provenance": {
+          "$ref": "#/$defs/Provenance"
+        },
+        "scenario_family": {
+          "title": "Scenario Family",
+          "type": "string"
+        },
+        "split": {
+          "$ref": "#/$defs/Split"
+        },
+        "state_trace": {
+          "anyOf": [
+            {
+              "items": {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "State Trace"
+        },
+        "structure_hash": {
+          "title": "Structure Hash",
+          "type": "string"
+        },
+        "template_id": {
+          "title": "Template Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "split",
+        "scenario_family",
+        "template_id",
+        "program_hash",
+        "structure_hash",
+        "provenance"
+      ],
+      "title": "ExampleMetadata",
+      "type": "object"
+    },
+    "Option": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "maxLength": 64,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_\\-]+$",
+          "title": "Id",
+          "type": "string"
+        },
+        "text": {
+          "minLength": 1,
+          "title": "Text",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "text"
+      ],
+      "title": "Option",
+      "type": "object"
+    },
+    "Provenance": {
+      "additionalProperties": false,
+      "properties": {
+        "generation_seed": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Generation Seed"
+        },
+        "generator_version": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Generator Version"
+        },
+        "license": {
+          "title": "License",
+          "type": "string"
+        },
+        "source": {
+          "title": "Source",
+          "type": "string"
+        },
+        "upstream_revision": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Upstream Revision"
+        }
+      },
+      "required": [
+        "source",
+        "license"
+      ],
+      "title": "Provenance",
+      "type": "object"
+    },
+    "Split": {
+      "enum": [
+        "train",
+        "development",
+        "calibration",
+        "test",
+        "ood_test"
+      ],
+      "title": "Split",
+      "type": "string"
+    },
+    "Target": {
+      "additionalProperties": false,
+      "description": "Ground truth. Evaluation-only.",
+      "properties": {
+        "answerable": {
+          "default": true,
+          "title": "Answerable",
+          "type": "boolean"
+        },
+        "correct_option_ids": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Correct Option Ids",
+          "type": "array"
+        },
+        "distribution": {
+          "additionalProperties": {
+            "type": "number"
+          },
+          "title": "Distribution",
+          "type": "object"
+        },
+        "label_source": {
+          "enum": [
+            "deterministic_execution",
+            "human_annotation",
+            "dataset_label"
+          ],
+          "title": "Label Source",
+          "type": "string"
+        },
+        "task_type": {
+          "$ref": "#/$defs/TaskType"
+        }
+      },
+      "required": [
+        "task_type",
+        "correct_option_ids",
+        "distribution",
+        "label_source"
+      ],
+      "title": "Target",
+      "type": "object"
+    },
+    "TaskType": {
+      "enum": [
+        "binary",
+        "categorical",
+        "multilabel",
+        "ordinal"
+      ],
+      "title": "TaskType",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "example_id": {
+      "minLength": 1,
+      "title": "Example Id",
+      "type": "string"
+    },
+    "input": {
+      "$ref": "#/$defs/DecisionInput"
+    },
+    "metadata": {
+      "$ref": "#/$defs/ExampleMetadata"
+    },
+    "schema_version": {
+      "const": "1.0.0",
+      "default": "1.0.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "target": {
+      "$ref": "#/$defs/Target"
+    }
+  },
+  "required": [
+    "example_id",
+    "input",
+    "target",
+    "metadata"
+  ],
+  "title": "DecisionExample",
+  "type": "object"
+}

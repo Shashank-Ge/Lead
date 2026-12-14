@@ -1,0 +1,76 @@
+{
+  "actual_cost_usd": 0.0,
+  "artifacts": [
+    {
+      "kind": "raw_predictions",
+      "path": "experiments/runs/E008/20261203T155814Z-889c067b/predictions/e008-template-parser+symbolic.jsonl",
+      "sha256": "1284a0dd2817143850e46c9441f4f21eddce8df70cfd00e2a5fce48420e3e953"
+    },
+    {
+      "kind": "report",
+      "path": "experiments/runs/E008/20261203T155814Z-889c067b/report.json",
+      "sha256": "040504c5061ad0b9bec996cfe3662edade9fab36266f307de289cccebfa6e2b4"
+    }
+  ],
+  "completed_at": "2026-12-03T15:58:14.585715+00:00",
+  "config": {
+    "exploratory": true,
+    "model_id": "e008-template-parser+symbolic",
+    "protocol": "0.1.0-draft",
+    "seed": 0,
+    "split": "development"
+  },
+  "config_hash": "889c067b1c80c137dc6394bfe35fcccc2a7473a72e59d762bbedb2b7b5a10e7d",
+  "dataset": {
+    "calibration_fingerprint": "ab25812e340c9ad0293ddc49455b7af4007a57d072abee040b2535a268b4a948",
+    "fingerprint": "23607fa79d6b508cf2201db8f5874168ca2d8b32374a2184d74672b2e381e56c",
+    "n": 481,
+    "name": "apex-t",
+    "split": "development",
+    "train_fingerprint": "6376229cd65377a20525a032d53497f34cb93d07151a3ae853643087db4169e8",
+    "version": "0.1.0-dev"
+  },
+  "dependencies": {
+    "PyYAML": "6.0.4",
+    "numpy": "2.5.5",
+    "pyarrow": "26.0.1",
+    "pydantic": "2.14.4",
+    "scikit-learn": "1.9.1",
+    "scipy": "1.18.1"
+  },
+  "estimated_cost_usd": 0.0,
+  "experiment_id": "E008",
+  "git": {
+    "commit": "ea28af8ddf8251ca82ed0d925f4892eee42f1ee3",
+    "dirty": true
+  },
+  "gpu_hours": 0.0,
+  "hardware": {
+    "cpu_count": 4,
+    "gpu": null,
+    "machine": "x86_64",
+    "platform": "Linux-6.8.0-1070-azure-x86_64-with-glibc2.39",
+    "python": "3.14.2"
+  },
+  "limitations": [
+    "exploratory development-split run; not confirmatory",
+    "single seed",
+    "synthetic in-distribution templates only"
+  ],
+  "metrics": {
+    "accuracy": 1.0,
+    "aurc": 0.0,
+    "brier": 4.383565486961382e-06,
+    "ece_top_label_15": 0.001872659176029745,
+    "invalid_rate": 0.0,
+    "nll": 0.0018744147943502605
+  },
+  "notes": "",
+  "precision": "float64 (CPU, numpy/scikit-learn)",
+  "random_seeds": [
+    0
+  ],
+  "run_id": "20261203T155814Z-889c067b",
+  "started_at": "2026-12-03T15:58:14.568530+00:00",
+  "status": "COMPLETED"
+}

@@ -1,0 +1,77 @@
+{
+  "actual_cost_usd": 0.0,
+  "artifacts": [
+    {
+      "kind": "raw_predictions",
+      "path": "experiments/runs/E007/20261203T155814Z-78d6fa22/predictions/b7-symbolic-oracle-PRIVILEGED.jsonl",
+      "sha256": "d65a267e4a36d540a05a4a0a219d90a803344b2b361b44ebd6f74c42973fe4b9"
+    },
+    {
+      "kind": "report",
+      "path": "experiments/runs/E007/20261203T155814Z-78d6fa22/report.json",
+      "sha256": "02945f8de8a431f5d80d747314cbc6adf10bccbb7a511cde88fc2c62fb7ed30f"
+    }
+  ],
+  "completed_at": "2026-12-03T15:58:14.430293+00:00",
+  "config": {
+    "exploratory": true,
+    "model_id": "b7-symbolic-oracle-PRIVILEGED",
+    "protocol": "0.1.0-draft",
+    "seed": 0,
+    "split": "development"
+  },
+  "config_hash": "78d6fa2292fac8d7a79bb275d9b201540c59ca1e57be3cd2159f26b7a2d8321e",
+  "dataset": {
+    "calibration_fingerprint": "ab25812e340c9ad0293ddc49455b7af4007a57d072abee040b2535a268b4a948",
+    "fingerprint": "23607fa79d6b508cf2201db8f5874168ca2d8b32374a2184d74672b2e381e56c",
+    "n": 481,
+    "name": "apex-t",
+    "split": "development",
+    "train_fingerprint": "6376229cd65377a20525a032d53497f34cb93d07151a3ae853643087db4169e8",
+    "version": "0.1.0-dev"
+  },
+  "dependencies": {
+    "PyYAML": "6.0.4",
+    "numpy": "2.5.5",
+    "pyarrow": "26.0.1",
+    "pydantic": "2.14.4",
+    "scikit-learn": "1.9.1",
+    "scipy": "1.18.1"
+  },
+  "estimated_cost_usd": 0.0,
+  "experiment_id": "E007",
+  "git": {
+    "commit": "ea28af8ddf8251ca82ed0d925f4892eee42f1ee3",
+    "dirty": true
+  },
+  "gpu_hours": 0.0,
+  "hardware": {
+    "cpu_count": 4,
+    "gpu": null,
+    "machine": "x86_64",
+    "platform": "Linux-6.8.0-1070-azure-x86_64-with-glibc2.39",
+    "python": "3.14.2"
+  },
+  "limitations": [
+    "exploratory development-split run; not confirmatory",
+    "single seed",
+    "synthetic in-distribution templates only",
+    "privileged structured input; not comparable to text-only models"
+  ],
+  "metrics": {
+    "accuracy": 1.0,
+    "aurc": 0.0,
+    "brier": 1.250000000071889e-12,
+    "ece_top_label_15": 9.999999996956888e-07,
+    "invalid_rate": 0.0,
+    "nll": 1.000000500029089e-06
+  },
+  "notes": "",
+  "precision": "float64 (CPU, numpy/scikit-learn)",
+  "random_seeds": [
+    0
+  ],
+  "run_id": "20261203T155814Z-78d6fa22",
+  "started_at": "2026-12-03T15:58:14.410112+00:00",
+  "status": "COMPLETED"
+}

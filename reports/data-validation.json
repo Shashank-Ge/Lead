@@ -1,0 +1,295 @@
+{
+  "errors": [],
+  "n_errors": 0,
+  "ok": true,
+  "summaries": {
+    "calibration": {
+      "answer_position": {
+        "chi2": 1.1766917293233083,
+        "counts": [
+          108,
+          100,
+          104,
+          115,
+          105
+        ],
+        "p_value": 0.8819210612950776
+      },
+      "difficulty": {
+        "context_chars": {
+          "max": 3732.0,
+          "median": 1482.5,
+          "min": 1044.0
+        },
+        "dependency_depth": {
+          "max": 3.0,
+          "median": 0.0,
+          "min": 0.0
+        },
+        "distractor_count": {
+          "max": 32.0,
+          "median": 4.0,
+          "min": 0.0
+        },
+        "entity_count": {
+          "max": 4.0,
+          "median": 2.0,
+          "min": 1.0
+        },
+        "event_depth": {
+          "max": 9.0,
+          "median": 4.0,
+          "min": 0.0
+        },
+        "order_inversions": {
+          "max": 338.0,
+          "median": 0.0,
+          "min": 0.0
+        },
+        "property_count": {
+          "max": 7.0,
+          "median": 3.0,
+          "min": 1.0
+        },
+        "source_count": {
+          "max": 3.0,
+          "median": 1.0,
+          "min": 1.0
+        },
+        "total_events": {
+          "max": 40.0,
+          "median": 8.0,
+          "min": 2.0
+        }
+      },
+      "families": {
+        "cancellation": 39,
+        "conditional_update": 36,
+        "conflicting_observations": 52,
+        "cross_document": 45,
+        "dependent_updates": 47,
+        "distractor_heavy": 35,
+        "missing_information": 40,
+        "multi_entity": 38,
+        "out_of_order": 29,
+        "point_in_time": 46,
+        "property_overwrite": 32,
+        "stale_summary": 27,
+        "temporary_expiry": 66
+      },
+      "n": 532,
+      "templates": 48,
+      "undetermined_rate_by_family": {
+        "cancellation": 0.0,
+        "conditional_update": 0.0,
+        "conflicting_observations": 0.3462,
+        "cross_document": 0.0,
+        "dependent_updates": 0.0,
+        "distractor_heavy": 0.0,
+        "missing_information": 0.425,
+        "multi_entity": 0.0,
+        "out_of_order": 0.0,
+        "point_in_time": 0.0652,
+        "property_overwrite": 0.0,
+        "stale_summary": 0.0,
+        "temporary_expiry": 0.0
+      },
+      "undetermined_rate_overall": 0.07142857142857142
+    },
+    "development": {
+      "answer_position": {
+        "chi2": 1.1933471933471933,
+        "counts": [
+          89,
+          98,
+          98,
+          103,
+          93
+        ],
+        "p_value": 0.8791927398258826
+      },
+      "difficulty": {
+        "context_chars": {
+          "max": 4011.0,
+          "median": 1527.0,
+          "min": 1013.0
+        },
+        "dependency_depth": {
+          "max": 3.0,
+          "median": 0.0,
+          "min": 0.0
+        },
+        "distractor_count": {
+          "max": 32.0,
+          "median": 4.0,
+          "min": 0.0
+        },
+        "entity_count": {
+          "max": 4.0,
+          "median": 2.0,
+          "min": 1.0
+        },
+        "event_depth": {
+          "max": 9.0,
+          "median": 3.0,
+          "min": 0.0
+        },
+        "order_inversions": {
+          "max": 460.0,
+          "median": 0.0,
+          "min": 0.0
+        },
+        "property_count": {
+          "max": 7.0,
+          "median": 3.0,
+          "min": 1.0
+        },
+        "source_count": {
+          "max": 3.0,
+          "median": 1.0,
+          "min": 1.0
+        },
+        "total_events": {
+          "max": 40.0,
+          "median": 9.0,
+          "min": 2.0
+        }
+      },
+      "families": {
+        "cancellation": 37,
+        "conditional_update": 51,
+        "conflicting_observations": 47,
+        "cross_document": 52,
+        "dependent_updates": 41,
+        "distractor_heavy": 34,
+        "missing_information": 39,
+        "multi_entity": 34,
+        "out_of_order": 32,
+        "point_in_time": 26,
+        "property_overwrite": 22,
+        "stale_summary": 31,
+        "temporary_expiry": 35
+      },
+      "n": 481,
+      "templates": 48,
+      "undetermined_rate_by_family": {
+        "cancellation": 0.0,
+        "conditional_update": 0.0,
+        "conflicting_observations": 0.5319,
+        "cross_document": 0.0,
+        "dependent_updates": 0.0,
+        "distractor_heavy": 0.0,
+        "missing_information": 0.4103,
+        "multi_entity": 0.0,
+        "out_of_order": 0.0,
+        "point_in_time": 0.1538,
+        "property_overwrite": 0.0,
+        "stale_summary": 0.0,
+        "temporary_expiry": 0.0
+      },
+      "undetermined_rate_overall": 0.09355509355509356
+    },
+    "ood_test": {
+      "label_statistics": "withheld (sealed split)",
+      "n": 780
+    },
+    "test": {
+      "label_statistics": "withheld (sealed split)",
+      "n": 1036
+    },
+    "train": {
+      "answer_position": {
+        "chi2": 3.711202792764201,
+        "counts": [
+          622,
+          635,
+          646,
+          655,
+          593
+        ],
+        "p_value": 0.4464986381446283
+      },
+      "difficulty": {
+        "context_chars": {
+          "max": 4043.0,
+          "median": 1494.0,
+          "min": 956.0
+        },
+        "dependency_depth": {
+          "max": 3.0,
+          "median": 0.0,
+          "min": 0.0
+        },
+        "distractor_count": {
+          "max": 32.0,
+          "median": 4.0,
+          "min": 0.0
+        },
+        "entity_count": {
+          "max": 4.0,
+          "median": 2.0,
+          "min": 1.0
+        },
+        "event_depth": {
+          "max": 9.0,
+          "median": 3.0,
+          "min": 0.0
+        },
+        "order_inversions": {
+          "max": 465.0,
+          "median": 0.0,
+          "min": 0.0
+        },
+        "property_count": {
+          "max": 7.0,
+          "median": 3.0,
+          "min": 1.0
+        },
+        "source_count": {
+          "max": 3.0,
+          "median": 1.0,
+          "min": 1.0
+        },
+        "total_events": {
+          "max": 40.0,
+          "median": 8.0,
+          "min": 1.0
+        }
+      },
+      "families": {
+        "cancellation": 256,
+        "conditional_update": 245,
+        "conflicting_observations": 236,
+        "cross_document": 226,
+        "dependent_updates": 230,
+        "distractor_heavy": 252,
+        "missing_information": 240,
+        "multi_entity": 236,
+        "out_of_order": 244,
+        "point_in_time": 246,
+        "property_overwrite": 246,
+        "stale_summary": 266,
+        "temporary_expiry": 228
+      },
+      "n": 3151,
+      "templates": 48,
+      "undetermined_rate_by_family": {
+        "cancellation": 0.0,
+        "conditional_update": 0.0,
+        "conflicting_observations": 0.5381,
+        "cross_document": 0.0,
+        "dependent_updates": 0.0,
+        "distractor_heavy": 0.0,
+        "missing_information": 0.4875,
+        "multi_entity": 0.0,
+        "out_of_order": 0.0,
+        "point_in_time": 0.0407,
+        "property_overwrite": 0.0,
+        "stale_summary": 0.0,
+        "temporary_expiry": 0.0
+      },
+      "undetermined_rate_overall": 0.0806093303713107
+    }
+  },
+  "warnings": []
+}
