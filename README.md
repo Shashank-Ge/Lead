@@ -18,6 +18,13 @@ gradient turns into a weight update.
   only to load the dataset and, in `train.py`, as a reference baseline
   to sanity-check the from-scratch implementation against.
 
+## Interactive site
+
+`web/index.html` is a self-contained interactive companion (no build step,
+no dependencies): a live in-browser port of the training loop, the math
+walkthrough, and the measured results. Open it directly, or serve it with
+`python -m http.server --directory web`.
+
 ## Setup
 
 Create/activate the virtual environment and install dependencies:
